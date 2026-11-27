@@ -267,7 +267,7 @@ try {
         $form->addSelectBox('duedates_roleselection', '', $selectBoxEntriesBeitragsrollen, array(
             'defaultValue' => $getRoleSelection,
             'showContextDependentFirstEntry' => false,
-            'helpTextId' => '<b>' . $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_SELECTION') . '</b><br/><br/>' . $gL10n->get('PLG_MEMBERSHIPFEE_PAYMENTS_ROLLQUERY_DESC'),
+            'helpTextId' => '<b>' . $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_SELECTION') . '</b><br/><br/>' . $gL10n->get('PLG_MEMBERSHIPFEE_DUEDATE_ROLLQUERY_DESC'),
             'multiselect' => true
         ));
 
