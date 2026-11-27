@@ -49,8 +49,8 @@
     <string name="PLG_MEMBERSHIPFEE_BICCHECK2_RESULT_ERROR">BIC-koden for de oppførte medlemmene eller klubbens kontodetaljer samsvarer ikke med gyldig format.</string> 
     <string name="PLG_MEMBERSHIPFEE_BICCHECK2_RESULT_OK">Alle forhandlere BIC entsprechen dem gültigen Format.</string>     
     <string name="PLG_MEMBERSHIPFEE_BILL">Faktura</string>
-    <string name="PLG_MEMBERSHIPFEE_BILL_EDIT">Rediger fakturadata</string>    
-    <string name="PLG_MEMBERSHIPFEE_BILL_EDIT_DESC">Tilbyr muligheten til å sende betalingsforespørsler via e-post eller oppretter en fil med data for å generere fakturaer.</string>
+    <string name="PLG_MEMBERSHIPFEE_BILL_DETAILS">Fakturainformasjon</string>    
+    <string name="PLG_MEMBERSHIPFEE_BILL_DETAILS_DESC">Tilbyr muligheten til å sende betalingsforespørsler via e-post eller oppretter en fil med data for å generere fakturaer.</string>
     <string name="PLG_MEMBERSHIPFEE_BILL_FILE_NAME">Faktura filnavn</string>
     <string name="PLG_MEMBERSHIPFEE_BILL_FILE_TYPE">Faktura filtype</string>    
     <string name="PLG_MEMBERSHIPFEE_BILL_MAIL_TEXT">Faktura e-posttekst</string>

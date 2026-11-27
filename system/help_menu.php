@@ -51,7 +51,7 @@ try {
     $form->addCustomContent('help-' . ++ $helpNumber, $gL10n->get('PLG_MEMBERSHIPFEE_PRE_NOTIFICATION'), $gL10n->get('PLG_MEMBERSHIPFEE_PRE_NOTIFICATION_DESC'));
 
     $form->addDescription('help-' . ++ $helpNumber, '<h3>' . $gL10n->get('PLG_MEMBERSHIPFEE_BILL') . '</h3> ');
-    $form->addCustomContent('help-' . ++ $helpNumber, $gL10n->get('PLG_MEMBERSHIPFEE_BILL_EDIT'), $gL10n->get('PLG_MEMBERSHIPFEE_BILL_EDIT_DESC'));
+    $form->addCustomContent('help-' . ++ $helpNumber, $gL10n->get('PLG_MEMBERSHIPFEE_BILL_DETAILS'), $gL10n->get('PLG_MEMBERSHIPFEE_BILL_DETAILS_DESC'));
 
     $form->addDescription('help-' . ++ $helpNumber, '<h3>' . $gL10n->get('PLG_MEMBERSHIPFEE_EXTRAS') . '</h3> ');
     $form->addCustomContent('help-' . ++ $helpNumber, $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER'), $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER_DESC'));

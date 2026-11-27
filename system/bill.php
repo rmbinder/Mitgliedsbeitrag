@@ -155,7 +155,7 @@ try {
             echo $ret_text;
         } else {
             // set headline of the script
-            $headline = $gL10n->get('PLG_MEMBERSHIPFEE_BILL_EDIT');
+            $headline = $gL10n->get('PLG_MEMBERSHIPFEE_BILL_DETAILS');
 
             $gNavigation->addUrl(CURRENT_URL, $headline);
 

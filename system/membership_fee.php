@@ -50,7 +50,7 @@ try {
     $page->addPageFunctionsMenuItem('menu_item_mandates', $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_EDIT'), SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php'), 'bi-pen', 'menu_sepa');
 
     $page->addPageFunctionsMenuItem('menu_bill', $gL10n->get('PLG_MEMBERSHIPFEE_BILL'), '#', 'bi-cash-stack');
-    $page->addPageFunctionsMenuItem('menu_item_billexport', $gL10n->get('PLG_MEMBERSHIPFEE_BILL_EDIT'), SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php'), 'bi-file-earmark-spreadsheet', 'menu_bill');
+    $page->addPageFunctionsMenuItem('menu_item_billexport', $gL10n->get('PLG_MEMBERSHIPFEE_BILL_DETAILS'), SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php'), 'bi-file-earmark-spreadsheet', 'menu_bill');
 
     $page->addPageFunctionsMenuItem('menu_extras', $gL10n->get('PLG_MEMBERSHIPFEE_EXTRAS'), '#', 'bi-option');
     $page->addPageFunctionsMenuItem('menu_item_producemembernumber', $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER'), SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/membernumber.php'), 'bi-123', 'menu_extras');

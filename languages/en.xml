@@ -49,8 +49,8 @@
     <string name="PLG_MEMBERSHIPFEE_BICCHECK2_RESULT_ERROR">The BIC code for the listed members or the club's account details does not conform to the valid format.</string> 
     <string name="PLG_MEMBERSHIPFEE_BICCHECK2_RESULT_OK">All existing BIC codes conform to the valid format.</string>     
     <string name="PLG_MEMBERSHIPFEE_BILL">Invoice</string>
-    <string name="PLG_MEMBERSHIPFEE_BILL_EDIT">Edit invoice data</string>    
-    <string name="PLG_MEMBERSHIPFEE_BILL_EDIT_DESC">Offers the option to send payment requests via email or generates a file containing data for creating invoices.</string>
+    <string name="PLG_MEMBERSHIPFEE_BILL_DETAILS">Invoice details</string>    
+    <string name="PLG_MEMBERSHIPFEE_BILL_DETAILS_DESC">Offers the option to send payment requests via email or generates a file containing data for creating invoices.</string>
     <string name="PLG_MEMBERSHIPFEE_BILL_FILE_NAME">Invoice file name</string>
     <string name="PLG_MEMBERSHIPFEE_BILL_FILE_TYPE">Invoice file type</string>    
     <string name="PLG_MEMBERSHIPFEE_BILL_MAIL_TEXT">Invoice e-mail text</string>
