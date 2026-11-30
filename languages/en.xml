@@ -223,7 +223,7 @@
     <string name="PLG_MEMBERSHIPFEE_EXPORT">Export</string>
     <string name="PLG_MEMBERSHIPFEE_EXPORT_AND_FILTER">Export and filter</string>    
     <string name="PLG_MEMBERSHIPFEE_EXPORT_EMPTY">There is no data to be exported.</string>
-    <string name="PLG_MEMBERSHIPFEE_EXTRAS">Extras</string> 
+    <string name="PLG_MEMBERSHIPFEE_EXTRAS">Tools</string> 
     <string name="PLG_MEMBERSHIPFEE_FAMILY_ROLE">Family role</string>
     <string name="PLG_MEMBERSHIPFEE_FAMILY_ROLES">Family roles</string>
     <string name="PLG_MEMBERSHIPFEE_FAMILY_ROLES_CONTRIBUTION_DESC">The contribution for family roles with this prefix.</string>
