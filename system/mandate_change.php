@@ -156,7 +156,6 @@ try {
     } else {
         $headline = $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_CHANGE') . ' (' . $user->getValue('LAST_NAME') . ' ' . $user->getValue('FIRST_NAME') . ')';
 
-        // $gNavigation->addUrl(SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER .'/system/mandates.php'));
         $gNavigation->addUrl(CURRENT_URL, $headline);
 
         $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-mandate-change');

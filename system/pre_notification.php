@@ -299,7 +299,6 @@ try {
 
             $page->addJavascript('
             function prenotexport(){
-                //var duedate = $("#duedate").val();
                 $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
                 'mode' => 'export'
             )) . '",
@@ -322,7 +321,6 @@ try {
             };
 
             function massmail(){
-            //var duedate = $("#duedate").val();
                 $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
                 'mode' => 'mail'
             )) . '",

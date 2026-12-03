@@ -3,7 +3,7 @@
  ***********************************************************************************************
  * Mitgliedsbeitrag / Membership fee
  *
- * Version 6.0.3
+ * Version 6.1.0
  *
  * This plugin calculates membership fees based on role assignments.
  *

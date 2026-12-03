@@ -163,7 +163,6 @@ class MembershipfeePreferencesService
                 foreach ($members as $key => $data) {
                     $user = new User($gDb, $gProfileFields, $key);
 
-                    // isset($formData['delete']['duedate_only']
                     if (! empty($data['DUEDATE' . $gCurrentOrgId]) && $formData['delete'] === 'duedate_only') {
                         $user->setValue('DUEDATE' . $gCurrentOrgId, '');
                     }
@@ -326,7 +325,6 @@ class MembershipfeePreferencesService
                     'txt_name' => 'PMBMAIL_PRE_NOTIFICATION',
                     'txt_org_id' => $gCurrentOrgId
                 ));
-                // $text->setValue('txt_text', $_POST['pre_notification_text']);
                 $text->setValue('txt_text', $formData['pre_notification_text']);
                 $text->save();
 
@@ -334,7 +332,6 @@ class MembershipfeePreferencesService
                     'txt_name' => 'PMBMAIL_BILL',
                     'txt_org_id' => $gCurrentOrgId
                 ));
-                // $text->setValue('txt_text', $_POST['bill_text']);
                 $text->setValue('txt_text', $formData['bill_text']);
                 $text->save();
                 break;
