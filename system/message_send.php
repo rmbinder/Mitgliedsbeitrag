@@ -143,8 +143,8 @@ try {
         }
 
         // evtl. definierte Parameter ersetzen
-        $subject = replace_emailparameter($postSubject, $user);
-        $body = replace_emailparameter($postBody, $user);
+        $subject = replace_emailparameter($user, $postSubject);
+        $body = replace_emailparameter($user, $postBody);
 
         // object to handle the current message in the database
         $message = new Message($gDb);
@@ -281,7 +281,7 @@ try {
     // zur Ausgangsseite zurueck
     $gMessage->setForwardUrl($gNavigation->getPreviousUrl(), 0);
     $gMessage->show($sendMailResultMessage);
-} catch (Exception $e) {
-    $gMessage->show($e->getMessage());
+} catch (Throwable $e) {
+    handleException($e, true);
 }
 

@@ -136,7 +136,7 @@ try {
     $mailSrcText = $text->getValue('txt_text');
 
     if ($singleMail) {
-        $mailSrcText = replace_emailparameter($mailSrcText, $user); // nur wenn eine einzige Empfängeradresse vorhanden ist, die Parameter ersetzen
+        $mailSrcText = replace_emailparameter($user, $mailSrcText); // nur wenn eine einzige Empfängeradresse vorhanden ist, die Parameter ersetzen
     }
 
     // Betreff und Inhalt anhand von Kennzeichnungen splitten oder ggf. Default-Inhalte nehmen
@@ -313,10 +313,10 @@ try {
         'icon' => 'bi-envelope'
     ));
 
-    $form->addToHtmlPage();
+    $form->addToHtmlPage(false);
     $gCurrentSession->addFormObject($form);
 
     $page->show();
-} catch (Exception $e) {
-    $gMessage->show($e->getMessage());
+} catch (Throwable $e) {
+    handleException($e, true);
 }

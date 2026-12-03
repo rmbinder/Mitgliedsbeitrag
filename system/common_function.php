@@ -1871,13 +1871,13 @@ function replace_sepadaten($tmptext)
 /**
  * Ersetzt Parameter im E-Mail-Text
  *
- * @param string $text
- *            Die E-Mail-Nachricht mit Parametern
  * @param Database $user
  *            Object of the class User
+ * @param string $text
+ *            Die E-Mail-Nachricht mit Parametern
  * @return string $text Die E-Mail-Nachricht mit ersetzten Werten
  */
-function replace_emailparameter($text, $user)
+function replace_emailparameter($user, $text = '')
 {
     global $pPreferences, $gCurrentOrgId, $gCurrentOrganization;
 
