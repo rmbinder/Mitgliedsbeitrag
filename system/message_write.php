@@ -98,7 +98,7 @@ try {
     $text = new Text($gDb);
 
     // abhaengig vom aufrufenden Modul Text einlesen
-    if (substr_count($gNavigation->getUrl(), 'pre_notification') === 1) {
+    if (substr_count($gNavigation->getUrl(), 'pre_notification.php') === 1) {
         $text->readDataByColumns(array(
             'txt_name' => 'PMBMAIL_PRE_NOTIFICATION',
             'txt_org_id' => $gCurrentOrgId
@@ -109,7 +109,7 @@ try {
             $value = preg_replace('/<br[[:space:]]*\/?[[:space:]]*>/', chr(13) . chr(10), $gL10n->get('PLG_MEMBERSHIPFEE_PMBMAIL_PRE_NOTIFICATION'));
             $text->setValue('txt_text', $value);
         }
-    } elseif (substr_count($gNavigation->getUrl(), 'payments') === 1) {
+    } elseif (substr_count($gNavigation->getUrl(), 'payments.php') === 1) {
         $text->readDataByColumns(array(
             'txt_name' => 'PMBMAIL_CONTRIBUTION_PAYMENTS',
             'txt_org_id' => $gCurrentOrgId
@@ -120,7 +120,7 @@ try {
             $value = preg_replace('/<br[[:space:]]*\/?[[:space:]]*>/', chr(13) . chr(10), $gL10n->get('PLG_MEMBERSHIPFEE_PMBMAIL_CONTRIBUTION_PAYMENTS'));
             $text->setValue('txt_text', $value);
         }
-    } elseif (substr_count($gNavigation->getUrl(), 'bill') === 1) {
+    } elseif (substr_count($gNavigation->getUrl(), 'bill.php') === 1) {
         $text->readDataByColumns(array(
             'txt_name' => 'PMBMAIL_BILL',
             'txt_org_id' => $gCurrentOrgId
