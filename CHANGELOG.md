@@ -13,7 +13,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - The configuration table is also created on PostgreSQL.
 - Uninstallation in the plugin settings no longer deletes the menu entry and disables the plugin for the organisation.
 - Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
-- Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, with the settings *Widget visible to* and *Show widget: always / only while the fee is unpaid / never*.
+- Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; fee-free members see a "fee-free" note.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 
 ### Removed

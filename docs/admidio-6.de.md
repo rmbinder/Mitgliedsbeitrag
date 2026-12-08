@@ -28,7 +28,8 @@ Die Seite *Installation* (`modules/install_db.php`) vergleicht weiterhin die erw
 
 ## Übersichts-Widget
 Das Widget auf der Übersichtsseite zeigt dem angemeldeten Mitglied Beitrag, Beitragstext, Zahlungsart (Lastschrift mit maskierter IBAN oder Rechnung/Überweisung), Bezahlt-Datum und Fälligkeit.
-Unter *Administration → Einstellungen → Übersicht Erweiterungen* (oder über die Einstellungen des Plugins unter *Administration → Erweiterungen*) legt ein Administrator fest, wer es sieht und ob es immer, nur solange der Beitrag offen ist, oder niemals angezeigt wird.
+Unter *Administration → Einstellungen → Übersicht Erweiterungen* (oder über die Einstellungen des Plugins unter *Administration → Erweiterungen*) legt ein Administrator fest, ob es immer, nur solange der Beitrag offen ist, oder niemals angezeigt wird. Sichtbar ist es nur für angemeldete Personen.
+Beitragsfreie Mitglieder (kein Beitrag und keine aktive Rolle mit Beitrag, z. B. Ehrenmitglieder) sehen bei „Immer“ den Hinweis „beitragsfrei“, bei „Nur solange offen“ wird das Widget für sie ausgeblendet.
 
 ## Hinweis zur Dokumentation
 Die Handbücher unter `docs/` (PDF/DOCX) beschreiben noch die Installation unter Admidio 5. Für Admidio 6 gilt diese Seite.

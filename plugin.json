@@ -26,9 +26,7 @@
                 "0": "SYS_DISABLED",
                 "1": "SYS_ENABLED",
                 "2": "ORG_ONLY_FOR_REGISTERED_USER"
-            },
-            "label": "PLG_MEMBERSHIPFEE_WIDGET_ACCESS",
-            "description": "PLG_MEMBERSHIPFEE_WIDGET_ACCESS_DESC"
+            }
         },
         "mitgliedsbeitrag_widget_display": {
             "type": "enum",

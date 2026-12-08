@@ -75,6 +75,7 @@ final class OverviewWidget
             'overview_contributory_text' => '',
             'overview_paid' => '',
             'overview_duedate' => '',
+            'overview_fee_free' => false,
             'overview_direct_debit' => false,
             'overview_iban_masked' => ''
         );
@@ -83,7 +84,11 @@ final class OverviewWidget
             $user = new User($gDb, $gProfileFields, (int) $gCurrentUserId);
             $fee = (string) $user->getValue('FEE' . $gCurrentOrgId);
 
-            if ($fee === '') {
+            if (($fee === '' || (float) str_replace(',', '.', $fee) == 0) && !self::hasRoleWithFee((int) $gCurrentUserId)) {
+                // beitragsfrei: kein Beitrag gespeichert (oder 0) und keine aktive Rolle mit Beitrag
+                // (z. B. Ehrenmitglieder)
+                $variables['overview_fee_free'] = true;
+            } elseif ($fee === '' || (float) str_replace(',', '.', $fee) == 0) {
                 $variables['overview_no_data'] = $gL10n->get('PLG_MEMBERSHIPFEE_OVERVIEW_NO_DATA', array(
                     $user->getValue('FIRST_NAME'),
                     $user->getValue('LAST_NAME')
@@ -119,6 +124,32 @@ final class OverviewWidget
         }
 
         return $plugin->renderTemplate($page, 'overview.plugin.membershipfee.tpl', $variables);
+    }
+
+    /**
+     * Prüft, ob das Mitglied in der aktuellen Organisation einer aktiven Rolle mit Beitrag angehört.
+     *
+     * @param int $userId
+     * @return bool
+     * @throws Exception
+     */
+    private static function hasRoleWithFee(int $userId): bool
+    {
+        global $gDb, $gCurrentOrgId;
+
+        $sql = 'SELECT COUNT(*)
+                  FROM ' . TBL_MEMBERS . '
+            INNER JOIN ' . TBL_ROLES . '
+                    ON rol_id = mem_rol_id
+            INNER JOIN ' . TBL_CATEGORIES . '
+                    ON cat_id = rol_cat_id
+                 WHERE mem_usr_id = ? -- $userId
+                   AND mem_begin <= ? -- DATE_NOW
+                   AND mem_end >= ? -- DATE_NOW
+                   AND rol_cost > 0
+                   AND cat_org_id = ? -- $gCurrentOrgId';
+
+        return (int) $gDb->queryPrepared($sql, array($userId, DATE_NOW, DATE_NOW, $gCurrentOrgId))->fetchColumn() > 0;
     }
 
     /**
