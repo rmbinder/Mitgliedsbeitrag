@@ -458,7 +458,7 @@ try {
         header('Cache-Control: private'); // noetig fuer IE, da ansonsten der Download mit SSL nicht funktioniert
         header('Content-Transfer-Encoding: binary'); // Im Grunde ueberfluessig, hat sich anscheinend bewaehrt
         header('Cache-Control: post-check=0, pre-check=0'); // Zwischenspeichern auf Proxies verhindern
-        header('Content-Disposition: attachment; filename="' . $pPreferences->config['SEPA']['dateiname'] . $filename_ext . '.xml"');
+        header('Content-Disposition: attachment; filename="' . FileSystemUtils::getSanitizedPathEntry($pPreferences->config['SEPA']['dateiname'] . $filename_ext) . '.xml"');
 
         echo $xmlfile;
 
