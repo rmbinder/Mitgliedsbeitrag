@@ -72,7 +72,7 @@ Beispiele für Prüfbedingungen:
 **Erweiterte Prüfbedingungen**: Die Syntax lautet `von*bis:Anzahl1:Anzahl2:…:AnzahlN`. Beispiel: `0*14:0:2:4` prüft,
 ob in der Rolle 0, 2 oder 4 Mitglieder im Alter von 0 bis 14 Jahren sind.
 
-<details>
+<details markdown="1">
 <summary>Beispiel aus der Praxis: Familienrollen-Präfixe des Plugin-Autors</summary>
 
 Altersgrenzen: Kind 0 bis 13 Jahre, Jugendlicher 14 bis 17 Jahre, Erwachsener 18 bis 59 Jahre, Senior 60 bis 99 Jahre.

@@ -65,7 +65,7 @@ Examples of test conditions:
 **Extended test conditions**: the syntax is `from*to:count1:count2:…:countN`. Example: `0*14:0:2:4` checks whether the
 role has 0, 2 or 4 members aged 0 to 14.
 
-<details>
+<details markdown="1">
 <summary>Real-life example: the family role prefixes of the plugin author</summary>
 
 Age limits: child 0 to 13, youth 14 to 17, adult 18 to 59, senior 60 to 99. The prefixes are German abbreviations:

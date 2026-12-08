@@ -49,7 +49,7 @@ The preferences of the plugin are found under *→ Tools – Preferences*.
 ## More information
 
 - Source code and releases: [github.com/rmbinder/Mitgliedsbeitrag](https://github.com/rmbinder/Mitgliedsbeitrag)
-- Changes in version 7: [CHANGELOG.md](../../CHANGELOG.md)
+- Changes in version 7: [CHANGELOG.md](https://github.com/rmbinder/Mitgliedsbeitrag/blob/master/CHANGELOG.md)
 - Demo: [admidiopluginsdemo.r-m-b.de](http://admidiopluginsdemo.r-m-b.de/)
 
 ## Foreword by the author
@@ -76,4 +76,4 @@ Rainer M. Binder
 
 ---
 
-Membership fee for Admidio · © rmb · [GPL-2.0-only](../../LICENSE)
+Membership fee for Admidio · © rmb · [GPL-2.0-only](https://github.com/rmbinder/Mitgliedsbeitrag/blob/master/LICENSE)

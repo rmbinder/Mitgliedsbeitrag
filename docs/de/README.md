@@ -52,7 +52,7 @@ Die Einstellungen des Plugins erreichen Sie über *→ Extras – Einstellungen*
 ## Weitere Informationen
 
 - Quellcode und Versionen: [github.com/rmbinder/Mitgliedsbeitrag](https://github.com/rmbinder/Mitgliedsbeitrag)
-- Änderungen von Version 7: [CHANGELOG.md](../../CHANGELOG.md)
+- Änderungen von Version 7: [CHANGELOG.md](https://github.com/rmbinder/Mitgliedsbeitrag/blob/master/CHANGELOG.md)
 - Demoversion: [admidiopluginsdemo.r-m-b.de](http://admidiopluginsdemo.r-m-b.de/)
 
 ## Vorwort des Autors
@@ -84,4 +84,4 @@ Rainer M. Binder
 
 ---
 
-Mitgliedsbeitrag für Admidio · © rmb · [GPL-2.0-only](../../LICENSE)
+Mitgliedsbeitrag für Admidio · © rmb · [GPL-2.0-only](https://github.com/rmbinder/Mitgliedsbeitrag/blob/master/LICENSE)
