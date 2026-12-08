@@ -1,0 +1,34 @@
+# Mitgliedsbeitrag für Admidio 6 – Installation, Update und Entfernen
+
+Version 7 des Plugins läuft ab Admidio 6.0 (PHP 8.2 oder neuer, MySQL/MariaDB oder PostgreSQL).
+Für Admidio 5 bleibt Version 6.x zuständig.
+
+## Installieren
+1. Das Plugin-Archiv unter *Administration → Erweiterungen* hochladen (oder den Ordner `mitgliedsbeitrag` nach `plugins/` kopieren).
+2. Das Plugin für die Organisation aktivieren. Den Menüpunkt legt Admidio an. Das Plugin richtet die Organisation danach selbst ein:
+   - die Konfiguration (Tabelle `adm_plugin_preferences`, die auch andere Plugins desselben Autors nutzen),
+   - die Kategorien und Profilfelder (Mitgliedsnummer, Beitrag, Bezahlt, Mandat, IBAN …),
+   - die Rolle *Zugriff auf Mitgliedsbeitrag* mit dem aktivierenden Administrator als Mitglied. Die Rolle wird beim Menüpunkt unter *Sichtbar für* eingetragen.
+3. Jede weitere Organisation aktiviert das Plugin selbst und bekommt dabei ihre eigene Einrichtung.
+
+Die Seite *Installation* (`modules/install_db.php`) vergleicht weiterhin die erwarteten mit den vorhandenen Profilfeldern und legt fehlende an.
+
+## Update von Admidio 5 (Plugin-Version 6.x)
+1. Admidio auf Version 6 aktualisieren. Das Update verschiebt den Plugin-Ordner von `adm_plugins/` nach `plugins/`.
+2. Diese Version unter *Administration → Erweiterungen* hochladen; sie ersetzt den alten Ordner.
+   Wer die Dateien von Hand kopiert, löscht vorher den alten Ordner (die alten Dateien unter `system/` und `classes/` werden nicht mehr verwendet).
+3. Das Plugin aktivieren. Die bestehende Installation wird erkannt (Einträge mit `PMB__` in `adm_plugin_preferences`) und übernommen:
+   Konfiguration, Profilfelder mit allen Mitgliederdaten, Zugriffsrolle und E-Mail-Texte bleiben unverändert, der alte Menüpunkt behält seine Einstellung *Sichtbar für*.
+4. In jeder weiteren Organisation, die das Plugin genutzt hat, das Plugin ebenfalls einmal aktivieren.
+
+## Entfernen
+- *Einstellungen → Deinstallation* im Plugin löscht in der **aktuellen Organisation** Zugriffsrolle, Konfiguration, E-Mail-Texte sowie Profilfelder und Kategorien und deaktiviert das Plugin dort.
+- *Administration → Erweiterungen → Entfernen* löscht in **allen** Organisationen Zugriffsrollen, Konfiguration und E-Mail-Texte.
+  Die Profilfelder mit den Mitgliederdaten werden ebenfalls gelöscht, außer ein anderes installiertes Plugin benutzt sie mit (`Installation::DEPENDENT_PLUGINS`, derzeit `cashbook`). Admidio zeigt vor dem Entfernen an, welcher Fall gilt.
+
+## Übersichts-Widget
+Das Widget auf der Übersichtsseite zeigt dem angemeldeten Mitglied Beitrag, Beitragstext, Bezahlt-Datum und Fälligkeit.
+Unter *Einstellungen → Übersicht & Erweiterungen* legt ein Administrator fest, wer es sieht und ob es immer oder nur solange der Beitrag offen ist angezeigt wird.
+
+## Hinweis zur Dokumentation
+Die Handbücher unter `docs/` (PDF/DOCX) beschreiben noch die Installation unter Admidio 5. Für Admidio 6 gilt diese Seite.

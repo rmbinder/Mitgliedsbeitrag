@@ -5,11 +5,41 @@ Membership fee is a plugin for the online membership management system Admidio (
 
 Online documentation is available here: https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#mitgliedsbeitrag
 
+## Requirements
+- Admidio 6.0 or later (version 7 of the plugin uses the plugin manager of Admidio 6; for Admidio 5 use version 6.x of the plugin)
+- PHP 8.2 or later
+- MySQL/MariaDB or PostgreSQL
+
+## Installation
+1. Upload the plugin archive under *Administration → Extensions* (or copy the folder `mitgliedsbeitrag` to `plugins/`).
+2. Enable the plugin for the organisation. Admidio creates the menu entry; the plugin then sets up the organisation by itself:
+   - the configuration (table `adm_plugin_preferences`, shared with other plugins of the same author),
+   - the categories and profile fields (membership number, fee, paid, mandate, IBAN, …),
+   - the role *Access to Membership fee* with the enabling administrator as member; this role is entered under *Visible for* of the menu entry.
+3. Every further organisation enables the plugin on its own and gets its own setup.
+
+The page *Installation* (`modules/install_db.php`) still compares the expected profile fields with the existing ones and creates missing ones.
+
+## Updating from Admidio 5 (plugin version 6.x)
+1. Update Admidio to version 6. The update moves the plugin folder from `adm_plugins/` to `plugins/`.
+2. Upload this version under *Administration → Extensions*; it replaces the old folder.
+   When copying the files by hand, delete the old folder first (the old files under `system/` and `classes/` are no longer used).
+3. Enable the plugin. The existing installation is detected (entries starting with `PMB__` in `adm_plugin_preferences`) and taken over:
+   configuration, profile fields with all member data, access role and e-mail texts stay as they are, and the old menu entry keeps its *Visible for* settings.
+4. In every further organisation that used the plugin, enable it once as well.
+
+## Uninstalling
+- *Settings → Uninstallation* in the plugin deletes the access role, the configuration, the e-mail texts and the profile fields and categories **of the current organisation** and disables the plugin there.
+- *Administration → Extensions → Remove* deletes the access roles, the configuration and the e-mail texts of **all** organisations. The profile fields with the member data are deleted as well, unless another installed plugin uses them (`Installation::DEPENDENT_PLUGINS`, currently `cashbook`); Admidio shows which case applies before removing.
+
+## Overview widget
+The widget on the overview page shows the logged-in member their fee, fee text, payment date and due date. Under *Settings → Overview & Extensions* an administrator decides who sees it and whether it is shown always or only while the fee is unpaid.
+
 ## Default values and languages
 Default values that the plugin writes to the database come from the language files, in the language that is active at that moment:
 
-- the default settings in `system/configdata.php` (fee text prefix and suffix, family role prefix and description, example bank and account holder, invoice file name, mandate reference prefixes), written when the plugin is first started or a setting is added;
-- the descriptions of the profile fields the plugin creates (`system/install_db.php`);
+- the default settings in `src/configdata.php` (fee text prefix and suffix, family role prefix and description, example bank and account holder, invoice file name, mandate reference prefixes), written when the plugin is first started or a setting is added;
+- the descriptions of the profile fields the plugin creates (`src/Service/Installation.php`);
 - the e-mail texts, written when they are first shown.
 
 These language keys start with `PLG_MEMBERSHIPFEE_DEFAULT_`. Once written, a value belongs to the organisation: changing the language later does not change it. The default fee text prefix contains the current year. Values that end up in SEPA files only use characters allowed there.
@@ -17,5 +47,6 @@ These language keys start with `PLG_MEMBERSHIPFEE_DEFAULT_`. Once written, a val
 The payment information ID in the SEPA XML file (`PLG_MEMBERSHIPFEE_SEPA_PAYMENT_ID`) is also taken from the language files.
 
 ## Change history
+The changes of version 7.0.0 (Admidio 6) are listed in [CHANGELOG.md](CHANGELOG.md). A German guide for installation, update and removal under Admidio 6 is in [docs/admidio-6.de.md](docs/admidio-6.de.md).
 The [change history](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie) provides detailed information about the bug fixes and improvements in each version.
 
