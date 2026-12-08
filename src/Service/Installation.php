@@ -280,6 +280,62 @@ final class Installation
     }
 
     /**
+     * Entfernt beim Entfernen des Plugins (Administration → Erweiterungen) die Daten aller Organisationen:
+     * Zugriffsrollen, Konfiguration und E-Mail-Texte. Die Konfigurationstabelle wird gelöscht, wenn
+     * danach keine Einträge anderer Plugins mehr darin stehen.
+     *
+     * Die Profilfelder und Kategorien bleiben bewusst erhalten, weil sie Mitgliederdaten enthalten
+     * (und z. B. das Kassenbuch IBAN und Mandat nutzt). Wer sie löschen möchte, nutzt vorher die
+     * Deinstallation in den Einstellungen des Plugins.
+     *
+     * @return void
+     * @throws Exception
+     */
+    public static function removeAllPluginData(): void
+    {
+        global $gDb;
+
+        $tableName = TABLE_PREFIX . self::CONFIG_TABLE;
+
+        if ($gDb->tableExists($tableName)) {
+            // Zugriffsrollen aller Organisationen löschen
+            $sql = 'SELECT plp_value
+                      FROM ' . $tableName . '
+                     WHERE plp_name = ? -- PMB__install__access_role_id';
+            $statement = $gDb->queryPrepared($sql, array('PMB__install__access_role_id'));
+
+            while ($roleId = $statement->fetchColumn()) {
+                if ((int) $roleId > 0) {
+                    try {
+                        $role = new Role($gDb, (int) $roleId);
+                        if ((int) $role->getValue('rol_id') > 0) {
+                            $role->delete();
+                        }
+                    } catch (\Throwable $e) {
+                        // eine Rolle, die sich nicht löschen lässt, darf das Entfernen nicht verhindern
+                    }
+                }
+            }
+
+            // Konfiguration aller Organisationen löschen
+            $sql = 'DELETE FROM ' . $tableName . '
+                     WHERE plp_name LIKE ? -- PMB__%';
+            $gDb->queryPrepared($sql, array('PMB\\_\\_%'));
+
+            // die Tabelle nur löschen, wenn keine Einträge anderer Plugins mehr darin stehen
+            $sql = 'SELECT COUNT(*) FROM ' . $tableName;
+            if ((int) $gDb->queryPrepared($sql)->fetchColumn() === 0) {
+                $gDb->queryPrepared('DROP TABLE ' . $tableName);
+            }
+        }
+
+        // E-Mail-Texte aller Organisationen löschen
+        $sql = 'DELETE FROM ' . TBL_TEXTS . '
+                 WHERE txt_name LIKE ? -- PMBMAIL_%';
+        $gDb->queryPrepared($sql, array('PMBMAIL\\_%'));
+    }
+
+    /**
      * Legt die fehlenden Kategorien und Profilfelder der aktuellen Organisation an.
      * Bereits vorhandene Kategorien und Profilfelder bleiben unverändert.
      *

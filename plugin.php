@@ -25,3 +25,13 @@ Hooks::addAction('plugin_enabled', static function (Plugin $plugin): void {
         Installation::setupOrganization();
     }
 }, 20, 1, Installation::PLUGIN_ID);
+
+/* Vor dem Entfernen unter Administration → Erweiterungen darauf hinweisen, was gelöscht wird und was bleibt */
+Hooks::addFilter('plugin_removal_warnings', static function (array $warnings, Plugin $plugin): array {
+    global $gL10n;
+
+    if ($plugin->id === Installation::PLUGIN_ID) {
+        $warnings[] = $gL10n->get('PLG_MEMBERSHIPFEE_REMOVAL_WARNING');
+    }
+    return $warnings;
+}, 20, 2, Installation::PLUGIN_ID);

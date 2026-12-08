@@ -17,7 +17,7 @@
 use Admidio\Categories\Entity\Category;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\Infrastructure\Exception;
-use Admidio\Menu\Entity\MenuEntry;
+use Admidio\Infrastructure\Plugins\PluginInstaller;
 use Admidio\ProfileFields\Entity\ProfileField;
 use Admidio\Roles\Entity\Role;
 use Admidio\UI\Presenter\FormPresenter;
@@ -90,60 +90,33 @@ try {
         case 'uninst':
             // Sicherheitsabfrage wurde bestätigt, es darf alles gelöscht werden
 
-            // Zugriffsrolle und Menüpunkt löschen
-            if ($pPreferences->config['install']['access_role_id'] == 0 || $pPreferences->config['install']['menu_item_id'] == 0) {
-                // nur zur Sicherheit; dass 'access_role_id' und/oder 'menu_item_id'== 0 ist, dürfte eigentlich nicht vorkommen
+            // Zugriffsrolle löschen
+            // (den Menüpunkt verwaltet seit Admidio 6 der Plugin-Manager; er wird erst beim Entfernen
+            // des Plugins unter Administration → Erweiterungen gelöscht)
+            if ((int) $pPreferences->config['install']['access_role_id'] === 0) {
+                // nur zur Sicherheit; dass 'access_role_id' == 0 ist, dürfte eigentlich nicht vorkommen
                 $result .= $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_NO_INST_IDS_FOUND');
             } else {
-                $result_role = true;
-
-                $role = new Role($gDb, (int) $pPreferences->config['install']['access_role_id']);
-
-                $result_role = $role->delete();
-                $result .= ($result_role ? $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_ACCESS_ROLE_SUCCESS') : $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_ACCESS_ROLE_ERROR'));
-
-                $result_menu = false;
-
-                // Alle in der Konfigurationstabelle gespeicherten Zugriffsrollen (org-übergreifend) einlesen
-                $access_roles_prefs = $pPreferences->getAllAccessRoles();
-
-                // der Menüpunkt wird nur entfernt, wenn die bei der Installation erzeugte Zugriffsrolle
-                // die einzige Rolle ist, die noch in der Konfigurationstabelle gespeichert ist
-                if (count($access_roles_prefs) === 1 && $access_roles_prefs[0] == $pPreferences->config['install']['access_role_id']) {
-                    $menu = new MenuEntry($gDb, (int) $pPreferences->config['install']['menu_item_id']);
-                    $result_menu = $menu->delete();
-                    $result .= ($result_menu ? $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_SUCCESS') : $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_ERROR'));
-                } else {
-                    // Menüpunkt nicht entfernen, wenn er noch für eine andere Organisation verwendet wird
-                    $result .= $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_NOT_DELETED');
+                $result_role = false;
+                try {
+                    $role = new Role($gDb, (int) $pPreferences->config['install']['access_role_id']);
+                    $result_role = $role->delete();
+                } catch (Exception $e) {
+                    $result_role = false;
                 }
+                $result .= ($result_role ? $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_ACCESS_ROLE_SUCCESS') : $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_ACCESS_ROLE_ERROR'));
             }
 
             // Konfigurationsdaten löschen (nur in aktueller Organisation)
-            $result_data = false;
-            $result_db = false;
-
+            // Die Konfigurationstabelle bleibt bestehen; sie wird beim Entfernen des Plugins gelöscht, wenn sie leer ist.
             $sql = 'DELETE FROM ' . $pPreferences->getTableName() . '
-        		          WHERE plp_name LIKE ?
-        			        AND plp_org_id = ? ';
-
+                     WHERE plp_name LIKE ?
+                       AND plp_org_id = ? ';
             $result_data = $gDb->queryPrepared($sql, array(
                 $pPreferences->getShortcut() . '__%',
                 $gCurrentOrgId
             ));
-
-            // wenn die Tabelle nur Einträge dieses Plugins hatte, sollte sie jetzt leer sein und kann gelöscht werden
-            $sql = 'SELECT * FROM ' . $pPreferences->getTableName() . ' ';
-
-            $statement = $gDb->queryPrepared($sql);
-
-            if ($statement->rowCount() == 0) {
-                $sql = 'DROP TABLE ' . $pPreferences->getTableName() . ' ';
-                $result_db = $gDb->queryPrepared($sql);
-            }
-
             $result .= ($result_data ? $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_SUCCESS') : $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_ERROR'));
-            $result .= ($result_db ? $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_SUCCESS') : $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_ERROR'));
 
             // Profilfelder löschen
 
@@ -275,6 +248,12 @@ try {
                         $cat
                     ));
                 }
+            }
+
+            // Plugin für diese Organisation deaktivieren, damit beim erneuten Aktivieren alles neu eingerichtet wird
+            if ($gCurrentUser->isAdministrator()) {
+                PluginInstaller::disable(mbPlugin());
+                $result .= $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_PLUGIN_DISABLED');
             }
 
             // Abschlussmeldung ausgeben
