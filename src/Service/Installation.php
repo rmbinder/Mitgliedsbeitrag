@@ -22,6 +22,7 @@ use Admidio\Infrastructure\Entity\Entity;
 use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Menu\Entity\MenuEntry;
+use Admidio\ProfileFields\Entity\ProfileField;
 use Admidio\Roles\Entity\Role;
 use Admidio\Roles\Entity\RolesRights;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
@@ -45,6 +46,35 @@ final class Installation
      * gemeinsam genutzt (die Einträge des Mitgliedsbeitrags beginnen mit "PMB__").
      */
     public const CONFIG_TABLE = '_plugin_preferences';
+
+    /**
+     * Plugins, die Profilfelder des Mitgliedsbeitrags mitbenutzen (z. B. IBAN, Mandat, Bezahlt-Datum).
+     * Ist eines davon installiert, bleiben die Profilfelder beim Entfernen des Mitgliedsbeitrags erhalten.
+     * Sonst werden sie mit allen Mitgliederdaten gelöscht, damit keine Bankdaten ohne Zweck liegen bleiben.
+     */
+    public const DEPENDENT_PLUGINS = array('cashbook');
+
+    /**
+     * Profilfelder, die für alle Organisationen gelten (usf_name_intern)
+     */
+    private const GLOBAL_PROFILE_FIELDS = array(
+        'BANK', 'BIC', 'DEBTOR', 'DEBTOR_CITY', 'DEBTOR_EMAIL', 'DEBTOR_POSTCODE', 'DEBTOR_STREET',
+        'IBAN', 'ORIG_DEBTOR_AGENT', 'ORIG_IBAN'
+    );
+
+    /**
+     * Profilfelder je Organisation (usf_name_intern ohne die angehängte Organisations-ID)
+     */
+    private const ORGANIZATION_PROFILE_FIELDS = array(
+        'ACCESSION', 'CONTRIBUTORY_TEXT', 'DUEDATE', 'FEE', 'MANDATEDATE', 'MANDATEID', 'MEMBERNUMBER',
+        'ORIG_MANDATEID', 'PAID', 'SEQUENCETYPE'
+    );
+
+    /**
+     * Kategorien der Profilfelder: für alle Organisationen bzw. je Organisation (ohne Organisations-ID)
+     */
+    private const GLOBAL_CATEGORIES = array('ACCOUNT_DATA');
+    private const ORGANIZATION_CATEGORIES = array('MANDATE', 'MEMBERSHIP', 'MEMBERSHIP_FEE');
 
     /**
      * Legt die gemeinsame Konfigurationstabelle an, falls es sie noch nicht gibt.
@@ -284,9 +314,9 @@ final class Installation
      * Zugriffsrollen, Konfiguration und E-Mail-Texte. Die Konfigurationstabelle wird gelöscht, wenn
      * danach keine Einträge anderer Plugins mehr darin stehen.
      *
-     * Die Profilfelder und Kategorien bleiben bewusst erhalten, weil sie Mitgliederdaten enthalten
-     * (und z. B. das Kassenbuch IBAN und Mandat nutzt). Wer sie löschen möchte, nutzt vorher die
-     * Deinstallation in den Einstellungen des Plugins.
+     * Die Profilfelder und ihre Kategorien werden mit allen Mitgliederdaten gelöscht, es sei denn,
+     * ein Plugin aus DEPENDENT_PLUGINS ist installiert und benutzt sie mit (z. B. das Kassenbuch
+     * IBAN, Mandat und Bezahlt-Datum).
      *
      * @return void
      * @throws Exception
@@ -333,6 +363,92 @@ final class Installation
         $sql = 'DELETE FROM ' . TBL_TEXTS . '
                  WHERE txt_name LIKE ? -- PMBMAIL_%';
         $gDb->queryPrepared($sql, array('PMBMAIL\\_%'));
+
+        // Profilfelder nur löschen, wenn kein anderes installiertes Plugin sie mitbenutzt
+        if (self::getInstalledDependentPlugins() === array()) {
+            self::deleteProfileFieldsOfAllOrganizations();
+        }
+    }
+
+    /**
+     * Liefert die Namen der installierten Plugins, die Profilfelder des Mitgliedsbeitrags mitbenutzen
+     * (siehe DEPENDENT_PLUGINS).
+     *
+     * @return array<int,string> Anzeigenamen der Plugins; leer, wenn keines installiert ist
+     */
+    public static function getInstalledDependentPlugins(): array
+    {
+        global $gL10n;
+
+        $names = array();
+        foreach (self::DEPENDENT_PLUGINS as $pluginId) {
+            if (!PluginRegistry::isInstalled($pluginId)) {
+                continue;
+            }
+            $plugin = PluginRegistry::get($pluginId);
+            $name = $plugin !== null ? $gL10n->get($plugin->name) : '';
+            // ist die Sprachdatei des anderen Plugins nicht geladen, kommt der Textschlüssel zurück
+            $names[] = ($name === '' || ($plugin !== null && $name === $plugin->name)) ? $pluginId : $name;
+        }
+
+        return $names;
+    }
+
+    /**
+     * Löscht die Profilfelder des Mitgliedsbeitrags (mit allen gespeicherten Mitgliederdaten) und ihre
+     * Kategorien in allen Organisationen. Eine Kategorie wird nur gelöscht, wenn sie danach leer ist.
+     *
+     * @return void
+     * @throws Exception
+     */
+    public static function deleteProfileFieldsOfAllOrganizations(): void
+    {
+        global $gDb, $gCurrentSession;
+
+        $orgIds = array_map('intval', $gDb->queryPrepared('SELECT org_id FROM ' . TBL_ORGANIZATIONS)->fetchAll(\PDO::FETCH_COLUMN));
+
+        $fieldNames = self::GLOBAL_PROFILE_FIELDS;
+        $categoryNames = self::GLOBAL_CATEGORIES;
+        foreach ($orgIds as $orgId) {
+            foreach (self::ORGANIZATION_PROFILE_FIELDS as $field) {
+                $fieldNames[] = $field . $orgId;
+            }
+            foreach (self::ORGANIZATION_CATEGORIES as $category) {
+                $categoryNames[] = $category . $orgId;
+            }
+        }
+
+        foreach ($fieldNames as $fieldName) {
+            $profileField = new ProfileField($gDb);
+            if ($profileField->readDataByColumns(array('usf_name_intern' => $fieldName))) {
+                try {
+                    $profileField->delete();
+                } catch (\Throwable $e) {
+                    // ein Feld, das sich nicht löschen lässt, darf das Entfernen nicht verhindern
+                }
+            }
+        }
+
+        foreach ($categoryNames as $categoryName) {
+            $category = new Category($gDb);
+            if (!$category->readDataByColumns(array('cat_name_intern' => $categoryName, 'cat_type' => 'USF'))) {
+                continue;
+            }
+            $sql = 'SELECT COUNT(*) FROM ' . TBL_USER_FIELDS . ' WHERE usf_cat_id = ? -- cat_id';
+            if ((int) $gDb->queryPrepared($sql, array((int) $category->getValue('cat_id')))->fetchColumn() > 0) {
+                continue;
+            }
+            try {
+                $category->delete();
+            } catch (\Throwable $e) {
+                // z. B. letzte Kategorie ihrer Art: dann bleibt sie bestehen
+            }
+        }
+
+        // die Profilfelder liegen im Cache der Sessions
+        if (isset($gCurrentSession)) {
+            $gCurrentSession->reloadAllSessions();
+        }
     }
 
     /**

@@ -353,7 +353,8 @@
     <string name="PLG_MEMBERSHIPFEE_NOT_CHANGE">nicht ändern</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SATISFIED">nicht erfüllt</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SAVED_SETTINGS_LOST">Nach jedem Hinzufügen oder Löschen einer Konfiguration ist der Speichern-Button zu betätigen.</string>
-    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Beim Entfernen werden die Konfiguration, die Zugriffsrollen und die E-Mail-Texte des Mitgliedsbeitrags in allen Organisationen gelöscht. Die Profilfelder mit den Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) bleiben erhalten. Wer auch sie löschen möchte, nutzt vorher in jeder Organisation in den Einstellungen des Plugins die Deinstallation.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen, die E-Mail-Texte sowie die Profilfelder des Mitgliedsbeitrags mit allen Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) gelöscht. Sichere vorher die Datenbank, falls du die Daten noch brauchst.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen und die E-Mail-Texte des Mitgliedsbeitrags gelöscht. Die Profilfelder mit den Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) bleiben erhalten, weil #VAR1# sie verwendet.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Systembenachrichtigung</string>  
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Es ist nichts ausgewählt.</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Anzahl</string>

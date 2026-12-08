@@ -31,7 +31,12 @@ Hooks::addFilter('plugin_removal_warnings', static function (array $warnings, Pl
     global $gL10n;
 
     if ($plugin->id === Installation::PLUGIN_ID) {
-        $warnings[] = $gL10n->get('PLG_MEMBERSHIPFEE_REMOVAL_WARNING');
+        $dependentPlugins = Installation::getInstalledDependentPlugins();
+        if ($dependentPlugins === array()) {
+            $warnings[] = $gL10n->get('PLG_MEMBERSHIPFEE_REMOVAL_WARNING');
+        } else {
+            $warnings[] = $gL10n->get('PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS', array(implode(', ', $dependentPlugins)));
+        }
     }
     return $warnings;
 }, 20, 2, Installation::PLUGIN_ID);
