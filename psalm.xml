@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="8"
+    findUnusedBaselineEntry="false"
+    findUnusedCode="false"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
+>
+    <projectFiles>
+        <directory name="." />
+            <ignoreFiles allowMissingFiles="true">
+                <directory name="vendor" />
+            </ignoreFiles>
+    </projectFiles>
+
+    <!-- Unbekannte Admidio-Klassen/Funktionen ignorieren, damit nur Sicherheitslücken gemeldet werden -->
+    <issueHandlers>
+        <UndefinedClass errorLevel="suppress" />
+        <UndefinedFunction errorLevel="suppress" />
+        <UndefinedGlobalVariable errorLevel="suppress" />
+        <UndefinedConstant errorLevel="suppress" />
+        <!-- Die Includes system/common.php und system/login_valid.php gehören zum Admidio-Core, der im Scan nicht vorhanden ist -->
+        <MissingFile errorLevel="suppress" />
+        <!-- Admidio\Infrastructure\Exception gehört zum Admidio-Core; ohne ihn weiß Psalm nicht, dass sie Throwable ist -->
+        <InvalidThrow errorLevel="suppress" />
+        <InvalidCatch errorLevel="suppress" />
+        <!-- Klassen des Admidio-Core fehlen im Scan; davon abhängige Klassen meldet Psalm sonst als unvollständig -->
+        <MissingDependency errorLevel="suppress" />
+        <!-- Der Dateiname läuft vorher durch FileSystemUtils::getSanitizedPathEntry() (nur A-Z, a-z, 0-9, Punkt, Unterstrich,
+             Bindestrich); die Funktion gehört zum Admidio-Core und ist Psalm im Scan unbekannt -->
+        <TaintedHeader>
+            <errorLevel type="suppress">
+                <file name="modules/bill_export.php" />
+                <file name="modules/pre_notification_export.php" />
+                <file name="modules/sepa_export.php" />
+                <file name="modules/sepa_export_pain.008.001.08.php" />
+            </errorLevel>
+        </TaintedHeader>
+        <!-- sepa_export.php und sepa_export_pain.008.001.08.php geben eine SEPA-XML- bzw. Kontrolldatei (CSV/XLSX) als Download aus (Content-Disposition: attachment), keine HTML-Seite -->
+        <TaintedHtml>
+            <errorLevel type="suppress">
+                <file name="modules/sepa_export.php" />
+                <file name="modules/sepa_export_pain.008.001.08.php" />
+            </errorLevel>
+        </TaintedHtml>
+        <TaintedTextWithQuotes>
+            <errorLevel type="suppress">
+                <file name="modules/sepa_export.php" />
+                <file name="modules/sepa_export_pain.008.001.08.php" />
+            </errorLevel>
+        </TaintedTextWithQuotes>
+        <!-- Psalm kennt die dynamischen Kindelemente von SimpleXMLElement nicht und hält addChild() daher für toten Code -->
+        <NoValue>
+            <errorLevel type="suppress">
+                <file name="modules/sepa_export_pain.008.001.08.php" />
+            </errorLevel>
+        </NoValue>
+        <!-- configdata.php und uninstall.php werden auch aus Funktionen heraus eingebunden und holen sich die Admidio-Globals per global -->
+        <InvalidGlobal>
+            <errorLevel type="suppress">
+                <file name="src/configdata.php" />
+                <file name="modules/uninstall.php" />
+            </errorLevel>
+        </InvalidGlobal>
+    </issueHandlers>
+</psalm>
