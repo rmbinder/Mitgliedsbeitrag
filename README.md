@@ -33,7 +33,7 @@ The page *Installation* (`modules/install_db.php`) still compares the expected p
 - *Administration → Extensions → Remove* deletes the access roles, the configuration and the e-mail texts of **all** organisations. The profile fields with the member data are deleted as well, unless another installed plugin uses them (`Installation::DEPENDENT_PLUGINS`, currently `cashbook`); Admidio shows which case applies before removing.
 
 ## Overview widget
-The widget on the overview page shows the logged-in member their fee, fee text, payment method (direct debit with masked IBAN or invoice/transfer), payment date and due date. Under *Administration → Settings → Overview extensions* (or the settings of the plugin in *Administration → Extensions*) an administrator decides whether it is shown always, only while the fee is unpaid, or never. It is only visible to logged-in persons. Fee-free members (no fee and no active role with a fee, e.g. honorary members) see a "fee-free" note with *always*; with *only while unpaid* the widget is hidden for them.
+The widget on the overview page shows the logged-in member their fee, fee text, payment method (direct debit with masked IBAN or invoice/transfer), payment date and due date. Under *Administration → Settings → Overview extensions* (or the settings of the plugin in *Administration → Extensions*) an administrator decides whether it is shown always, only while the fee is unpaid, or never. It is only visible to logged-in persons. Members without an own fee (e.g. honorary members or family members whose fee is paid by someone else) never see the widget.
 
 ## Default values and languages
 Default values that the plugin writes to the database come from the language files, in the language that is active at that moment:

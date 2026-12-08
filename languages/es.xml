@@ -558,10 +558,9 @@
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">from account #VAR1#</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
-    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">The widget is only visible to logged-in persons and shows every member only their own data. Always: the widget appears on the overview page; fee-free members (e.g. honorary members) see a short note. Only while the fee is unpaid: a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Never: the widget is not shown; the plugin itself remains available.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">The widget is only visible to logged-in persons and shows every member only their own data. Always: the widget appears on the overview page – but only for members with a calculated fee. Only while the fee is unpaid: a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Never: the widget is not shown; the plugin itself remains available.</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER">Never</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
-    <string name="PLG_MEMBERSHIPFEE_WIDGET_FEE_FREE">You do not have to pay a fee (fee-free).</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Payment method</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Pay yourself – by invoice/bank transfer</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">con datos bancarios</string>

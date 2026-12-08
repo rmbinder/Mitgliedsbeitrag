@@ -3,10 +3,6 @@
 
     {if !$valid_login}
         <p class="mb-0 text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_OVERVIEW_NOVALIDLOGIN')}</p>
-    {elseif $overview_fee_free}
-        <p class="mb-0"><i class="bi bi-gift text-success" aria-hidden="true"></i> {$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_FEE_FREE')}</p>
-    {elseif $overview_no_data != ''}
-        <p class="mb-0 text-body-secondary">{$overview_no_data}</p>
     {else}
         <dl class="row mb-0">
             <dt class="col-6 col-sm-5 fw-normal text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_FEE')}</dt>

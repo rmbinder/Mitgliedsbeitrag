@@ -558,10 +558,9 @@
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">vom Konto #VAR1#</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Widget anzeigen</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Immer</string>
-    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">Das Widget ist nur für angemeldete Personen sichtbar und zeigt jedem Mitglied nur die eigenen Angaben. Immer: Das Widget erscheint auf der Übersichtsseite; beitragsfreie Mitglieder (z. B. Ehrenmitglieder) sehen einen kurzen Hinweis. Nur solange der Beitrag offen ist: Ein Mitglied sieht das Widget nur, wenn für es ein Beitrag berechnet und noch kein Bezahlt-Datum eingetragen ist. Niemals: Das Widget wird nicht angezeigt; das Plugin selbst bleibt nutzbar.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">Das Widget ist nur für angemeldete Personen sichtbar und zeigt jedem Mitglied nur die eigenen Angaben. Immer: Das Widget erscheint auf der Übersichtsseite – aber nur für Mitglieder, für die ein Beitrag berechnet ist. Nur solange der Beitrag offen ist: Ein Mitglied sieht das Widget nur, wenn für es ein Beitrag berechnet und noch kein Bezahlt-Datum eingetragen ist. Niemals: Das Widget wird nicht angezeigt; das Plugin selbst bleibt nutzbar. Mitglieder ohne Beitrag (z. B. Ehrenmitglieder) sehen das Widget in keinem Modus.</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER">Niemals</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Nur solange der Beitrag offen ist</string>
-    <string name="PLG_MEMBERSHIPFEE_WIDGET_FEE_FREE">Für Sie ist kein Beitrag zu zahlen (beitragsfrei).</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Zahlungsart</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Selbst zahlen – per Rechnung/Überweisung</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">mit Kontodaten</string>
