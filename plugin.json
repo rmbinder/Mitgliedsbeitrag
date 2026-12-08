@@ -30,6 +30,16 @@
             "label": "ORG_ACCESS_TO_PLUGIN",
             "description": "ORG_ACCESS_TO_PLUGIN_DESC"
         },
+        "mitgliedsbeitrag_widget_display": {
+            "type": "enum",
+            "default": "always",
+            "values": {
+                "always": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS",
+                "open_only": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY"
+            },
+            "label": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY",
+            "description": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC"
+        },
         "mitgliedsbeitrag_overview_sequence": {
             "type": "integer",
             "default": 30

@@ -550,6 +550,10 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Scopul prevăzut</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Vezi definițiile</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Aici puteți defini coloanele pentru vizualizările "Plăți contribuții", "Gestionarea mandatelor", "Termene de scadență" și "Facturi"".</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">cu datele contului</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Cu data de scadență</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Prin e-mail</string>     

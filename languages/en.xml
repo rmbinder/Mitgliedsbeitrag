@@ -550,6 +550,10 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Intended purpose</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">View definitions</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Here you can define the columns for the views contribution payments, mandate management, due dates and invoices.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">with account data</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">With due date</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">With email</string>    

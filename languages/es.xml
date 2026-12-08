@@ -550,6 +550,10 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Concepto</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Definición de vistas</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Aquí puedes definir las columnas de las vistas Pagos de cuotas, Gestión de mandatos, Fecha de vencimiento y Factura.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">con datos bancarios</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Con fecha de vencimiento</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Con correo electrónico</string>    

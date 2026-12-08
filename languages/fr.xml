@@ -550,6 +550,10 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Motif de paiement</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Définition d\'affichage</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Ici, vous pouvez définir les colonnes pour les vues Paiements de la prime, Gestion des mandats, Date d'échéance et Factures.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">avec les données du compte</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Avec date d\'échéance</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Par courriel</string>    

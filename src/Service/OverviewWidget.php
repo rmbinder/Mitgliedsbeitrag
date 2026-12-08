@@ -6,7 +6,8 @@
  * Zeigt dem angemeldeten Mitglied seinen Beitrag, den Beitragstext, das Bezahlt-Datum und die
  * Fälligkeit. Wer das Widget sieht und an welcher Stelle es steht, wird in den Einstellungen unter
  * "Übersicht & Erweiterungen" festgelegt (Einstellungen mitgliedsbeitrag_plugin_enabled und
- * mitgliedsbeitrag_overview_sequence aus plugin.json).
+ * mitgliedsbeitrag_overview_sequence aus plugin.json). Mit mitgliedsbeitrag_widget_display =
+ * "open_only" erscheint es nur, solange der Beitrag des Mitglieds offen ist.
  *
  * @copyright The Admidio Team
  * @see https://www.admidio.org/
@@ -91,6 +92,14 @@ final class OverviewWidget
                 $variables['overview_paid'] = (string) $user->getValue('PAID' . $gCurrentOrgId);
                 $variables['overview_duedate'] = (string) $user->getValue('DUEDATE' . $gCurrentOrgId);
             }
+        }
+
+        // Einstellung "Widget anzeigen: nur solange der Beitrag offen ist": ohne Beitrag oder mit
+        // Bezahlt-Datum erscheint das Widget gar nicht (auch nicht für Besucher)
+        $settings = $plugin->getSettingValues();
+        if (($settings['mitgliedsbeitrag_widget_display'] ?? 'always') === 'open_only'
+            && ($variables['overview_fee'] === '' || $variables['overview_paid'] !== '')) {
+            return '';
         }
 
         return $plugin->renderTemplate($page, 'overview.plugin.membershipfee.tpl', $variables);
