@@ -11,7 +11,7 @@ Online documentation is available here: https://www.admidio.org/dokuwiki/doku.ph
 - MySQL/MariaDB or PostgreSQL
 
 ## Installation
-1. Upload the plugin archive under *Administration → Extensions* (or copy the folder `mitgliedsbeitrag` to `plugins/`).
+1. Upload the plugin archive under *Administration → Extensions* (or copy the folder `membershipfee` to `plugins/`).
 2. Enable the plugin for the organisation. Admidio creates the menu entry; the plugin then sets up the organisation by itself:
    - the configuration (table `adm_plugin_preferences`, shared with other plugins of the same author),
    - the categories and profile fields (membership number, fee, paid, mandate, IBAN, …),
@@ -22,10 +22,9 @@ The page *Installation* (`modules/install_db.php`) still compares the expected p
 
 ## Updating from Admidio 5 (plugin version 6.x)
 1. Update Admidio to version 6. The update moves the plugin folder from `adm_plugins/` to `plugins/`.
-2. Upload this version under *Administration → Extensions*; it replaces the old folder.
-   When copying the files by hand, delete the old folder first (the old files under `system/` and `classes/` are no longer used).
+2. Delete the old plugin folder `plugins/mitgliedsbeitrag` (or `plugins/MembershipFee`) and upload this version under *Administration → Extensions*. It is installed in the folder `membershipfee`, which is also its plugin ID.
 3. Enable the plugin. The existing installation is detected (entries starting with `PMB__` in `adm_plugin_preferences`) and taken over:
-   configuration, profile fields with all member data, access role and e-mail texts stay as they are, and the old menu entry keeps its *Visible for* settings.
+   configuration, profile fields with all member data, access role and e-mail texts stay as they are, and the old menu entry keeps its *Visible for* settings. Its URL is corrected as well (the update to Admidio 6 turns `/adm_plugins/…` into `plugins/…` without the leading slash, which breaks the link).
 4. In every further organisation that used the plugin, enable it once as well.
 
 ## Uninstalling

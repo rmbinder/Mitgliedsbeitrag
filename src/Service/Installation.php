@@ -39,7 +39,13 @@ final class Installation
     /**
      * Die Plugin-ID (= Name des Plugin-Ordners)
      */
-    public const PLUGIN_ID = 'mitgliedsbeitrag';
+    public const PLUGIN_ID = 'membershipfee';
+
+    /**
+     * Ordnernamen früherer Versionen unter adm_plugins/ (Admidio 5), klein geschrieben.
+     * "MembershipFee" wird über den Vergleich in Kleinbuchstaben ebenfalls erkannt.
+     */
+    public const LEGACY_FOLDERS = array('mitgliedsbeitrag', 'membershipfee');
 
     /**
      * Name der Konfigurationstabelle ohne Präfix. Die Tabelle wird von mehreren Plugins
@@ -285,15 +291,25 @@ final class Installation
             return;
         }
 
-        // Admidio 5 legte den Menüpunkt mit der URL /adm_plugins/<Ordner>/index.php an; das Update auf
-        // Admidio 6 ersetzt adm_plugins durch plugins
+        // Admidio 5 legte den Menüpunkt mit der URL /adm_plugins/<Ordner>/index.php an. Das Update auf
+        // Admidio 6 macht daraus plugins/<Ordner>/index.php (ohne führenden Schrägstrich, dadurch ist
+        // der Link kaputt). Der Ordner hieß je nach Version mitgliedsbeitrag oder MembershipFee.
+        // Der Menüpunkt wird übernommen und bekommt die richtige URL.
+        $conditions = array();
+        $params = array();
+        foreach (self::LEGACY_FOLDERS as $folder) {
+            $conditions[] = 'LOWER(men_url) LIKE ?';
+            $params[] = '%plugins/' . $folder . '/index.php';
+        }
+        $params[] = '%/modules/%';
+
         $sql = 'SELECT men_id
                   FROM ' . TBL_MENU . '
                  WHERE men_com_id IS NULL
-                   AND men_url LIKE ? -- %plugins/mitgliedsbeitrag/index.php
+                   AND (' . implode(' OR ', $conditions) . ') -- %plugins/<Ordner>/index.php
                    AND men_url NOT LIKE ? -- %/modules/%
               ORDER BY men_id';
-        $statement = $gDb->queryPrepared($sql, array('%plugins/' . self::PLUGIN_ID . '/index.php', '%/modules/%'));
+        $statement = $gDb->queryPrepared($sql, $params);
         $menuId = $statement->fetchColumn();
         if ($menuId === false) {
             return;

@@ -5,7 +5,7 @@
  *
  * Zeigt dem angemeldeten Mitglied seinen Beitrag, den Beitragstext, das Bezahlt-Datum und die
  * Fälligkeit. Sichtbar nur für angemeldete Personen und nur für Mitglieder mit Beitrag. Mit
- * mitgliedsbeitrag_widget_display = "open_only" erscheint es nur, solange der Beitrag offen ist,
+ * membershipfee_widget_display = "open_only" erscheint es nur, solange der Beitrag offen ist,
  * mit "never" gar nicht.
  *
  * @copyright The Admidio Team
@@ -55,7 +55,7 @@ final class OverviewWidget
 
     /**
      * Erzeugt das HTML des Widgets. Ob es überhaupt angezeigt wird, hat Admidio vorher anhand der
-     * Einstellung mitgliedsbeitrag_plugin_enabled entschieden.
+     * Einstellung membershipfee_plugin_enabled entschieden.
      *
      * @param PagePresenter $page
      * @param Plugin $plugin
@@ -106,7 +106,7 @@ final class OverviewWidget
         // Einstellung "Widget anzeigen": "never" blendet das Widget ganz aus; bei "open_only"
         // erscheint es nur ohne Bezahlt-Datum (und nicht für Besucher)
         $settings = $plugin->getSettingValues();
-        $display = $settings['mitgliedsbeitrag_widget_display'] ?? 'always';
+        $display = $settings['membershipfee_widget_display'] ?? 'always';
         if ($display === 'never') {
             return '';
         }

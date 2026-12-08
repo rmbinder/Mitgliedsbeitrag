@@ -1,5 +1,5 @@
 {
-    "id": "mitgliedsbeitrag",
+    "id": "membershipfee",
     "name": "PLG_MEMBERSHIPFEE_NAME",
     "description": "PLG_MEMBERSHIPFEE_NAME_DESC",
     "version": "7.0.0",
@@ -19,7 +19,7 @@
         "sequence": 30
     },
     "settings": {
-        "mitgliedsbeitrag_plugin_enabled": {
+        "membershipfee_plugin_enabled": {
             "type": "enum",
             "default": "2",
             "values": {
@@ -28,7 +28,7 @@
                 "2": "ORG_ONLY_FOR_REGISTERED_USER"
             }
         },
-        "mitgliedsbeitrag_widget_display": {
+        "membershipfee_widget_display": {
             "type": "enum",
             "default": "always",
             "values": {
@@ -39,7 +39,7 @@
             "label": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY",
             "description": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC"
         },
-        "mitgliedsbeitrag_overview_sequence": {
+        "membershipfee_overview_sequence": {
             "type": "integer",
             "default": 30
         }

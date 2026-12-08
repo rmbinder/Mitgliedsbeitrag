@@ -5,9 +5,10 @@
 First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 
 ### Changed
+- Plugin ID and folder name `membershipfee` (previously `mitgliedsbeitrag` or `MembershipFee`). The old menu entry is taken over and its URL corrected.
 - Plugin manifest `plugin.json`; installation, update and removal through the plugin manager of Admidio 6 (*Administration → Extensions*).
 - Pages moved from `system/` to `modules/`, classes from `classes/` to `src/` (namespace `AdmidioPlugin\MembershipFee\`, loaded through the autoload mapping of the manifest).
-- Links to the pages use `Plugin::getUrl()`, so they also work when Admidio publishes the pages under `modules/mitgliedsbeitrag/`.
+- Links to the pages use `Plugin::getUrl()`, so they also work when Admidio publishes the pages under `modules/membershipfee/`.
 - The menu entry is created by Admidio. When the plugin is enabled for an organisation, configuration, profile fields and access role are set up automatically, and the access role is entered under *Visible for* of the menu entry.
 - Existing installations of version 6.x are detected and taken over; the old menu entry keeps its rights.
 - The configuration table is also created on PostgreSQL.

@@ -4,7 +4,7 @@ Version 7 des Plugins läuft ab Admidio 6.0 (PHP 8.2 oder neuer, MySQL/MariaDB o
 Für Admidio 5 bleibt Version 6.x zuständig.
 
 ## Installieren
-1. Das Plugin-Archiv unter *Administration → Erweiterungen* hochladen (oder den Ordner `mitgliedsbeitrag` nach `plugins/` kopieren).
+1. Das Plugin-Archiv unter *Administration → Erweiterungen* hochladen (oder den Ordner `membershipfee` nach `plugins/` kopieren).
 2. Das Plugin für die Organisation aktivieren. Den Menüpunkt legt Admidio an. Das Plugin richtet die Organisation danach selbst ein:
    - die Konfiguration (Tabelle `adm_plugin_preferences`, die auch andere Plugins desselben Autors nutzen),
    - die Kategorien und Profilfelder (Mitgliedsnummer, Beitrag, Bezahlt, Mandat, IBAN …),
@@ -15,10 +15,9 @@ Die Seite *Installation* (`modules/install_db.php`) vergleicht weiterhin die erw
 
 ## Update von Admidio 5 (Plugin-Version 6.x)
 1. Admidio auf Version 6 aktualisieren. Das Update verschiebt den Plugin-Ordner von `adm_plugins/` nach `plugins/`.
-2. Diese Version unter *Administration → Erweiterungen* hochladen; sie ersetzt den alten Ordner.
-   Wer die Dateien von Hand kopiert, löscht vorher den alten Ordner (die alten Dateien unter `system/` und `classes/` werden nicht mehr verwendet).
+2. Den alten Plugin-Ordner `plugins/mitgliedsbeitrag` (bzw. `plugins/MembershipFee`) löschen und diese Version unter *Administration → Erweiterungen* hochladen. Sie wird im Ordner `membershipfee` installiert, das ist zugleich die Plugin-ID.
 3. Das Plugin aktivieren. Die bestehende Installation wird erkannt (Einträge mit `PMB__` in `adm_plugin_preferences`) und übernommen:
-   Konfiguration, Profilfelder mit allen Mitgliederdaten, Zugriffsrolle und E-Mail-Texte bleiben unverändert, der alte Menüpunkt behält seine Einstellung *Sichtbar für*.
+   Konfiguration, Profilfelder mit allen Mitgliederdaten, Zugriffsrolle und E-Mail-Texte bleiben unverändert, der alte Menüpunkt behält seine Einstellung *Sichtbar für*. Seine URL wird dabei korrigiert (das Update auf Admidio 6 macht aus `/adm_plugins/…` ein `plugins/…` ohne führenden Schrägstrich, wodurch der Link nicht mehr funktioniert).
 4. In jeder weiteren Organisation, die das Plugin genutzt hat, das Plugin ebenfalls einmal aktivieren.
 
 ## Entfernen
