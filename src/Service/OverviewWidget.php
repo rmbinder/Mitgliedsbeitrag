@@ -106,10 +106,14 @@ final class OverviewWidget
             }
         }
 
-        // Einstellung "Widget anzeigen: nur solange der Beitrag offen ist": ohne Beitrag oder mit
-        // Bezahlt-Datum erscheint das Widget gar nicht (auch nicht für Besucher)
+        // Einstellung "Widget anzeigen": "never" blendet das Widget ganz aus; bei "open_only"
+        // erscheint es ohne Beitrag oder mit Bezahlt-Datum nicht (auch nicht für Besucher)
         $settings = $plugin->getSettingValues();
-        if (($settings['mitgliedsbeitrag_widget_display'] ?? 'always') === 'open_only'
+        $display = $settings['mitgliedsbeitrag_widget_display'] ?? 'always';
+        if ($display === 'never') {
+            return '';
+        }
+        if ($display === 'open_only'
             && ($variables['overview_fee'] === '' || $variables['overview_paid'] !== '')) {
             return '';
         }

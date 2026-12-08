@@ -27,15 +27,16 @@
                 "1": "SYS_ENABLED",
                 "2": "ORG_ONLY_FOR_REGISTERED_USER"
             },
-            "label": "ORG_ACCESS_TO_PLUGIN",
-            "description": "ORG_ACCESS_TO_PLUGIN_DESC"
+            "label": "PLG_MEMBERSHIPFEE_WIDGET_ACCESS",
+            "description": "PLG_MEMBERSHIPFEE_WIDGET_ACCESS_DESC"
         },
         "mitgliedsbeitrag_widget_display": {
             "type": "enum",
             "default": "always",
             "values": {
                 "always": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS",
-                "open_only": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY"
+                "open_only": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY",
+                "never": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER"
             },
             "label": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY",
             "description": "PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC"

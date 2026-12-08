@@ -553,12 +553,15 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Concepto</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Definición de vistas</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Aquí puedes definir las columnas de las vistas Pagos de cuotas, Gestión de mandatos, Fecha de vencimiento y Factura.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_ACCESS">Widget visible to</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_ACCESS_DESC">Defines who can see the widget on the overview page. Visitors who are not logged in only see a note that the information is available after logging in. This setting does not affect the pages of the plugin. (Default: logged-in persons only)</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE">Collected on</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT">Direct debit – the fee will be collected</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">from account #VAR1#</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
-    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">Always: the widget appears on the overview page. Only while the fee is unpaid: a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Never: the widget is not shown; the plugin itself remains available.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER">Never</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Payment method</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Pay yourself – by invoice/bank transfer</string>

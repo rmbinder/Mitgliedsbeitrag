@@ -27,8 +27,8 @@ Die Seite *Installation* (`modules/install_db.php`) vergleicht weiterhin die erw
   Die Profilfelder mit den Mitgliederdaten werden ebenfalls gelöscht, außer ein anderes installiertes Plugin benutzt sie mit (`Installation::DEPENDENT_PLUGINS`, derzeit `cashbook`). Admidio zeigt vor dem Entfernen an, welcher Fall gilt.
 
 ## Übersichts-Widget
-Das Widget auf der Übersichtsseite zeigt dem angemeldeten Mitglied Beitrag, Beitragstext, Bezahlt-Datum und Fälligkeit.
-Unter *Einstellungen → Übersicht & Erweiterungen* legt ein Administrator fest, wer es sieht und ob es immer oder nur solange der Beitrag offen ist angezeigt wird.
+Das Widget auf der Übersichtsseite zeigt dem angemeldeten Mitglied Beitrag, Beitragstext, Zahlungsart (Lastschrift mit maskierter IBAN oder Rechnung/Überweisung), Bezahlt-Datum und Fälligkeit.
+Unter *Administration → Einstellungen → Übersicht Erweiterungen* (oder über die Einstellungen des Plugins unter *Administration → Erweiterungen*) legt ein Administrator fest, wer es sieht und ob es immer, nur solange der Beitrag offen ist, oder niemals angezeigt wird.
 
 ## Hinweis zur Dokumentation
 Die Handbücher unter `docs/` (PDF/DOCX) beschreiben noch die Installation unter Admidio 5. Für Admidio 6 gilt diese Seite.
