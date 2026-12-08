@@ -21,11 +21,16 @@ Online documentation is available here: https://www.admidio.org/dokuwiki/doku.ph
 The page *Installation* (`modules/install_db.php`) still compares the expected profile fields with the existing ones and creates missing ones.
 
 ## Updating from Admidio 5 (plugin version 6.x)
-1. Update Admidio to version 6. The update moves the plugin folder from `adm_plugins/` to `plugins/`.
-2. Delete the old plugin folder `plugins/mitgliedsbeitrag` (or `plugins/MembershipFee`) and upload this version under *Administration → Extensions*. It is installed in the folder `membershipfee`, which is also its plugin ID.
-3. Enable the plugin. The existing installation is detected (entries starting with `PMB__` in `adm_plugin_preferences`) and taken over:
+Version 6.x was installed in the folder `MembershipFee` (or `mitgliedsbeitrag`). From version 7 on the folder and the plugin ID are written in lower case: `membershipfee`. Admidio does not rename the old folder.
+
+1. Make a backup of the database and of the folder `adm_my_files`.
+2. Update Admidio to version 6. The update moves the old plugin folder from `adm_plugins/` to `plugins/`.
+3. In the plugin manager (*Administration → Extensions*) the old plugin `MembershipFee` is listed under *Incompatible plugins* because it has no `plugin.json`. Remove it with the trash icon. The confirmation says that all data of the plugin are deleted, but only the old files are removed: configuration, profile fields with all member data, access role, e-mail texts and menu entry are kept.
+4. Upload this version. It is installed in the folder `membershipfee` and enabled. The existing installation is detected (entries starting with `PMB__` in `adm_plugin_preferences`) and taken over:
    configuration, profile fields with all member data, access role and e-mail texts stay as they are, and the old menu entry keeps its *Visible for* settings. Its URL is corrected as well (the update to Admidio 6 turns `/adm_plugins/…` into `plugins/…` without the leading slash, which breaks the link).
-4. In every further organisation that used the plugin, enable it once as well.
+5. In every further organisation that used the plugin, enable it once as well.
+
+If the old plugin is removed only after this version was uploaded, Admidio disables the new version at the same time. Enable it again in the plugin manager; nothing else is lost.
 
 ## Uninstalling
 - *Settings → Uninstallation* in the plugin deletes the access role, the configuration, the e-mail texts and the profile fields and categories **of the current organisation** and disables the plugin there.
