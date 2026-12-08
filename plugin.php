@@ -14,6 +14,7 @@
 use Admidio\Hooks\Hooks;
 use Admidio\Infrastructure\Plugins\Plugin;
 use AdmidioPlugin\MembershipFee\Service\Installation;
+use AdmidioPlugin\MembershipFee\Service\OverviewWidget;
 
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     exit('This page may not be called directly!');
@@ -40,3 +41,6 @@ Hooks::addFilter('plugin_removal_warnings', static function (array $warnings, Pl
     }
     return $warnings;
 }, 20, 2, Installation::PLUGIN_ID);
+
+/* Widget auf der Übersichtsseite: eigener Beitrag, Bezahlt-Datum und Fälligkeit */
+OverviewWidget::register();
