@@ -23,6 +23,8 @@
  *****************************************************************************/
 
 namespace AdmidioPlugin\MembershipFee\Config;
+
+use AdmidioPlugin\MembershipFee\Service\Installation;
  
 class ConfigTable
 {
@@ -41,12 +43,10 @@ class ConfigTable
      */
     public function __construct()
     {
-        global $g_tbl_praefix;
-
         require_once(__DIR__ . '/../version.php');
         include(__DIR__ . '/../configdata.php');
 
-        $this->table_name = $g_tbl_praefix.'_plugin_preferences';
+        $this->table_name = TABLE_PREFIX . Installation::CONFIG_TABLE;
 
         if(isset($plugin_version))
         {
@@ -69,26 +69,8 @@ class ConfigTable
      */
     public function init()
     {
-        // pruefen, ob es die Tabelle bereits gibt
-        $sql = 'SELECT * FROM '.$this->table_name;
-        $pdoStatement = $GLOBALS['gDb']->queryPrepared($sql, array(), false);
-
-        // Check the query for results in case installation is running at this time and the config file is already created but database is not installed so far
-        if ($pdoStatement === false)
-        {
-            // Tabelle ist nicht vorhanden --> anlegen
-            $sql = 'CREATE TABLE '.$this->table_name.' (
-                plp_id      integer     unsigned not null AUTO_INCREMENT,
-                plp_org_id  integer     unsigned not null,
-                plp_name    varchar(255) not null,
-                plp_value   text,
-                primary key (plp_id) )
-                engine = InnoDB
-                auto_increment = 1
-                default character set = utf8
-                collate = utf8_unicode_ci';
-            $GLOBALS['gDb']->queryPrepared($sql);
-        }
+        // Tabelle anlegen, falls es sie noch nicht gibt (MySQL/MariaDB und PostgreSQL)
+        Installation::createConfigTable();
 
         $this->read();
 

@@ -18,6 +18,7 @@
  */
 use Admidio\Infrastructure\Exception;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\Installation;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -37,21 +38,17 @@ try {
     if ($checked === 1) {
         // Nur Update der Konfigurationstabelle (Konfigurationdaten sind vorhanden, der Stand ist aber unterschiedlich zur Version.php)
         $pPreferences->init();
-    } elseif ($checked === 2) {
-        // Detaillierte Installationsroutine durchlaufen (mind. ein Profilfeld fehlt)
-        $urlInst = mbUrl('install_db.php');
-        $gMessage->show($gL10n->get('PLG_MEMBERSHIPFEE_INSTALL_DETAILED_DESC', array(
-            '<a href="' . $urlInst . '">' . $urlInst . '</a>'
-        )), $gL10n->get('PLG_MEMBERSHIPFEE_ATTENTION'));
     }
 
     $pPreferences->read();
-    // prüfen, ob role_id und/ item_id gespeichert sind (Wichtig für eine Deinstallation; evtl. ist eine vorher durchgeführte Deinstallation fehlgeschlagen)
-    if ($pPreferences->config['install']['access_role_id'] == 0 || $pPreferences->config['install']['menu_item_id'] == 0) {
-        $urlInst = mbUrl('install.php');
-        $gMessage->show($gL10n->get('PLG_MEMBERSHIPFEE_INSTALL_UPDATE_REQUIRED', array(
-            '<a href="' . $urlInst . '">' . $urlInst . '</a>'
-        )));
+
+    // Normalerweise richtet Admidio das Plugin beim Aktivieren für die Organisation ein (Aktion "plugin_enabled").
+    // Fehlt etwas (Profilfelder, Zugriffsrolle, Menüpunkt), holt ein Administrator die Einrichtung hier nach.
+    if ($checked === 2 || (int) ($pPreferences->config['install']['access_role_id'] ?? 0) === 0 || (int) ($pPreferences->config['install']['menu_item_id'] ?? 0) === 0) {
+        if (! $gCurrentUser->isAdministrator()) {
+            throw new Exception('SYS_NO_RIGHTS');
+        }
+        Installation::setupOrganization();
     }
 
     admRedirect(mbUrl('membership_fee.php'));
