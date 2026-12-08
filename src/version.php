@@ -19,6 +19,6 @@ if (basename($_SERVER['SCRIPT_FILENAME']) === 'version.php') {
 $pluginManifest = json_decode((string) file_get_contents(__DIR__ . '/../plugin.json'), true);
 
 $plugin_version = (string) ($pluginManifest['version'] ?? '');
-$plugin_stand = '06.12.2026';
+$plugin_stand = '07.12.2026';
 
 unset($pluginManifest);
