@@ -2,8 +2,7 @@
         {$attribute@key}="{$attribute}"
     {/foreach}>
     
-    {$l10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTION_DELETE_DESC')}
-    <br><br>          
+    <p>{$l10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTION_DELETE_DESC')}</p>
     {include 'sys-template-parts/form.radio.tpl' data=$elements['delete']} 
                               
     {include 'sys-template-parts/form.button.tpl' data=$elements['adm_button_delete']} 

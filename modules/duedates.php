@@ -460,7 +460,7 @@ try {
 
         $smarty = $page->createSmartyObject();
         $smarty->assign('l10n', $gL10n);
-        $smarty->assign('classTable', 'table table-condensed table-hover');
+        $smarty->assign('classTable', 'table table-sm table-hover');
 
         $smarty->assign('columnAlign', $data['column_align']);
         $smarty->assign('headers', $data['headers']);

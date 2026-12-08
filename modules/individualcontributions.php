@@ -222,7 +222,7 @@ try {
 
         $smarty = $page->createSmartyObject();
         $smarty->assign('l10n', $gL10n);
-        $smarty->assign('classTable', 'table table-condensed table-hover');
+        $smarty->assign('classTable', 'table table-sm table-hover');
 
         $smarty->assign('columnAlign', $data['column_align']);
         $smarty->assign('columnWidth', $data['column_width']);
@@ -333,7 +333,7 @@ try {
 
         $smarty = $page->createSmartyObject();
         $smarty->assign('l10n', $gL10n);
-        $smarty->assign('classTable', 'table table-condensed table-hover');
+        $smarty->assign('classTable', 'table table-sm table-hover');
         $smarty->assign('columnAlign', $data['column_align']);
         $smarty->assign('columnWidth', $data['column_width']);
         $smarty->assign('headers', $data['headers']);
@@ -402,7 +402,7 @@ try {
         }
         $smarty = $page->createSmartyObject();
         $smarty->assign('l10n', $gL10n);
-        $smarty->assign('classTable', 'table table-condensed table-hover');
+        $smarty->assign('classTable', 'table table-sm table-hover');
         $smarty->assign('columnAlign', $data['column_align']);
         $smarty->assign('columnWidth', $data['column_width']);
         $smarty->assign('headers', $data['headers']);

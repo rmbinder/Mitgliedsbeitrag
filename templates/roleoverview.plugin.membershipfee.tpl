@@ -10,7 +10,7 @@
         <tbody>                        
             {if count($rows) eq 0}
                 <tr>
-                    <td colspan="{count($headers)}" style="text-align: center;">{$l10n->get('SYS_NO_MATCHING_ENTRIES')}</td>
+                    <td colspan="{count($headers)}" class="text-center">{$l10n->get('SYS_NO_MATCHING_ENTRIES')}</td>
                 </tr>
             {else}
                 {foreach $rows as $row}

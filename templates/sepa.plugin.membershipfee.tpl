@@ -20,7 +20,7 @@
                 <tbody>          
                     {if count($rows) eq 0}
                         <tr>
-                            <td colspan="{count($headers)}" style="text-align: center;">{$l10n->get('SYS_NO_DATA_FOUND')}</td>
+                            <td colspan="{count($headers)}" class="text-center">{$l10n->get('SYS_NO_DATA_FOUND')}</td>
                         </tr>
                     {else}
                         {foreach $rows as $row}

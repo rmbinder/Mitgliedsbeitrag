@@ -140,7 +140,7 @@ try {
 
     $table->setColumnAlignByArray($data['column_align']);
     $smarty = $page->createSmartyObject();
-    $smarty->assign('classTable', 'table table-condensed table-hover');
+    $smarty->assign('classTable', 'table table-sm table-hover');
     $smarty->assign('columnAlign', $data['column_align']);
     $smarty->assign('rows', $data['rows']);
 

@@ -2,8 +2,7 @@
         {$attribute@key}="{$attribute}"
     {/foreach}>
     
-    {$l10n->get('PLG_MEMBERSHIPFEE_INDIVIDUAL_CONTRIBUTIONS_DESC')}
-    <br><br> 
+    <p>{$l10n->get('PLG_MEMBERSHIPFEE_INDIVIDUAL_CONTRIBUTIONS_DESC')}</p>
     {include 'sys-template-parts/form.checkbox.tpl' data=$elements['individual_contributions_module_enabled']}
 
     {for $conf =0 to $num_individualcontributions-1}

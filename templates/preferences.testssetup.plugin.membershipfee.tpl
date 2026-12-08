@@ -2,8 +2,7 @@
         {$attribute@key}="{$attribute}"
     {/foreach}>
     
-    {$l10n->get('PLG_MEMBERSHIPFEE_TESTS_SETUP_INFO')}
-    <br><br> 
+    <p>{$l10n->get('PLG_MEMBERSHIPFEE_TESTS_SETUP_INFO')}</p>
     {include 'sys-template-parts/form.checkbox.tpl' data=$elements['age_staggered_roles']}
     <hr />
     
