@@ -68,7 +68,7 @@ try {
 
     // add current url to navigation stack if last url was not the same page
     if (! str_contains($gNavigation->getUrl(), 'viewdefinitions.php')) {
-        $gNavigation->addUrl(SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $gNavigation->addUrl(SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'view_definitions'
         )), $gL10n->get('SYS_SETTINGS'));
         $gNavigation->addUrl(CURRENT_URL, $groupHeader);
@@ -189,7 +189,7 @@ try {
 
     function send() {
      
-        $("#adm_viewdefinitions_configuration_form").attr("action", "' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/viewdefinitions_function.php', array(
+        $("#adm_viewdefinitions_configuration_form").attr("action", "' . SecurityUtils::encodeUrl(mbUrl('viewdefinitions_function.php'), array(
         'view_definition' => $getViewDefinition
     )) . '");
          $("#adm_viewdefinitions_configuration_form").submit();
@@ -224,7 +224,7 @@ try {
     });', true);
 
     // show form
-    $form = new FormPresenter('adm_viewdefinitions_configuration_form', '../templates/viewdefinitions.plugin.membershipfee.tpl', '#', $page);
+    $form = new FormPresenter('adm_viewdefinitions_configuration_form', __DIR__ . '/../templates/viewdefinitions.plugin.membershipfee.tpl', '#', $page);
 
     $form->addButton('btn_add_column', $gL10n->get('SYS_ADD_COLUMN'), array(
         'icon' => 'bi-plus-circle-fill',

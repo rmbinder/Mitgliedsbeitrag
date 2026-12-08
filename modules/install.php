@@ -109,12 +109,12 @@ try {
 
     if ($checked === 2) {
         // Installationsroutine verkürzt durchlaufen und ohne User-Interface Profilfelder und Kategorien anlegen
-        admRedirect(SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/install_db.php', array(
+        admRedirect(SecurityUtils::encodeUrl(mbUrl('install_db.php'), array(
             'mode' => 'anlegen'
         )));
     }
 
-    admRedirect(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/membership_fee.php');
+    admRedirect(mbUrl('membership_fee.php'));
 } catch (Exception $e) {
     $gMessage->show($e->getMessage());
 }

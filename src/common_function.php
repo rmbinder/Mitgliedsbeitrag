@@ -65,16 +65,9 @@ function mbUrl(string $page = 'index.php'): string
  * In Admidio im Modul Menü kann über 'Sichtbar für' die Sichtbarkeit eines Menüpunkts eingeschränkt werden.
  * Der Zugriff auf die darunter liegende Seite ist von dieser Berechtigung jedoch nicht betroffen.
  *
- * Mit Admidio 5 werden alle Startcripte meiner Plugins umbenannt zu index.php
- * Um die index.php auszuführen, kann die bei einem Menüpunkt angegebene URL wie folgt angegeben sein:
- * /adm_plugins/<Installationsordner des Plugins>
- * oder
- * /adm_plugins/<Installationsordner des Plugins>/
- * oder
- * /adm_plugins/<Installationsordner des Plugins>/<Dateiname.php>
- *
- * Das Installationsscript des Plugins erstellt automatisch einen Menüpunkt in der Form: /adm_plugins/<Installationsordner des Plugins>/index.php
- * Standardmäßig wird deshalb für die Prüfung index.php als <Dateiname.php> verwendet, alternativ die übergebene Datei ($scriptname).
+ * Seit Admidio 6 legt der Plugin-Manager den Menüpunkt beim Installieren selbst an. Seine URL lautet
+ * /plugins/<Plugin-ID>/modules/index.php oder, wenn die Einstellung "plugin_module_pages" aktiv ist,
+ * /modules/<Plugin-ID>/index.php. Standardmäßig wird deshalb index.php geprüft, alternativ die übergebene Datei ($scriptname).
  *
  * Diese Funktion ermittelt nur die Menüpunkte, die einen Dateinamen am Ende (index.php oder $scriptname) aufweisen, liest bei diesen Menüpunkten
  * die unter 'Sichtbar für' eingetragenen Rollen ein und prüft, ob der angemeldete Benutzer Mitglied mindestens einer dieser Rollen ist.
@@ -92,15 +85,21 @@ function isUserAuthorized(string $scriptname = '')
     $userIsAuthorized = false;
     $menIds = array();
 
-    $menuItemURL = FOLDER_PLUGINS . PLUGIN_FOLDER . '/' . ((strlen($scriptname) === 0) ? 'index.php' : $scriptname);
+    $pluginId = substr(PLUGIN_FOLDER, 1);
+    $page = (strlen($scriptname) === 0) ? 'index.php' : $scriptname;
+
+    // Admidio 6 speichert die URL des Menüpunkts je nach Einstellung "plugin_module_pages"
+    // als plugins/<id>/modules/<seite> oder als modules/<id>/<seite>
+    $menuItemURLs = array(
+        FOLDER_PLUGINS . '/' . $pluginId . '/modules/' . $page,
+        FOLDER_MODULES . '/' . $pluginId . '/' . $page
+    );
 
     $sql = 'SELECT men_id
               FROM ' . TBL_MENU . '
-             WHERE men_url = ? -- $menuItemURL';
+             WHERE men_url IN (?, ?) -- $menuItemURLs';
 
-    $menuStatement = $gDb->queryPrepared($sql, array(
-        $menuItemURL
-    ));
+    $menuStatement = $gDb->queryPrepared($sql, $menuItemURLs);
 
     if ($menuStatement->rowCount() !== 0) {
         while ($row = $menuStatement->fetch()) {
@@ -1963,7 +1962,7 @@ function getEmailLink($value, $user_uuid, $usf_uuid)
         if (! $GLOBALS['gSettingsManager']->getInt('mail_module_enabled')) {
             $emailLink = 'mailto:' . $value;
         } else {
-            $emailLink = SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_write.php', array(
+            $emailLink = SecurityUtils::encodeUrl(mbUrl('message_write.php'), array(
                 'user_uuid' => $user_uuid,
                 'usf_uuid' => $usf_uuid
             ));

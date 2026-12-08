@@ -142,7 +142,7 @@ try {
     $smarty->assign('columnWidth', $data['column_width']);
     $smarty->assign('rows', $data['rows']);
 
-    $htmlTable = $smarty->fetch('../templates/analysis.members.plugin.membershipfee.tpl');
+    $htmlTable = $smarty->fetch(__DIR__ . '/../templates/analysis.members.plugin.membershipfee.tpl');
     $page->addHtml($htmlTable);
 
     $table = new DataTables($page, 'table_roles_contribution');
@@ -223,7 +223,7 @@ try {
     $smarty->assign('headers', $data['headers']);
     $smarty->assign('rows', $data['rows']);
 
-    $htmlTable = $smarty->fetch('../templates/analysis.roles.plugin.membershipfee.tpl');
+    $htmlTable = $smarty->fetch(__DIR__ . '/../templates/analysis.roles.plugin.membershipfee.tpl');
     $page->addHtml($htmlTable);
 
     $page->show();

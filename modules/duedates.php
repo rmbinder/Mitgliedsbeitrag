@@ -214,7 +214,7 @@ try {
         $page->setHeadline($headline);
 
         // create filter menu
-        $form = new FormPresenter('duedates_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/duedates.php'), $page, array(
+        $form = new FormPresenter('duedates_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('duedates.php')), $page, array(
             'type' => 'navbar',
             'setFocus' => false
         ));
@@ -279,7 +279,7 @@ try {
         // Anzeige abhaengig vom gewaehlten Filter
         $("#mem_show").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/duedates.php', array(
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'duedates_roleselection' => $getRoleSelection
         )) . '&mem_show=" + $(this).val());
             }
@@ -289,13 +289,13 @@ try {
         $("input[type=checkbox].change_checkbox").click(function(){
             var datum = $("#datum").val();
             var sequencetype = $("#lastschrifttyp").val(); 
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/duedates.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'mode' => 'assign'
         )) . '&sequencetype=" + sequencetype + "&datum_neu=" + datum,
                 function(data){
                     // check if error occurs
                     if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/duedates.php', array(
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'duedates_roleselection' => $getRoleSelection,
             'mem_show' => $getMembersShow
         )) . '");
@@ -321,7 +321,7 @@ try {
             var sequencetype = $("#lastschrifttyp").val();
 
             // change data in database
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/duedates.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'mode' => 'assign'
         )) . '&datum_neu=" + datum + "&sequencetype=" + sequencetype + "&usr_id=" + userid,
                 function(data){
@@ -466,7 +466,7 @@ try {
         $smarty->assign('headers', $data['headers']);
         $smarty->assign('rows', $data['rows']);
 
-        $htmlTable = $smarty->fetch('../templates/duedates.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/duedates.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();

@@ -257,7 +257,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formContributionSettings = new FormPresenter('adm_preferences_form_contributionsettings', '../templates/preferences.contributionsettings.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formContributionSettings = new FormPresenter('adm_preferences_form_contributionsettings', __DIR__ . '/../templates/preferences.contributionsettings.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'contribution_settings'
         )), null, array(
@@ -321,7 +321,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formContributionSettings->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formContributionSettings);
-        return $smarty->fetch('../templates/preferences.contributionsettings.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.contributionsettings.plugin.membershipfee.tpl');
     }
 
     /**
@@ -344,7 +344,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $conf_array = array();
 
-        $formTestsSetup = new FormPresenter('adm_preferences_form_testssetup', '../templates/preferences.testssetup.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formTestsSetup = new FormPresenter('adm_preferences_form_testssetup', __DIR__ . '/../templates/preferences.testssetup.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'tests_setup'
         )), null, array(
@@ -475,7 +475,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $formTestsSetup->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formTestsSetup);
-        return $smarty->fetch('../templates/preferences.testssetup.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.testssetup.plugin.membershipfee.tpl');
     }
 
     /**
@@ -520,7 +520,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         unset($members);
         $beitrag = analyse_mem();
 
-        $formDelete = new FormPresenter('adm_preferences_form_delete', '../templates/preferences.delete.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formDelete = new FormPresenter('adm_preferences_form_delete', __DIR__ . '/../templates/preferences.delete.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'delete'
         )), null, array(
@@ -546,7 +546,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formDelete->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formDelete);
-        return $smarty->fetch('../templates/preferences.delete.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.delete.plugin.membershipfee.tpl');
     }
 
     /**
@@ -565,7 +565,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_agestaggeredroles = count($pPreferences->config['Altersrollen']['altersrollen_token']);
 
-        $formAgeStaggeredRoles = new FormPresenter('adm_preferences_form_agestaggeredroles', '../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formAgeStaggeredRoles = new FormPresenter('adm_preferences_form_agestaggeredroles', __DIR__ . '/../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'agestaggered_roles'
         )), null, array(
@@ -595,7 +595,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             ));
 
             if ($num_agestaggeredroles != 1) {
-                $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+                $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'agestaggered_roles',
                     'mode' => 'set',
                     'conf' => $conf
@@ -606,7 +606,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             }
         }
 
-        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'agestaggered_roles',
             'mode' => 'set',
             'conf' => - 1
@@ -625,7 +625,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty->assign('num_agestaggeredroles', $num_agestaggeredroles);
         $formAgeStaggeredRoles->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formAgeStaggeredRoles);
-        return $smarty->fetch('../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl');
     }
 
     /**
@@ -644,7 +644,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_familyroles = count($pPreferences->config['Familienrollen']['familienrollen_prefix']);
 
-        $formFamilyRoles = new FormPresenter('adm_preferences_form_familyroles', '../templates/preferences.familyroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formFamilyRoles = new FormPresenter('adm_preferences_form_familyroles', __DIR__ . '/../templates/preferences.familyroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'family_roles'
         )), null, array(
@@ -687,7 +687,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             ));
 
             if ($num_familyroles != 1) {
-                $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+                $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'family_roles',
                     'mode' => 'set',
                     'conf' => $conf
@@ -698,7 +698,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             }
         }
 
-        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'family_roles',
             'mode' => 'set',
             'conf' => - 1
@@ -717,7 +717,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty->assign('num_familyroles', $num_familyroles);
         $formFamilyRoles->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formFamilyRoles);
-        return $smarty->fetch('../templates/preferences.familyroles.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.familyroles.plugin.membershipfee.tpl');
     }
 
     /**
@@ -736,7 +736,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $familienrollen = beitragsrollen_einlesen('fam');
 
-        $formMultiplierRoles = new FormPresenter('adm_preferences_form_multiplierroles', '../templates/preferences.multiplierroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formMultiplierRoles = new FormPresenter('adm_preferences_form_multiplierroles', __DIR__ . '/../templates/preferences.multiplierroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'multiplier_roles'
         )), null, array(
@@ -769,7 +769,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $formMultiplierRoles->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formMultiplierRoles);
 
-        return $smarty->fetch('../templates/preferences.multiplierroles.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.multiplierroles.plugin.membershipfee.tpl');
     }
 
     /**
@@ -790,7 +790,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $fixrollen = beitragsrollen_einlesen('fix');
         $alt_fix_rollen = $altersrollen + $fixrollen;
 
-        $formAdvancedRoleEditing = new FormPresenter('adm_preferences_form_advancedroleediting', '../templates/preferences.advancedroleediting.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formAdvancedRoleEditing = new FormPresenter('adm_preferences_form_advancedroleediting', __DIR__ . '/../templates/preferences.advancedroleediting.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'advanced_role_editing'
         )), null, array(
@@ -822,7 +822,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty->assign('alt_fix_rollen', $alt_fix_rollen);
         $formAdvancedRoleEditing->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formAdvancedRoleEditing);
-        return $smarty->fetch('../templates/preferences.advancedroleediting.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.advancedroleediting.plugin.membershipfee.tpl');
     }
 
     /**
@@ -841,7 +841,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $familienrollen = beitragsrollen_einlesen('fam');
 
-        $formEventsSelection = new FormPresenter('adm_preferences_form_eventsselection', '../templates/preferences.eventsselection.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formEventsSelection = new FormPresenter('adm_preferences_form_eventsselection', __DIR__ . '/../templates/preferences.eventsselection.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'events_selection'
         )), null, array(
@@ -874,7 +874,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formEventsSelection->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formEventsSelection);
-        return $smarty->fetch('../templates/preferences.eventsselection.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.eventsselection.plugin.membershipfee.tpl');
     }
 
     /**
@@ -893,7 +893,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_individualcontributions = count($pPreferences->config['individual_contributions']['desc']);
 
-        $formIndividualContributions = new FormPresenter('adm_preferences_form_individualcontributions', '../templates/preferences.individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formIndividualContributions = new FormPresenter('adm_preferences_form_individualcontributions', __DIR__ . '/../templates/preferences.individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'individual_contributions'
         )), null, array(
@@ -953,7 +953,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             ));
 
             if ($num_individualcontributions != 1) {
-                $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+                $html = '<a id="add_trash" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                     'panel' => 'individual_contributions',
                     'mode' => 'set',
 
@@ -965,7 +965,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             }
         }
 
-        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $html = '<a id="add_config" class="icon-text-link" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'panel' => 'individual_contributions',
             'mode' => 'set',
             'conf' => - 1
@@ -986,7 +986,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty->assign('num_individualcontributions', $num_individualcontributions);
         $formIndividualContributions->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formIndividualContributions);
-        return $smarty->fetch('../templates/preferences.individualcontributions.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.individualcontributions.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1009,7 +1009,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'csv-oo' => $gL10n->get('SYS_CSV') . ' (' . $gL10n->get('SYS_UTF8') . ')'
         );
 
-        $formSepa = new FormPresenter('adm_preferences_form_sepa', '../templates/preferences.sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formSepa = new FormPresenter('adm_preferences_form_sepa', __DIR__ . '/../templates/preferences.sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'sepa'
         )), null, array(
@@ -1056,7 +1056,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formSepa->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formSepa);
-        return $smarty->fetch('../templates/preferences.sepa.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.sepa.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1079,7 +1079,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'csv-oo' => $gL10n->get('SYS_CSV') . ' (' . $gL10n->get('SYS_UTF8') . ')'
         );
 
-        $formBill = new FormPresenter('adm_preferences_form_bill', '../templates/preferences.bill.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formBill = new FormPresenter('adm_preferences_form_bill', __DIR__ . '/../templates/preferences.bill.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'bill'
         )), null, array(
@@ -1104,7 +1104,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formBill->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formBill);
-        return $smarty->fetch('../templates/preferences.bill.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.bill.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1121,7 +1121,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formEmailNotifications = new FormPresenter('adm_preferences_form_emailnotifications', '../templates/preferences.emailnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formEmailNotifications = new FormPresenter('adm_preferences_form_emailnotifications', __DIR__ . '/../templates/preferences.emailnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'email_notifications'
         )), null, array(
@@ -1209,7 +1209,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formEmailNotifications->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formEmailNotifications);
-        return $smarty->fetch('../templates/preferences.emailnotifications.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.emailnotifications.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1226,7 +1226,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formChangelog = new FormPresenter('adm_preferences_form_systemnotifications', '../templates/preferences.systemnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formChangelog = new FormPresenter('adm_preferences_form_systemnotifications', __DIR__ . '/../templates/preferences.systemnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'system_notifications'
         )), null, array(
@@ -1256,7 +1256,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formChangelog->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formChangelog);
-        return $smarty->fetch('../templates/preferences.systemnotifications.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.systemnotifications.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1278,7 +1278,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             $mandate_change = TRUE;
         }
 
-        $formAccountData = new FormPresenter('adm_preferences_form_accountdata', '../templates/preferences.accountdata.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formAccountData = new FormPresenter('adm_preferences_form_accountdata', __DIR__ . '/../templates/preferences.accountdata.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'account_data'
         )), null, array(
@@ -1323,7 +1323,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             $html = '<div class="alert alert-warning alert-small" role="alert"><i class="bi bi-exclamation-triangle"></i>' . $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_CHANGE_CDTR_INFO') . '</div>';
             $formAccountData->addCustomContent('alert_mandate_change_info', '', $html);
         } else {
-            $html = '<a class="icon-text-info" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+            $html = '<a class="icon-text-info" href="' . SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
                 'panel' => 'account_data',
                 'mode' => 'set'
             )) . '">' . $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_CHANGE') . '</a>';
@@ -1339,7 +1339,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formAccountData->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formAccountData);
-        return $smarty->fetch('../templates/preferences.accountdata.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.accountdata.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1356,7 +1356,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formMandateManagement = new FormPresenter('adm_preferences_form_mandatemanagement', '../templates/preferences.mandatemanagement.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formMandateManagement = new FormPresenter('adm_preferences_form_mandatemanagement', __DIR__ . '/../templates/preferences.mandatemanagement.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'mandate_management'
         )), null, array(
@@ -1411,7 +1411,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formMandateManagement->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formMandateManagement);
-        return $smarty->fetch('../templates/preferences.mandatemanagement.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.mandatemanagement.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1423,20 +1423,20 @@ class MembershipfeePreferencesPresenter extends PagePresenter
      */
     public function createViewDefinitionsForm(): string
     {
-        $this->assignSmartyVariable('open_viewdefinition_payments', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/viewdefinitions.php', array(
+        $this->assignSmartyVariable('open_viewdefinition_payments', SecurityUtils::encodeUrl(mbUrl('viewdefinitions.php'), array(
             'view_definition' => 'payments_fields'
         )));
-        $this->assignSmartyVariable('open_viewdefinition_mandates', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/viewdefinitions.php', array(
+        $this->assignSmartyVariable('open_viewdefinition_mandates', SecurityUtils::encodeUrl(mbUrl('viewdefinitions.php'), array(
             'view_definition' => 'mandates_fields'
         )));
-        $this->assignSmartyVariable('open_viewdefinition_duedates', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/viewdefinitions.php', array(
+        $this->assignSmartyVariable('open_viewdefinition_duedates', SecurityUtils::encodeUrl(mbUrl('viewdefinitions.php'), array(
             'view_definition' => 'duedates_fields'
         )));
-        $this->assignSmartyVariable('open_viewdefinition_bill', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/viewdefinitions.php', array(
+        $this->assignSmartyVariable('open_viewdefinition_bill', SecurityUtils::encodeUrl(mbUrl('viewdefinitions.php'), array(
             'view_definition' => 'bill_fields'
         )));
         $smarty = $this->getSmartyTemplate();
-        return $smarty->fetch('../templates/preferences.viewdefinitions.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.viewdefinitions.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1453,7 +1453,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formChangelog = new FormPresenter('adm_preferences_form_changelog', '../templates/preferences.changelog.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formChangelog = new FormPresenter('adm_preferences_form_changelog', __DIR__ . '/../templates/preferences.changelog.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'changelog'
         )), null, array(
@@ -1484,7 +1484,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formChangelog->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formChangelog);
-        return $smarty->fetch('../templates/preferences.changelog.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.changelog.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1501,7 +1501,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formRoleSelectionDefaults = new FormPresenter('adm_preferences_form_role_selection_defaults', '../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formRoleSelectionDefaults = new FormPresenter('adm_preferences_form_role_selection_defaults', __DIR__ . '/../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'role_selection_defaults'
         )), null, array(
@@ -1573,7 +1573,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $smarty = $this->getSmartyTemplate();
         $formRoleSelectionDefaults->addToSmarty($smarty);
         $gCurrentSession->addFormObject($formRoleSelectionDefaults);
-        return $smarty->fetch('../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1585,9 +1585,9 @@ class MembershipfeePreferencesPresenter extends PagePresenter
      */
     public function createUninstallationForm(): string
     {
-        $this->assignSmartyVariable('open_uninstall', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/uninstall.php'));
+        $this->assignSmartyVariable('open_uninstall', SecurityUtils::encodeUrl(mbUrl('uninstall.php')));
         $smarty = $this->getSmartyTemplate();
-        return $smarty->fetch('../templates/preferences.uninstall.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.uninstall.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1604,7 +1604,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formAccess = new FormPresenter('adm_preferences_form_access', '../templates/preferences.access.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php', array(
+        $formAccess = new FormPresenter('adm_preferences_form_access', __DIR__ . '/../templates/preferences.access.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'Access'
         )), null, array(
@@ -1631,7 +1631,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $smarty = $this->getSmartyTemplate();
         $formAccess->addToSmarty($smarty);
-        return $smarty->fetch('../templates/preferences.access.plugin.membershipfee.tpl');
+        return $smarty->fetch(__DIR__ . '/../templates/preferences.access.plugin.membershipfee.tpl');
     }
 
     /**
@@ -1705,7 +1705,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 // Schritt 1: Spinner einfügen
                 panelContainer.html("<div class=\"d-flex justify-content-center align-items-center\" style=\"height: 200px;\"><div class=\"spinner-border text-primary\" role=\"status\"><span class=\"visually-hidden\">Lade...</span></div></div>");
 
-                $.get("' . ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/preferences.php", {
+                $.get("' . mbUrl('preferences.php') . '", {
                mode: "html_form",
                     panel: panelId
                 }, function(htmlContent) {

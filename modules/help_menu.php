@@ -34,7 +34,7 @@ try {
     $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-help-menu');
     $page->setHeadline($headline);
 
-    $form = new FormPresenter('help-menu', '../templates/help.menu.plugin.membershipfee.tpl', '', $page);
+    $form = new FormPresenter('help-menu', __DIR__ . '/../templates/help.menu.plugin.membershipfee.tpl', '', $page);
 
     $helpNumber = 0;
 

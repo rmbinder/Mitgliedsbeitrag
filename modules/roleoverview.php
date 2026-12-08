@@ -104,7 +104,7 @@ try {
     $smarty->assign('headers', $data['headers']);
     $smarty->assign('rows', $data['rows']);
 
-    $htmlTable = $smarty->fetch('../templates/roleoverview.plugin.membershipfee.tpl');
+    $htmlTable = $smarty->fetch(__DIR__ . '/../templates/roleoverview.plugin.membershipfee.tpl');
     $page->addHtml($htmlTable);
 
     $page->show();

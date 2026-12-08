@@ -277,7 +277,7 @@ try {
             $page->setContentFullWidth();
             $page->setHeadline($headline);
 
-            $form = new FormPresenter('payments_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php'), $page, array(
+            $form = new FormPresenter('payments_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('payments.php')), $page, array(
                 'type' => 'navbar',
                 'setFocus' => false
             ));
@@ -343,7 +343,7 @@ try {
 
         function assign_date() {
             var datum = $("#datum").val();
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'assign_date'
             )) . '&datum_neu=" + datum,
                 function(data){
@@ -353,7 +353,7 @@ try {
                         return false;
                     }
                     else if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'payments_roleselection' => $getRoleSelection,
                 'mem_show' => $getMembersShow
             )) . '");
@@ -368,7 +368,7 @@ try {
         }
 
         function delete_date() {
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'delete_date'
             )) . '",
                 function(data){
@@ -378,7 +378,7 @@ try {
                         return false;
                     }
                     else if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'payments_roleselection' => $getRoleSelection,
                 'mem_show' => $getMembersShow
             )) . '");
@@ -394,13 +394,13 @@ try {
         
         function select_all() {
             var mem_show = $("#mem_show").val();
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'prepare'
             )) . '&mem_show=" + mem_show,
                 function(data){
                     // check if error occurs
                     if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'payments_roleselection' => $getRoleSelection,
                 'mem_show' => $getMembersShow
             )) . '");
@@ -419,7 +419,7 @@ try {
         // Anzeige abhaengig vom gewaehlten Filter
         $("#mem_show").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'payments_roleselection' => $getRoleSelection
             )) . '&mem_show="+$(this).val());
             }
@@ -435,7 +435,7 @@ try {
             var member_checked = $("input[type=checkbox]#member_"+userid).prop("checked");
       
             // change data in database
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/payments.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid,
                 function(data){
@@ -549,7 +549,7 @@ try {
             $smarty->assign('headers', $data['headers']);
             $smarty->assign('rows', $data['rows']);
 
-            $htmlTable = $smarty->fetch('../templates/payments.plugin.membershipfee.tpl');
+            $htmlTable = $smarty->fetch(__DIR__ . '/../templates/payments.plugin.membershipfee.tpl');
             $page->addHtml($htmlTable);
 
             $page->show();

@@ -209,7 +209,7 @@ try {
             ++ $listRowNumber;
         }
 
-        $form = new FormPresenter('individualcontributions_form', '../templates/individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/individualcontributions.php', array(
+        $form = new FormPresenter('individualcontributions_form', __DIR__ . '/../templates/individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('individualcontributions.php'), array(
             'mode' => 'save'
         )), $page);
 
@@ -234,7 +234,7 @@ try {
         $form->addToSmarty($smarty);
         $gCurrentSession->addFormObject($form);
 
-        $htmlTable = $smarty->fetch('../templates/individualcontributions.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/individualcontributions.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();
@@ -248,7 +248,7 @@ try {
 
         $page->addJavascript('
     	$("#menu_item_print_view").click(function() {
-            window.open("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/individualcontributions.php', array(
+            window.open("' . SecurityUtils::encodeUrl(mbUrl('individualcontributions.php'), array(
             'mode' => 'print'
         )) . '", "_blank");
         });', true);
@@ -341,7 +341,7 @@ try {
         $smarty->assign('mode', $getMode);
         $smarty->assign('tableId', $tableId);
 
-        $htmlTable = $smarty->fetch('../templates/individualcontributions.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/individualcontributions.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();
@@ -410,7 +410,7 @@ try {
         $smarty->assign('mode', $getMode);
         $smarty->assign('tableId', $tableId);
 
-        $htmlTable = $smarty->fetch('../templates/individualcontributions.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/individualcontributions.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();

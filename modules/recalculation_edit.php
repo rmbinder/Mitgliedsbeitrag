@@ -62,7 +62,7 @@ try {
     $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-recalculation-edit');
     $page->setInlineMode();
 
-    $form = new FormPresenter('recalculation_edit_form', '../templates/recalculation.edit.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/recalculation_edit.php', array(
+    $form = new FormPresenter('recalculation_edit_form', __DIR__ . '/../templates/recalculation.edit.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
         'mode' => 'save',
         'user_id' => $getUserId
     )), $page);
@@ -91,7 +91,7 @@ try {
     $form->addToSmarty($smarty);
     $gCurrentSession->addFormObject($form);
 
-    $page->addHtml($smarty->fetch('../templates/recalculation.edit.plugin.membershipfee.tpl'));
+    $page->addHtml($smarty->fetch(__DIR__ . '/../templates/recalculation.edit.plugin.membershipfee.tpl'));
 
     $page->show();
 } catch (Exception $e) {

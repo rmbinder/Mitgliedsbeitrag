@@ -62,7 +62,7 @@ try {
             $page->setTitle($title);
             $page->setHeadline($headline);
 
-            $form = new FormPresenter('membershipfee_uninstall_form', '../templates/uninstall.plugin.membershipfee.tpl', '', $page, array(
+            $form = new FormPresenter('membershipfee_uninstall_form', __DIR__ . '/../templates/uninstall.plugin.membershipfee.tpl', '', $page, array(
                 'type' => 'default',
                 'method' => 'post',
                 'setFocus' => false
@@ -70,7 +70,7 @@ try {
 
             $form->addButton('btn_exit', $gL10n->get('SYS_YES'), array(
                 'icon' => 'bi-check-square',
-                'link' => SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/uninstall.php', array(
+                'link' => SecurityUtils::encodeUrl(mbUrl('uninstall.php'), array(
                     'mode' => 'uninst'
                 )),
                 'class' => 'btn-primary'

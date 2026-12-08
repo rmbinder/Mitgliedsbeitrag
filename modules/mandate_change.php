@@ -188,7 +188,7 @@ try {
                 $("input[type=text]#origdebtoragent").val("SMNDA");
             }
             else {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandate_change.php', array(
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('mandate_change.php'), array(
             'user_uuid' => $getUserUuid
         )) . '");
             }
@@ -204,7 +204,7 @@ try {
             var bic = $("input[type=text]#bic").val();
             var bankchanged = $("input[type=checkbox]#bankchanged").prop("checked");
         
-            var action ="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandate_change.php', array(
+            var action ="' . SecurityUtils::encodeUrl(mbUrl('mandate_change.php'), array(
             'user_uuid' => $getUserUuid,
             'mode' => 'assign'
         )) . '&iban=" + iban + "&origiban=" + origiban + "&mandateid=" + mandateid + "&origmandateid=" + origmandateid + "&bank=" + bank + "&bic=" + bic + "&bankchanged=" + bankchanged;
@@ -225,7 +225,7 @@ try {
                         formAlert.fadeIn("slow");
                         formAlert.animate({opacity: 1.0}, 2500);
                         formAlert.fadeOut("slow");
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php') . '");
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('mandates.php')) . '");
                     }
                     else if(data === "error_nothing_changed") {
                         formAlert.attr("class", "alert alert-danger form-alert");
@@ -266,7 +266,7 @@ try {
 
     ', true);
 
-        $form = new FormPresenter('mandate_change_form', '../templates/mandate.change.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandate_change.php'), $page, array(
+        $form = new FormPresenter('mandate_change_form', __DIR__ . '/../templates/mandate.change.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('mandate_change.php')), $page, array(
             'class' => 'form-mandate_change'
         ));
 
@@ -314,7 +314,7 @@ try {
         $form->addToSmarty($smarty);
         $gCurrentSession->addFormObject($form);
 
-        $page->addHtml($smarty->fetch('../templates/mandate.change.plugin.membershipfee.tpl'));
+        $page->addHtml($smarty->fetch(__DIR__ . '/../templates/mandate.change.plugin.membershipfee.tpl'));
 
         $page->show();
     }

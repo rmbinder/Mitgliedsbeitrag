@@ -161,7 +161,7 @@ try {
         $page->setHeadline($headline);
 
         // create filter menu
-        $form = new FormPresenter('mandates_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php'), $page, array(
+        $form = new FormPresenter('mandates_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('mandates.php')), $page, array(
             'type' => 'navbar',
             'setFocus' => false
         ));
@@ -190,21 +190,21 @@ try {
         // Anzeige abhaengig vom gewaehlten Filter
         $("#mem_show").change(function () {
                 if($(this).val().length > 0) {
-                    window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php') . '?mem_show_choice=" + $(this).val());
+                    window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('mandates.php')) . '?mem_show_choice=" + $(this).val());
                 }
         });
 
         // if checkbox in header is clicked then change all data
         $("input[type=checkbox].change_checkbox").click(function(){
             var datum = $("#datum").val();
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('mandates.php'), array(
             'mode' => 'assign'
         )) . '&datum_neu=" + datum,
                 function(data){
                     // check if error occurs
                     if(data == "success") {
                         var mem_show = $("#mem_show").val();
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php') . '?mem_show_choice="  + mem_show);
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('mandates.php')) . '?mem_show_choice="  + mem_show);
                     }
                     else {
                         alert(data);
@@ -226,7 +226,7 @@ try {
             var member_checked = $("input[type=checkbox]#member_"+userid).prop("checked");
 
             // change data in database
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandates.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('mandates.php'), array(
             'mode' => 'assign'
         )) . '&datum_neu=" + datum + "&usr_id=" + userid,
                 function(data){
@@ -314,7 +314,7 @@ try {
 
             $user->readDataById($member);
 
-            $columnValues[] = '<a class="admidio-icon-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/mandate_change.php', array(
+            $columnValues[] = '<a class="admidio-icon-link" href="' . SecurityUtils::encodeUrl(mbUrl('mandate_change.php'), array(
                 'user_uuid' => $user->getValue('usr_uuid')
             )) . '">
             <i class="bi bi-pen" alt="' . $gL10n->get('PLG_MEMBERSHIPFEE_MANDATE_CHANGE') . '"></i>';
@@ -369,7 +369,7 @@ try {
         $smarty->assign('headers', $data['headers']);
         $smarty->assign('rows', $data['rows']);
 
-        $htmlTable = $smarty->fetch('../templates/mandates.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/mandates.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();

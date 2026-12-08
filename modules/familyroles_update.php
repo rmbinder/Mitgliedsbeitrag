@@ -187,7 +187,7 @@ try {
             }
         }
 
-        $form = new FormPresenter('familyrolesupdate_form', '../templates/familyrolesupdate.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/familyroles_update.php', array(
+        $form = new FormPresenter('familyrolesupdate_form', __DIR__ . '/../templates/familyrolesupdate.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('familyroles_update.php'), array(
             'mode' => 'save'
         )), $page);
 
@@ -212,7 +212,7 @@ try {
         $form->addToSmarty($smarty);
         $gCurrentSession->addFormObject($form);
 
-        $htmlTable = $smarty->fetch('../templates/familyrolesupdate.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/familyrolesupdate.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();
@@ -227,7 +227,7 @@ try {
 
         $page->addJavascript('
     	$("#menu_item_print_view").click(function() {
-            window.open("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/familyroles_update.php', array(
+            window.open("' . SecurityUtils::encodeUrl(mbUrl('familyroles_update.php'), array(
             'mode' => 'print'
         )) . '", "_blank");
         });', true);
@@ -313,7 +313,7 @@ try {
         $smarty->assign('mode', $getMode);
         $smarty->assign('tableId', $tableId);
 
-        $htmlTable = $smarty->fetch('../templates/familyrolesupdate.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/familyrolesupdate.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();
@@ -390,7 +390,7 @@ try {
         $smarty->assign('mode', $getMode);
         $smarty->assign('tableId', $tableId);
 
-        $htmlTable = $smarty->fetch('../templates/familyrolesupdate.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/familyrolesupdate.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();

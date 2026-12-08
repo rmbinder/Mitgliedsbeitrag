@@ -164,7 +164,7 @@ try {
             $page->setContentFullWidth();
             $page->setHeadline($headline);
 
-            $form = new FormPresenter('bill_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php'), $page, array(
+            $form = new FormPresenter('bill_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('pre_notification.php')), $page, array(
                 'type' => 'navbar',
                 'setFocus' => false
             ));
@@ -196,7 +196,7 @@ try {
 
             $page->addJavascript('
             function billexport(){ 
-                $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php', array(
+                $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'export'
             )) . '",
                     function(data){
@@ -209,7 +209,7 @@ try {
                             alert("file OK");
                         }
                         else {
-                            window.location.href = "' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill_export.php') . '" ;
+                            window.location.href = "' . SecurityUtils::encodeUrl(mbUrl('bill_export.php')) . '" ;
                         }
                         return true;
                     }
@@ -217,7 +217,7 @@ try {
             };
             
             function massmail(){ 
-                $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php', array(
+                $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'mail'
             )) . '",
                     function(data){
@@ -227,7 +227,7 @@ try {
                             return false;
                         }
                         else {
-                            window.location.href = "' . ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_write.php" ;
+                            window.location.href = "' . mbUrl('message_write.php') . '" ;
                         }
                         return true;
                     }
@@ -236,14 +236,14 @@ try {
             
             function select_all() {
             var mem_show = $("#mem_show").val();
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'prepare',
                 'mem_show_choice' => $getMembersShow
             )) . '" ,
                 function(data){
                     // check if error occurs
                     if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php') . '");
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('bill.php')) . '");
                     }
                     else {
                         alert(data);
@@ -259,7 +259,7 @@ try {
        // Anzeige abhaengig vom gewaehlten Filter
         $("#mem_show").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php') . '?mem_show_choice=" + $(this).val());
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('bill.php')) . '?mem_show_choice=" + $(this).val());
             }
         });
 
@@ -273,7 +273,7 @@ try {
             var member_checked = $("input[type=checkbox]#member_"+userid).prop("checked");
 
             // change data in checkedArray
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/bill.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid ,
                 function(data){
@@ -380,7 +380,7 @@ try {
                             if ($gSettingsManager->getInt('mail_module_enabled') != 1) {
                                 $mail_link = 'mailto:' . $content;
                             } else {
-                                $mail_link = SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_write.php', array(
+                                $mail_link = SecurityUtils::encodeUrl(mbUrl('message_write.php'), array(
                                     'user_uuid' => $user->getValue('usr_uuid'),
                                     'usf_uuid' => $userField->getValue('usf_uuid')
                                 ));
@@ -413,7 +413,7 @@ try {
             $smarty->assign('headers', $data['headers']);
             $smarty->assign('rows', $data['rows']);
 
-            $htmlTable = $smarty->fetch('../templates/bill.plugin.membershipfee.tpl');
+            $htmlTable = $smarty->fetch(__DIR__ . '/../templates/bill.plugin.membershipfee.tpl');
             $page->addHtml($htmlTable);
 
             $page->show();

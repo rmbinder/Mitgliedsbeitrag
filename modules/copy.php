@@ -94,7 +94,7 @@ try {
         // pulldown Quelle is clicked
         $("#quelle").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/copy.php', array(
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('copy.php'), array(
             'target_userid' => $getTargetUserid
         )) . '&source_userid=" + $(this).val());
             }
@@ -103,7 +103,7 @@ try {
         // pulldown Ziel is clicked
         $("#ziel").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/copy.php', array(
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('copy.php'), array(
             'source_userid' => $getSourceUserid
         )) . ' &target_userid=" + $(this).val());
             }
@@ -134,7 +134,7 @@ try {
                 var pos = row_id.search("_");
                 var source_usfid = row_id.substring(pos+1);
 
-                 $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/copy.php', array(
+                 $.post("' . SecurityUtils::encodeUrl(mbUrl('copy.php'), array(
             'mode' => 'assign',
             'target_userid' => $getTargetUserid,
             'source_userid' => $getSourceUserid
@@ -184,7 +184,7 @@ try {
         }
         asort($members);
 
-        $form = new FormPresenter('copy_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/copy.php'), $page, array(
+        $form = new FormPresenter('copy_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('copy.php')), $page, array(
             'type' => 'navbar',
             'setFocus' => false
         ));
@@ -312,7 +312,7 @@ try {
         $smarty->assign('headers', $data['headers']);
         $smarty->assign('rows', $data['rows']);
 
-        $htmlTable = $smarty->fetch('../templates/copy.plugin.membershipfee.tpl');
+        $htmlTable = $smarty->fetch(__DIR__ . '/../templates/copy.plugin.membershipfee.tpl');
         $page->addHtml($htmlTable);
 
         $page->show();

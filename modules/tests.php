@@ -37,7 +37,7 @@ try {
     // Prüfungen nur anzeigen, wenn mindestens ein Einzeltest aktiviert ist
     if (in_array(1, $pPreferences->config['tests_enable'])) {
 
-        $form = new FormPresenter('tests_form', '../templates/tests.plugin.membershipfee.tpl', '', $page);
+        $form = new FormPresenter('tests_form', __DIR__ . '/../templates/tests.plugin.membershipfee.tpl', '', $page);
 
         if ($pPreferences->config['tests_enable']['age_staggered_roles']) {
             $form->addDescription('AGE_STAGGERed_roles', '<strong>' . $gL10n->get('PLG_MEMBERSHIPFEE_AGE_STAGGERED_ROLES_DESC') . '</strong>');

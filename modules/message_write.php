@@ -220,7 +220,7 @@ try {
 
     $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-message-write', $headline);
 
-    $form = new FormPresenter('mail_send_form', '../templates/message.send.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_send.php', array(
+    $form = new FormPresenter('mail_send_form', __DIR__ . '/../templates/message.send.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('message_send.php'), array(
         'user_uuid' => $getUserUuid,
         'usf_uuid' => $getUsfUuid
     )), $page, array(

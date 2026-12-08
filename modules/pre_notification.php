@@ -243,7 +243,7 @@ try {
             $page->setContentFullWidth();
             $page->setHeadline($headline);
 
-            $form = new FormPresenter('pre_notification_navbar_form', '../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php'), $page, array(
+            $form = new FormPresenter('pre_notification_navbar_form', __DIR__ . '/../templates/common.navbar.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('pre_notification.php')), $page, array(
                 'type' => 'navbar',
                 'setFocus' => false
             ));
@@ -299,7 +299,7 @@ try {
 
             $page->addJavascript('
             function prenotexport(){
-                $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
+                $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'export'
             )) . '",
                     function(data){
@@ -313,7 +313,7 @@ try {
                         }
                         else {
                             //alert("jetzt gehts zu export");
-                            window.location.href = "' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification_export.php') . '" ;
+                            window.location.href = "' . SecurityUtils::encodeUrl(mbUrl('pre_notification_export.php')) . '" ;
                         }
                         return true;
                     }
@@ -321,7 +321,7 @@ try {
             };
 
             function massmail(){
-                $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
+                $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'mail'
             )) . '",
                     function(data){
@@ -332,7 +332,7 @@ try {
                         }
                         else {
                             //alert("jetzt gehts zu mail");
-                            window.location.href = "' . ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_write.php" ;
+                            window.location.href = "' . mbUrl('message_write.php') . '" ;
                         }
                         return true;
                     }
@@ -345,13 +345,13 @@ try {
         // if checkbox in header is clicked then change all data
         $("input[type=checkbox].change_checkbox").click(function(){
             var duedate = $("#duedate").val();
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'prepare'
             )) . '&duedate=" + duedate,
                 function(data){
                     // check if error occurs
                     if(data == "success") {
-                        window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php') . '?duedate=" + duedate);
+                        window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php')) . '?duedate=" + duedate);
                     }
                     else {
                         alert(data);
@@ -364,7 +364,7 @@ try {
 
         $("#duedate").change(function () {
             if($(this).val().length > 0) {
-                window.location.replace("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php') . '?duedate=" + $(this).val());
+                window.location.replace("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php')) . '?duedate=" + $(this).val());
             }
         });
 
@@ -379,7 +379,7 @@ try {
             var duedate = $("#duedate").val();
 
             // change data in checkedArray
-            $.post("' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/pre_notification.php', array(
+            $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid + "&duedate=" + duedate,
                 function(data){
@@ -554,7 +554,7 @@ try {
                     if ($gSettingsManager->getInt('mail_module_enabled') != 1) {
                         $mail_link = 'mailto:' . $email;
                     } else {
-                        $mail_link = SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/message_write.php', array(
+                        $mail_link = SecurityUtils::encodeUrl(mbUrl('message_write.php'), array(
                             'user_uuid' => $user->getValue('usr_uuid'),
                             'usf_uuid' => $usf_uuid
                         ));
@@ -608,7 +608,7 @@ try {
             $smarty->assign('rows', $data['rows']);
 
             // Fetch the HTML table from our Smarty template
-            $htmlTable = $smarty->fetch('../templates/prenotification.plugin.membershipfee.tpl');
+            $htmlTable = $smarty->fetch(__DIR__ . '/../templates/prenotification.plugin.membershipfee.tpl');
             $page->addHtml($htmlTable);
 
             $page->show();

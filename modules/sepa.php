@@ -141,7 +141,7 @@ try {
     if ($pPreferences->config['SEPA']['direct_debit_format'] === 'v8') {
         $exportActionFile = 'sepa_export_pain.008.001.08.php';
     }
-    $form = new FormPresenter('sepa_form', '../templates/sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/system/' . $exportActionFile), $page);
+    $form = new FormPresenter('sepa_form', __DIR__ . '/../templates/sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl($exportActionFile)), $page);
 
     $form->addDescription('selection_desc', $gL10n->get('PLG_MEMBERSHIPFEE_DUEDATE_SELECTION_DESC'));
 
@@ -174,7 +174,7 @@ try {
     $form->addToSmarty($smarty);
     $gCurrentSession->addFormObject($form);
 
-    $htmlTable = $smarty->fetch('../templates/sepa.plugin.membershipfee.tpl');
+    $htmlTable = $smarty->fetch(__DIR__ . '/../templates/sepa.plugin.membershipfee.tpl');
     $page->addHtml($htmlTable);
 
     $page->show();
