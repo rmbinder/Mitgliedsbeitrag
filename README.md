@@ -3,7 +3,15 @@ Membership fee calculates membership fees based on a member's role affiliations.
 
 Membership fee is a plugin for the online membership management system Admidio (https://www.admidio.org) and cannot be used without it.
 
-Online documentation is available here: https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#mitgliedsbeitrag
+### Documentation
+
+The manual is available in German and English: https://fritze1974.github.io/Mitgliedsbeitrag/
+(source in the folder `docs/`).
+
+- [Handbuch (Deutsch)](https://fritze1974.github.io/Mitgliedsbeitrag/de/)
+- [Manual (English)](https://fritze1974.github.io/Mitgliedsbeitrag/en/)
+
+The plugin links to the manual in its menu under *Help → Documentation*.
 
 ## Requirements
 - Admidio 6.0 or later (version 7 of the plugin uses the plugin manager of Admidio 6; for Admidio 5 use version 6.x of the plugin)
@@ -51,6 +59,6 @@ These language keys start with `PLG_MEMBERSHIPFEE_DEFAULT_`. Once written, a val
 The payment information ID in the SEPA XML file (`PLG_MEMBERSHIPFEE_SEPA_PAYMENT_ID`) is also taken from the language files.
 
 ## Change history
-The changes of version 7.0.0 (Admidio 6) are listed in [CHANGELOG.md](CHANGELOG.md). A German guide for installation, update and removal under Admidio 6 is in [docs/admidio-6.de.md](docs/admidio-6.de.md).
+The changes of version 7.0.0 (Admidio 6) are listed in [CHANGELOG.md](CHANGELOG.md).
 The [change history](https://www.admidio.org/dokuwiki/doku.php?id=de:plugins:mitgliedsbeitrag#aenderungshistorie) provides detailed information about the bug fixes and improvements in each version.
 

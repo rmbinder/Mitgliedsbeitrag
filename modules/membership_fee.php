@@ -66,11 +66,9 @@ try {
     $page->addPageFunctionsMenuItem('menu_help', $gL10n->get('PLG_MEMBERSHIPFEE_HELP'), '#', 'bi-question-circle');
     $page->addPageFunctionsMenuItem('menu_item_menu', $gL10n->get('SYS_MENU'), SecurityUtils::encodeUrl(mbUrl('help_menu.php')), 'bi-menu-button-wide', 'menu_help');
 
-    $docfile = 'documentation-en.pdf';
-    if ($gSettingsManager->getString('system_language') === 'de' || $gSettingsManager->getString('system_language') === 'de-DE') {
-        $docfile = 'documentation-de.pdf';
-    }
-    $page->addPageFunctionsMenuItem('menu_item_documentation', $gL10n->get('PLG_MEMBERSHIPFEE_DOCUMENTATION'), SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/docs/' . $docfile), 'bi-filetype-doc', 'menu_help');
+    // Handbuch auf GitHub Pages: deutsch für alle deutschen Sprachen, sonst englisch
+    $docUrl = MB_DOCUMENTATION_URL . (str_starts_with(strtolower($gL10n->getLanguage()), 'de') ? 'de/' : 'en/');
+    $page->addPageFunctionsMenuItem('menu_item_documentation', $gL10n->get('PLG_MEMBERSHIPFEE_DOCUMENTATION'), $docUrl, 'bi-book', 'menu_help');
 
     $javascriptCode = '
         $("#menu_item_about").attr("href", "javascript:void(0);");

@@ -30,6 +30,9 @@ if (! defined('PLUGIN_FOLDER')) {
     define('PLUGIN_FOLDER', '/' . substr(dirname(__DIR__), strrpos(dirname(__DIR__), DIRECTORY_SEPARATOR) + 1));
 }
 
+/** Handbuch (GitHub Pages), darunter de/ und en/ */
+const MB_DOCUMENTATION_URL = 'https://fritze1974.github.io/Mitgliedsbeitrag/';
+
 /**
  * Liefert das Plugin-Objekt des Mitgliedsbeitrags aus der Plugin-Verwaltung von Admidio 6.
  *

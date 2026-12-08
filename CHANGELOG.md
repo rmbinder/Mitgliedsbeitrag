@@ -16,6 +16,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
+- Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Removed
 - `system/install.php` (the plugin manager installs the plugin), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.
+- The PDF and DOCX manuals of version 6.
