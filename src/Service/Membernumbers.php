@@ -128,7 +128,7 @@ class Membernumbers
      * The values for user_id, last_name, first_name will be stored in @b mUserWithoutMembernumber.
      * If user exist without membernumer, @b userWithoutMembernumberExist will be set to @b true
      *
-     * @param array $roleselection
+     * @param array|string $roleselection
      *            Array with role_ids if roles are selected
      */
     public function readUserWithoutMembernumber($roleselection = '')
@@ -208,7 +208,7 @@ class Membernumbers
     /**
      * generates new membernumbers and stores the values in @b mUserWithoutMembernumber
      *
-     * @param int|bool $fillGaps
+     * @param int|bool|string $fillGaps
      *            1/true if gaps in membernumbers should be filled
      */
     public function getMembernumber($fillGaps = '')
