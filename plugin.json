@@ -1,0 +1,17 @@
+{
+    "id": "mitgliedsbeitrag",
+    "name": "PLG_MEMBERSHIPFEE_NAME",
+    "description": "PLG_MEMBERSHIPFEE_NAME_DESC",
+    "version": "7.0.0",
+    "author": "rmb",
+    "url": "https://github.com/rmbinder/Mitgliedsbeitrag",
+    "icon": "bi-currency-euro",
+    "menuParent": "extensions",
+    "requires": {
+        "admidio": ">=6.0 <7",
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "AdmidioPlugin\\MembershipFee\\": "src/"
+    }
+}
