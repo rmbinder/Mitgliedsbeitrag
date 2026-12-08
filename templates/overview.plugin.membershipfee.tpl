@@ -15,6 +15,16 @@
                 <dd class="col-6 col-sm-7 fw-semibold text-break">{$overview_contributory_text}</dd>
             {/if}
 
+            <dt class="col-6 col-sm-5 fw-normal text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD')}</dt>
+            <dd class="col-6 col-sm-7 fw-semibold">
+                {if $overview_direct_debit}
+                    <i class="bi bi-bank" aria-hidden="true"></i> {$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT')}
+                    <div class="small fw-normal text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM', array($overview_iban_masked))}</div>
+                {else}
+                    <i class="bi bi-receipt" aria-hidden="true"></i> {$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_TRANSFER')}
+                {/if}
+            </dd>
+
             <dt class="col-6 col-sm-5 fw-normal text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_PAID_ON')}</dt>
             <dd class="col-6 col-sm-7 fw-semibold">
                 {if $overview_paid != ''}
@@ -25,7 +35,7 @@
             </dd>
 
             {if $overview_duedate != ''}
-                <dt class="col-6 col-sm-5 fw-normal text-body-secondary">{$l10n->get('PLG_MEMBERSHIPFEE_DUEDATE')}</dt>
+                <dt class="col-6 col-sm-5 fw-normal text-body-secondary">{if $overview_direct_debit}{$l10n->get('PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE')}{else}{$l10n->get('PLG_MEMBERSHIPFEE_DUEDATE')}{/if}</dt>
                 <dd class="col-6 col-sm-7 fw-semibold mb-0">{$overview_duedate}</dd>
             {/if}
         </dl>

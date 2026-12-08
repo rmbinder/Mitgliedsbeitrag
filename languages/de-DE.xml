@@ -353,6 +353,9 @@
     <string name="PLG_MEMBERSHIPFEE_NOT_CHANGE">nicht ändern</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SATISFIED">nicht erfüllt</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SAVED_SETTINGS_LOST">Nach jedem Hinzufügen oder Löschen einer Konfiguration ist der Speichern-Button zu betätigen.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET">Übersichts-Widget</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">Das Widget auf der Übersichtsseite zeigt jedem angemeldeten Mitglied seinen Beitrag, die Zahlungsart, das Bezahlt-Datum und die Fälligkeit. Wer das Widget sieht und ob es nur angezeigt wird, solange der Beitrag offen ist, legen Sie in den Admidio-Einstellungen unter „Übersicht Erweiterungen“ fest.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Widget-Einstellungen öffnen</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen, die E-Mail-Texte sowie die Profilfelder des Mitgliedsbeitrags mit allen Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) gelöscht. Sichern Sie vorher die Datenbank, falls Sie die Daten noch brauchen.</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen und die E-Mail-Texte des Mitgliedsbeitrags gelöscht. Die Profilfelder mit den Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) bleiben erhalten, weil #VAR1# sie verwendet.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Systembenachrichtigung</string>
@@ -550,10 +553,15 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Verwendungszweck</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Ansichtsdefinitionen</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Hier können die Spalten für die Ansichten Beitragszahlungen, Mandatsverwaltung, Fälligkeitsdatum und Rechnung definiert werden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE">Einzug am</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT">Lastschrift – der Beitrag wird eingezogen</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">vom Konto #VAR1#</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Widget anzeigen</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Immer</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">Bei „Nur solange der Beitrag offen ist“ sieht ein Mitglied das Widget nur, wenn für es ein Beitrag berechnet und noch kein Bezahlt-Datum eingetragen ist. Ohne Beitrag oder nach der Zahlung wird das Widget ausgeblendet.</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Nur solange der Beitrag offen ist</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Zahlungsart</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Selbst zahlen – per Rechnung/Überweisung</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">mit Kontodaten</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Mit Fälligkeitsdatum</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Mit E-Mail</string>     

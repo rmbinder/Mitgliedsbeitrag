@@ -353,6 +353,9 @@
     <string name="PLG_MEMBERSHIPFEE_NOT_CHANGE">not change</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SATISFIED">not satisfied</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SAVED_SETTINGS_LOST">After each addition or deletion of a configuration the Save button has to be pressed.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET">Overview widget</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">The widget on the overview page shows every logged-in member their fee, the payment method, the payment date and the due date. Who sees the widget and whether it is only shown while the fee is unpaid is set in the Admidio settings under “Overview extensions”.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Open widget settings</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Removing the plugin deletes, in all organisations, the configuration, the access roles, the email texts and the profile fields of the membership fee plugin with all member data (fee, paid, IBAN, mandate, etc.). Back up the database first if you still need the data.</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Removing the plugin deletes the configuration, the access roles and the email texts of the membership fee plugin in all organisations. The profile fields with the member data (fee, paid, IBAN, mandate, etc.) are kept because #VAR1# uses them.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">System notification</string>
@@ -550,10 +553,15 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Intended purpose</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">View definitions</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Here you can define the columns for the views contribution payments, mandate management, due dates and invoices.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE">Collected on</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT">Direct debit – the fee will be collected</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">from account #VAR1#</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">With “Only while the fee is unpaid” a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Without a fee or after payment the widget is hidden.</string>
     <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Payment method</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Pay yourself – by invoice/bank transfer</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">with account data</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">With due date</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">With email</string>    

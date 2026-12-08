@@ -207,6 +207,12 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                         'subcards' => false
                     ),
                     array(
+                        'id' => 'overview_widget',
+                        'title' => $gL10n->get('PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET'),
+                        'icon' => 'bi-window-sidebar',
+                        'subcards' => false
+                    ),
+                    array(
                         'id' => 'changelog',
                         'title' => $gL10n->get('SYS_CHANGE_HISTORY'),
                         'icon' => 'bi-clock-history',
@@ -1588,6 +1594,23 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $this->assignSmartyVariable('open_uninstall', SecurityUtils::encodeUrl(mbUrl('uninstall.php')));
         $smarty = $this->getSmartyTemplate();
         return $smarty->fetch(__DIR__ . '/../../templates/preferences.uninstall.plugin.membershipfee.tpl');
+    }
+
+    /**
+     * Hinweis auf die Einstellungen des Übersichts-Widgets. Diese Einstellungen stehen in plugin.json;
+     * Admidio zeigt sie unter Einstellungen → Übersicht Erweiterungen im Panel des Plugins an.
+     *
+     * @return string Returns the complete html of the panel.
+     * @throws Exception
+     * @throws \Smarty\Exception
+     */
+    public function createOverviewWidgetForm(): string
+    {
+        $this->assignSmartyVariable('open_widget_preferences', SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/preferences.php', array(
+            'panel' => \Admidio\Infrastructure\Plugins\PluginPanel::normalizeId(substr(PLUGIN_FOLDER, 1))
+        )));
+        $smarty = $this->getSmartyTemplate();
+        return $smarty->fetch(__DIR__ . '/../../templates/preferences.overviewwidget.plugin.membershipfee.tpl');
     }
 
     /**

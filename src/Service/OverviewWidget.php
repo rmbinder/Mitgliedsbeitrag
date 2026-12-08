@@ -74,7 +74,9 @@ final class OverviewWidget
             'overview_fee' => '',
             'overview_contributory_text' => '',
             'overview_paid' => '',
-            'overview_duedate' => ''
+            'overview_duedate' => '',
+            'overview_direct_debit' => false,
+            'overview_iban_masked' => ''
         );
 
         if ($gValidLogin) {
@@ -91,6 +93,16 @@ final class OverviewWidget
                 $variables['overview_contributory_text'] = (string) $user->getValue('CONTRIBUTORY_TEXT' . $gCurrentOrgId);
                 $variables['overview_paid'] = (string) $user->getValue('PAID' . $gCurrentOrgId);
                 $variables['overview_duedate'] = (string) $user->getValue('DUEDATE' . $gCurrentOrgId);
+
+                // Zahlungsart: Lastschrift, wenn IBAN, Mandatsreferenz und Mandatsdatum vorhanden sind
+                // (diese Daten braucht der SEPA-Export), sonst Rechnung/Überweisung
+                $iban = (string) $user->getValue('IBAN');
+                $variables['overview_direct_debit'] = $iban !== ''
+                    && (string) $user->getValue('MANDATEID' . $gCurrentOrgId) !== ''
+                    && (string) $user->getValue('MANDATEDATE' . $gCurrentOrgId) !== '';
+                if ($variables['overview_direct_debit']) {
+                    $variables['overview_iban_masked'] = self::maskIban($iban);
+                }
             }
         }
 
@@ -103,5 +115,22 @@ final class OverviewWidget
         }
 
         return $plugin->renderTemplate($page, 'overview.plugin.membershipfee.tpl', $variables);
+    }
+
+    /**
+     * Maskiert eine IBAN für die Anzeige: nur Länderkennung, Prüfziffer und die letzten vier Stellen
+     * bleiben sichtbar, z. B. "DE12 •••• 1234".
+     *
+     * @param string $iban
+     * @return string
+     */
+    public static function maskIban(string $iban): string
+    {
+        $iban = strtoupper((string) preg_replace('/\s+/', '', $iban));
+        if (strlen($iban) < 9) {
+            return '••••';
+        }
+
+        return substr($iban, 0, 4) . ' •••• ' . substr($iban, -4);
     }
 }
