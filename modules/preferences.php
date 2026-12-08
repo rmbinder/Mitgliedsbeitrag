@@ -102,7 +102,7 @@ try {
             $preferences = new MembershipfeePreferencesService();
             $result = $preferences->save($getPanel, $_POST);
 
-            echo json_encode(array(
+            mbSendJson(array(
                 'status' => 'success',
                 'message' => $result
             ));
@@ -119,12 +119,12 @@ try {
     if (isset($getMode) && in_array($getMode, array(
         'save'
     ))) {
-        echo json_encode(array(
+        mbSendJson(array(
             'status' => 'error',
             'message' => $exception->getMessage()
         ));
     } elseif (isset($getMode) && $getMode === 'html_form') {
-        echo $exception->getMessage();
+        echo htmlspecialchars(strip_tags($exception->getMessage()), ENT_QUOTES, 'UTF-8');
     } else {
         $gMessage->show($exception->getMessage());
     }
