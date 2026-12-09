@@ -3,8 +3,8 @@
  ***********************************************************************************************
  * Installation des Plugins Mitgliedsbeitrag unter Admidio 6
  *
- * Admidio installiert das Plugin über Administration → Erweiterungen. Dabei läuft
- * db_scripts/install.php einmal für alle Organisationen (Konfigurationstabelle anlegen).
+ * Admidio installiert das Plugin über Administration → Erweiterungen. Dabei legt
+ * db_scripts/install.sql einmal für alle Organisationen die Konfigurationstabelle an.
  * Was je Organisation nötig ist (Konfiguration, Profilfelder, Zugriffsrolle, Rechte am
  * Menüpunkt), erledigt setupOrganization(), sobald das Plugin für eine Organisation
  * aktiviert wird (Aktion "plugin_enabled", siehe plugin.php).
@@ -17,7 +17,6 @@
 namespace AdmidioPlugin\MembershipFee\Service;
 
 use Admidio\Categories\Entity\Category;
-use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Entity\Entity;
 use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
@@ -83,49 +82,10 @@ final class Installation
     private const ORGANIZATION_CATEGORIES = array('MANDATE', 'MEMBERSHIP', 'MEMBERSHIP_FEE');
 
     /**
-     * Legt die gemeinsame Konfigurationstabelle an, falls es sie noch nicht gibt.
-     * Funktioniert mit MySQL/MariaDB und PostgreSQL.
-     *
-     * @return void
-     * @throws Exception
-     */
-    public static function createConfigTable(): void
-    {
-        global $gDb;
-
-        $tableName = TABLE_PREFIX . self::CONFIG_TABLE;
-
-        if ($gDb->tableExists($tableName)) {
-            return;
-        }
-
-        if ($gDb->getEngine() === Database::PDO_ENGINE_PGSQL) {
-            $sql = 'CREATE TABLE ' . $tableName . ' (
-                plp_id      serial       NOT NULL,
-                plp_org_id  integer      NOT NULL,
-                plp_name    varchar(255) NOT NULL,
-                plp_value   text,
-                PRIMARY KEY (plp_id) )';
-        } else {
-            $sql = 'CREATE TABLE ' . $tableName . ' (
-                plp_id      integer      unsigned NOT NULL AUTO_INCREMENT,
-                plp_org_id  integer      unsigned NOT NULL,
-                plp_name    varchar(255) NOT NULL,
-                plp_value   text,
-                PRIMARY KEY (plp_id) )
-                ENGINE = InnoDB
-                AUTO_INCREMENT = 1
-                DEFAULT CHARACTER SET = utf8mb4
-                COLLATE = utf8mb4_unicode_ci';
-        }
-        $gDb->queryPrepared($sql);
-    }
-
-    /**
      * Richtet das Plugin für die aktuelle Organisation ein. Die Routine kann beliebig oft
      * laufen; sie ergänzt nur, was fehlt.
      *
-     * 1. Konfigurationstabelle und Standardwerte
+     * 1. Standardwerte der Konfiguration (die Tabelle legt db_scripts/install.sql an)
      * 2. fehlende Kategorien und Profilfelder
      * 3. Zugriffsrolle (der aktuelle Benutzer wird Mitglied)
      * 4. Zugriffsrolle bei "Sichtbar für" des Menüpunkts eintragen
@@ -136,8 +96,6 @@ final class Installation
     public static function setupOrganization(): void
     {
         global $gCurrentSession;
-
-        self::createConfigTable();
 
         $pPreferences = new ConfigTable();
         $pPreferences->init();
