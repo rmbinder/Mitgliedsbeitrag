@@ -876,12 +876,12 @@ final class Installation
         foreach ($DB_array['IST']['TBL_USER_FIELDS'] as $field => $fielddata) {
             $sql = ' SELECT usf_name, usf_name_intern, usf_type, usf_system, usf_disabled, usf_hidden, usf_required_input
                 FROM ' . TBL_USER_FIELDS . ' , ' . TBL_CATEGORIES . '
-                WHERE usf_name_intern = \'' . $fielddata['usf_name_intern'] . '\'
+                WHERE usf_name_intern = ?
                 AND usf_cat_id = cat_id
-                AND (  cat_org_id = ' . $GLOBALS['gCurrentOrgId'] . '
+                AND (  cat_org_id = ?
                 OR cat_org_id IS NULL ) ';
 
-            $statement = $GLOBALS['gDb']->query($sql);
+            $statement = $GLOBALS['gDb']->queryPrepared($sql, array($fielddata['usf_name_intern'], (int) $GLOBALS['gCurrentOrgId']));
             $row = $statement->fetchObject();
 
             $DB_array['IST']['TBL_USER_FIELDS'][$field] = array(
@@ -902,12 +902,12 @@ final class Installation
         foreach ($DB_array['IST']['TBL_CATEGORIES'] as $cat => $catdata) {
             $sql = ' SELECT cat_id, cat_org_id, cat_name, cat_name_intern, cat_type, cat_system
                 FROM ' . TBL_CATEGORIES . '
-                WHERE cat_name_intern = \'' . $catdata['cat_name_intern'] . '\'
-                AND cat_type = \'USF\'
-                AND (  cat_org_id = ' . $GLOBALS['gCurrentOrgId'] . '
+                WHERE cat_name_intern = ?
+                AND cat_type = ?
+                AND (  cat_org_id = ?
                     OR cat_org_id IS NULL ) ';
 
-            $statement = $GLOBALS['gDb']->query($sql);
+            $statement = $GLOBALS['gDb']->queryPrepared($sql, array($catdata['cat_name_intern'], 'USF', (int) $GLOBALS['gCurrentOrgId']));
             $row = $statement->fetchObject();
 
             $DB_array['IST']['TBL_CATEGORIES'][$cat] = array(
@@ -937,12 +937,12 @@ final class Installation
     {
         $sql = 'SELECT cat_type, cat_sequence
                     FROM ' . TBL_CATEGORIES . '
-                    WHERE cat_type = \'' . $cat_type . '\'
-                    AND (  cat_org_id  = ' . $GLOBALS['gCurrentOrgId'] . '
+                    WHERE cat_type = ?
+                    AND (  cat_org_id  = ?
                         OR cat_org_id IS NULL )
                     ORDER BY cat_sequence ASC';
 
-        $statement = $GLOBALS['gDb']->query($sql);
+        $statement = $GLOBALS['gDb']->queryPrepared($sql, array($cat_type, (int) $GLOBALS['gCurrentOrgId']));
 
         while ($row = $statement->fetch()) {
             $sequence = $row['cat_sequence'];
@@ -963,10 +963,10 @@ final class Installation
 
         $sql = 'SELECT usf_cat_id, usf_sequence
                     FROM ' . TBL_USER_FIELDS . '
-                    WHERE usf_cat_id = \'' . $usf_cat_id . '\'
+                    WHERE usf_cat_id = ?
                     ORDER BY usf_sequence ASC';
 
-        $statement = $GLOBALS['gDb']->query($sql);
+        $statement = $GLOBALS['gDb']->queryPrepared($sql, array((int) $usf_cat_id));
 
         while ($row = $statement->fetch()) {
             $sequence = $row['usf_sequence'];
@@ -985,12 +985,12 @@ final class Installation
     {
         $sql = ' SELECT cat_id
                 FROM ' . TBL_CATEGORIES . '
-                WHERE cat_name_intern = \'' . $cat_name_intern . '\'
-                AND cat_type = \'USF\'
-                AND (  cat_org_id = ' . $GLOBALS['gCurrentOrgId'] . '
+                WHERE cat_name_intern = ?
+                AND cat_type = ?
+                AND (  cat_org_id = ?
                     OR cat_org_id IS NULL ) ';
 
-        $statement = $GLOBALS['gDb']->query($sql);
+        $statement = $GLOBALS['gDb']->queryPrepared($sql, array($cat_name_intern, 'USF', (int) $GLOBALS['gCurrentOrgId']));
         $row = $statement->fetchObject();
 
         return $row->cat_id;
