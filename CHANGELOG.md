@@ -11,7 +11,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Links to the pages use `Plugin::getUrl()`, so they also work when Admidio publishes the pages under `modules/membershipfee/`.
 - The menu entry is created by Admidio. When the plugin is enabled for an organisation, configuration, profile fields and access role are set up automatically, and the access role is entered under *Visible for* of the menu entry.
 - Existing installations of version 6.x are detected and taken over; the old menu entry keeps its rights.
-- The configuration table is also created on PostgreSQL.
+- The configuration table is created by `db_scripts/install.sql` when the plugin is installed (MySQL/MariaDB and PostgreSQL).
+- SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.
 - Uninstallation in the plugin settings no longer deletes the menu entry and disables the plugin for the organisation.
 - Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
@@ -19,5 +20,5 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Removed
-- `system/install.php` (the plugin manager installs the plugin), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.
+- `system/install.php` (the plugin manager installs the plugin; the table comes from `db_scripts/install.sql`), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.
 - The PDF and DOCX manuals of version 6.
