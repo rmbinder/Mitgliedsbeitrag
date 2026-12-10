@@ -3,7 +3,7 @@
     {/foreach}>
     
     <p>{$l10n->get('PLG_MEMBERSHIPFEE_INDIVIDUAL_CONTRIBUTIONS_DESC')}</p>
-    {include 'sys-template-parts/form.checkbox.tpl' data=$elements['individual_contributions_module_enabled']}
+    {include 'sys-template-parts/form.checkbox.tpl' data=$elements['individual_contributions_access_to_module']}
 
     {for $conf =0 to $num_individualcontributions-1}
         <strong>{include 'sys-template-parts/form.description.tpl' data=$elements["header$conf"]}</strong>

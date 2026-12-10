@@ -76,8 +76,21 @@ class MembershipfeePreferencesPresenter extends PagePresenter
      */
     private function initialize(): void
     {
+        $this->preferenceTabs = self::preferenceTabs();
+    }
+
+    /**
+     * Gruppen der Einstellungen mit ihren Bereichen. Die Einstellungsseite von Admidio zeigt jede Gruppe
+     * als eigenen Bereich an (siehe MembershipfeeSettingsPanels).
+     *
+     * @return array<int,array<string,mixed>>
+     * @throws Exception
+     */
+    public static function preferenceTabs(): array
+    {
         global $gL10n;
-        $this->preferenceTabs = array(
+
+        return array(
 
             // === 1) Fees ===
             array(
@@ -263,7 +276,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formContributionSettings = new FormPresenter('adm_preferences_form_contributionsettings', __DIR__ . '/../../templates/preferences.contributionsettings.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formContributionSettings = new FormPresenter('adm_preferences_form_membershipfee_contributionsettings', __DIR__ . '/../../templates/preferences.contributionsettings.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'contribution_settings'
         )), null, array(
@@ -350,7 +363,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $conf_array = array();
 
-        $formTestsSetup = new FormPresenter('adm_preferences_form_testssetup', __DIR__ . '/../../templates/preferences.testssetup.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formTestsSetup = new FormPresenter('adm_preferences_form_membershipfee_testssetup', __DIR__ . '/../../templates/preferences.testssetup.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'tests_setup'
         )), null, array(
@@ -526,7 +539,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         unset($members);
         $beitrag = analyse_mem();
 
-        $formDelete = new FormPresenter('adm_preferences_form_delete', __DIR__ . '/../../templates/preferences.delete.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formDelete = new FormPresenter('adm_preferences_form_membershipfee_delete', __DIR__ . '/../../templates/preferences.delete.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'delete'
         )), null, array(
@@ -571,7 +584,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_agestaggeredroles = count($pPreferences->config['Altersrollen']['altersrollen_token']);
 
-        $formAgeStaggeredRoles = new FormPresenter('adm_preferences_form_agestaggeredroles', __DIR__ . '/../../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formAgeStaggeredRoles = new FormPresenter('adm_preferences_form_membershipfee_agestaggeredroles', __DIR__ . '/../../templates/preferences.agestaggeredroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'agestaggered_roles'
         )), null, array(
@@ -650,7 +663,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_familyroles = count($pPreferences->config['Familienrollen']['familienrollen_prefix']);
 
-        $formFamilyRoles = new FormPresenter('adm_preferences_form_familyroles', __DIR__ . '/../../templates/preferences.familyroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formFamilyRoles = new FormPresenter('adm_preferences_form_membershipfee_familyroles', __DIR__ . '/../../templates/preferences.familyroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'family_roles'
         )), null, array(
@@ -742,7 +755,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $familienrollen = beitragsrollen_einlesen('fam');
 
-        $formMultiplierRoles = new FormPresenter('adm_preferences_form_multiplierroles', __DIR__ . '/../../templates/preferences.multiplierroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formMultiplierRoles = new FormPresenter('adm_preferences_form_membershipfee_multiplierroles', __DIR__ . '/../../templates/preferences.multiplierroles.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'multiplier_roles'
         )), null, array(
@@ -796,7 +809,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $fixrollen = beitragsrollen_einlesen('fix');
         $alt_fix_rollen = $altersrollen + $fixrollen;
 
-        $formAdvancedRoleEditing = new FormPresenter('adm_preferences_form_advancedroleediting', __DIR__ . '/../../templates/preferences.advancedroleediting.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formAdvancedRoleEditing = new FormPresenter('adm_preferences_form_membershipfee_advancedroleediting', __DIR__ . '/../../templates/preferences.advancedroleediting.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'advanced_role_editing'
         )), null, array(
@@ -847,7 +860,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $familienrollen = beitragsrollen_einlesen('fam');
 
-        $formEventsSelection = new FormPresenter('adm_preferences_form_eventsselection', __DIR__ . '/../../templates/preferences.eventsselection.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formEventsSelection = new FormPresenter('adm_preferences_form_membershipfee_eventsselection', __DIR__ . '/../../templates/preferences.eventsselection.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'events_selection'
         )), null, array(
@@ -899,14 +912,14 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $num_individualcontributions = count($pPreferences->config['individual_contributions']['desc']);
 
-        $formIndividualContributions = new FormPresenter('adm_preferences_form_individualcontributions', __DIR__ . '/../../templates/preferences.individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formIndividualContributions = new FormPresenter('adm_preferences_form_membershipfee_individualcontributions', __DIR__ . '/../../templates/preferences.individualcontributions.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'individual_contributions'
         )), null, array(
             'class' => 'form-preferences'
         ));
 
-        $formIndividualContributions->addCheckbox('individual_contributions_module_enabled', $gL10n->get('PLG_MEMBERSHIPFEE_ACCESS_TO_MODULE_INDIVIDUAL_CONTRIBUTIONS'), $pPreferences->config['individual_contributions']['access_to_module'], array(
+        $formIndividualContributions->addCheckbox('individual_contributions_access_to_module', $gL10n->get('PLG_MEMBERSHIPFEE_ACCESS_TO_MODULE_INDIVIDUAL_CONTRIBUTIONS'), $pPreferences->config['individual_contributions']['access_to_module'], array(
             'helpTextId' => 'PLG_MEMBERSHIPFEE_ACCESS_TO_MODULE_INDIVIDUAL_CONTRIBUTIONS_DESC'
         ));
 
@@ -1015,7 +1028,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'csv-oo' => $gL10n->get('SYS_CSV') . ' (' . $gL10n->get('SYS_UTF8') . ')'
         );
 
-        $formSepa = new FormPresenter('adm_preferences_form_sepa', __DIR__ . '/../../templates/preferences.sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formSepa = new FormPresenter('adm_preferences_form_membershipfee_sepa', __DIR__ . '/../../templates/preferences.sepa.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'sepa'
         )), null, array(
@@ -1085,7 +1098,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'csv-oo' => $gL10n->get('SYS_CSV') . ' (' . $gL10n->get('SYS_UTF8') . ')'
         );
 
-        $formBill = new FormPresenter('adm_preferences_form_bill', __DIR__ . '/../../templates/preferences.bill.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formBill = new FormPresenter('adm_preferences_form_membershipfee_bill', __DIR__ . '/../../templates/preferences.bill.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'bill'
         )), null, array(
@@ -1127,7 +1140,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formEmailNotifications = new FormPresenter('adm_preferences_form_emailnotifications', __DIR__ . '/../../templates/preferences.emailnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formEmailNotifications = new FormPresenter('adm_preferences_form_membershipfee_emailnotifications', __DIR__ . '/../../templates/preferences.emailnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'email_notifications'
         )), null, array(
@@ -1232,7 +1245,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formChangelog = new FormPresenter('adm_preferences_form_systemnotifications', __DIR__ . '/../../templates/preferences.systemnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formChangelog = new FormPresenter('adm_preferences_form_membershipfee_systemnotifications', __DIR__ . '/../../templates/preferences.systemnotifications.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'system_notifications'
         )), null, array(
@@ -1284,7 +1297,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             $mandate_change = TRUE;
         }
 
-        $formAccountData = new FormPresenter('adm_preferences_form_accountdata', __DIR__ . '/../../templates/preferences.accountdata.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formAccountData = new FormPresenter('adm_preferences_form_membershipfee_accountdata', __DIR__ . '/../../templates/preferences.accountdata.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'account_data'
         )), null, array(
@@ -1362,7 +1375,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formMandateManagement = new FormPresenter('adm_preferences_form_mandatemanagement', __DIR__ . '/../../templates/preferences.mandatemanagement.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formMandateManagement = new FormPresenter('adm_preferences_form_membershipfee_mandatemanagement', __DIR__ . '/../../templates/preferences.mandatemanagement.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'mandate_management'
         )), null, array(
@@ -1459,7 +1472,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formChangelog = new FormPresenter('adm_preferences_form_changelog', __DIR__ . '/../../templates/preferences.changelog.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formChangelog = new FormPresenter('adm_preferences_form_membershipfee_changelog', __DIR__ . '/../../templates/preferences.changelog.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'changelog'
         )), null, array(
@@ -1507,7 +1520,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formRoleSelectionDefaults = new FormPresenter('adm_preferences_form_role_selection_defaults', __DIR__ . '/../../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formRoleSelectionDefaults = new FormPresenter('adm_preferences_form_membershipfee_role_selection_defaults', __DIR__ . '/../../templates/preferences.roleselectiondefaults.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'role_selection_defaults'
         )), null, array(
@@ -1627,7 +1640,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         $pPreferences = new ConfigTable();
         $pPreferences->read();
 
-        $formAccess = new FormPresenter('adm_preferences_form_access', __DIR__ . '/../../templates/preferences.access.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
+        $formAccess = new FormPresenter('adm_preferences_form_membershipfee_access', __DIR__ . '/../../templates/preferences.access.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
             'panel' => 'Access'
         )), null, array(

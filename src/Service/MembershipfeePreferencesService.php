@@ -270,7 +270,7 @@ class MembershipfeePreferencesService
                 break;
 
             case 'individual_contributions':
-                $pPreferences->config['individual_contributions']['access_to_module'] = isset($formData['individual_contributions_module_enabled']) ? 1 : 0;
+                $pPreferences->config['individual_contributions']['access_to_module'] = isset($formData['individual_contributions_access_to_module']) ? 1 : 0;
 
                 unset($pPreferences->config['individual_contributions']['desc']);
                 unset($pPreferences->config['individual_contributions']['short_desc']);

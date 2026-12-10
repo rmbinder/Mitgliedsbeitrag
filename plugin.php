@@ -13,6 +13,8 @@
  */
 use Admidio\Hooks\Hooks;
 use Admidio\Infrastructure\Plugins\Plugin;
+use Admidio\Infrastructure\Plugins\PluginPanel;
+use AdmidioPlugin\MembershipFee\Presenter\MembershipfeeSettingsPanels;
 use AdmidioPlugin\MembershipFee\Service\Installation;
 use AdmidioPlugin\MembershipFee\Service\OverviewWidget;
 
@@ -41,6 +43,9 @@ Hooks::addFilter('plugin_removal_warnings', static function (array $warnings, Pl
     }
     return $warnings;
 }, 20, 2, Installation::PLUGIN_ID);
+
+/* Einstellungen des Plugins unter Einstellungen → Erweiterungen */
+Hooks::addFilter(PluginPanel::HOOK, array(MembershipfeeSettingsPanels::class, 'register'), 20, 1, Installation::PLUGIN_ID);
 
 /* Widget auf der Übersichtsseite: eigener Beitrag, Bezahlt-Datum und Fälligkeit */
 OverviewWidget::register();
