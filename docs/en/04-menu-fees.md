@@ -46,7 +46,7 @@ The new fees are only stored when you click *Save*.
 
 **Individual contributions** calculates individual charges (see
 [Individual contributions](02-contribution-roles.md#individual-contributions)). The menu item only appears once the
-module is enabled under *→ Tools – Preferences – Individual contributions*.
+module is enabled under *→ Preferences – Membership Fee – Individual contributions*.
 
 A preview is shown first.
 
@@ -77,12 +77,12 @@ Then save the paid date with the save button.
 > - changes the SEPA sequence type from FRST to RCUR.
 
 > **Note**
-> *→ Tools – Preferences – Delete* deletes all paid dates at once.
+> *→ Preferences – Membership Fee – Delete* deletes all paid dates at once.
 
 ### Payment reminder
 
 If a fee has not been paid, a reminder with a predefined text can be sent by e-mail. Set the text under
-*→ Tools – Preferences – Email notifications – Contribution payments e-mail message*.
+*→ Preferences – Membership Fee – Email notifications – Contribution payments e-mail message*.
 
 ![Contribution payments with e-mail column](../images/en/image23.png)
 

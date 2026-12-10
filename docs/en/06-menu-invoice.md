@@ -14,7 +14,7 @@ send payment requests by e-mail.
 
 ![Invoice details](../images/en/image44.png)
 
-The columns (profile fields) are set under *→ Tools – Preferences – View definitions*. The columns **E-mail** and the
+The columns (profile fields) are set under *→ Preferences – Membership Fee – View definitions*. The columns **E-mail** and the
 account holder's e-mail should always be shown.
 
 ### Export
@@ -28,7 +28,7 @@ account holder's e-mail should always be shown.
 > first checks for an e-mail address of the account holder and sends to it. Otherwise it sends to the member's normal
 > e-mail address. Other addresses are not used.
 >
-> Further e-mail addresses can be shown as columns under *→ Tools – Preferences – View definitions – Invoice*. They
+> Further e-mail addresses can be shown as columns under *→ Preferences – Membership Fee – View definitions – Invoice*. They
 > can then be used with the envelope icon.
 
 **Example: e-mail to several selected members**

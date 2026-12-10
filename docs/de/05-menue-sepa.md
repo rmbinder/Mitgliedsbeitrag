@@ -18,7 +18,7 @@ Eine Datei herunterladen oder Vorabinformationen versenden geht erst, wenn minde
 ist.
 
 > **Wichtiger Hinweis**
-> Mit der Einstellung *Fälligkeitsdatum für alle* (*→ Extras – Einstellungen – SEPA*) kann ein Fälligkeitsdatum auch
+> Mit der Einstellung *Fälligkeitsdatum für alle* (*→ Einstellungen – Mitgliedsbeitrag – SEPA*) kann ein Fälligkeitsdatum auch
 > ohne IBAN und Mandatsdaten gesetzt werden. So kann der Platzhalter `#due_day#` in E-Mail-Benachrichtigungen
 > verwendet werden, um z. B. Zahlungsaufforderungen an Mitglieder zu senden, die nicht am Lastschriftverfahren
 > teilnehmen.
@@ -49,7 +49,7 @@ Beim ersten Setzen eines Bezahlt-Datums wird FRST dauerhaft zu RCUR. RCUR kann d
 ![Fälligkeitsdatum gesetzt](../images/de/image28.png)
 
 > **Hinweis**
-> Alle Fälligkeitsdaten auf einmal löscht *→ Extras – Einstellungen – Löschen*.
+> Alle Fälligkeitsdaten auf einmal löscht *→ Einstellungen – Mitgliedsbeitrag – Löschen*.
 
 ## Export
 
@@ -98,7 +98,7 @@ vorgegeben.
 > Vorabinformationen gehen grundsätzlich an den Kontoinhaber. Ist seine Adresse nicht bekannt, wird ersatzweise das
 > Mitglied informiert, mit der Bitte, die Information weiterzugeben.
 
-Den Nachrichtentext mit Platzhaltern legen Sie unter *→ Extras – Einstellungen – E-Mail-Benachrichtigungen* fest.
+Den Nachrichtentext mit Platzhaltern legen Sie unter *→ Einstellungen – Mitgliedsbeitrag – E-Mail-Benachrichtigungen* fest.
 
 **Beispiel: E-Mail an ein markiertes Mitglied**
 
@@ -119,7 +119,7 @@ Der Text enthält Platzhalter. Sie werden für jede Person erst beim Abschicken 
 ## Mandatsreferenzen erzeugen
 
 **Mandatsreferenzen erzeugen** erstellt Mandatsreferenzen nach den Vorgaben unter
-*→ Extras – Einstellungen – Mandatsverwaltung*.
+*→ Einstellungen – Mitgliedsbeitrag – Mandatsverwaltung*.
 
 Nach dem Aufruf erscheint zuerst eine Voransicht.
 

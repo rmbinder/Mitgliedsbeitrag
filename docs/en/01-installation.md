@@ -67,7 +67,7 @@ Settings and data are kept.
 
 ## Removal
 
-- *→ Tools – Preferences – Uninstall* deletes access role, configuration, e-mail texts, profile fields and categories
+- *→ Preferences – Membership Fee – Uninstall* deletes access role, configuration, e-mail texts, profile fields and categories
   in the **current organisation** and disables the plugin there. See [Preferences](08-preferences.md#uninstall).
 - *Administration → Extensions → Remove* deletes access roles, configuration and e-mail texts in **all**
   organisations. The profile fields with the member data are deleted as well, unless another installed plugin uses
@@ -78,7 +78,7 @@ Settings and data are kept.
 
 ## Initial settings
 
-After the installation a few basic settings are needed. Open *→ Tools – Preferences*.
+After the installation a few basic settings are needed. Open *→ Preferences – Membership Fee*.
 
 - **Contribution settings**: general settings such as the proportional fee calculation. Each item has a short help
   text.
@@ -161,7 +161,7 @@ If *→ Fees – Contribution payments* shows the calculated fee correctly, all 
 
 ![Contribution payments after the calculation](../images/en/image14.png)
 
-The test role can now be deleted. *→ Tools – Preferences – Delete – Delete all* removes the calculated fee.
+The test role can now be deleted. *→ Preferences – Membership Fee – Delete – Delete all* removes the calculated fee.
 
 ---
 

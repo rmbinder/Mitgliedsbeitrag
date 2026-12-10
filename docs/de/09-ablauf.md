@@ -7,7 +7,7 @@
 - Die Grundeinstellungen sind eingetragen (siehe [Installation](01-installation.md#die-ersten-grundeinstellungen)).
 - Die Grundfunktionen wurden getestet.
 - Die Beitragsrollen sind angelegt und werden vom Plugin erkannt (*→ Extras – Rollenübersicht*).
-- Die Prüfbedingungen sind unter *→ Extras – Einstellungen – Prüfungen* festgelegt.
+- Die Prüfbedingungen sind unter *→ Einstellungen – Mitgliedsbeitrag – Prüfungen* festgelegt.
 
 ## Grobablauf
 
@@ -17,7 +17,7 @@
    gesetzt werden muss es.
 3. Treten im Laufe des Jahres weitere Mitglieder bei, wird genauso verfahren: Beitragsberechnung, Fälligkeitsdatum,
    Einzug, Bezahlt-Datum.
-4. Am Ende des Jahres, wenn alle Beiträge eingezogen sind, unter *→ Extras – Einstellungen – Löschen* die errechneten
+4. Am Ende des Jahres, wenn alle Beiträge eingezogen sind, unter *→ Einstellungen – Mitgliedsbeitrag – Löschen* die errechneten
    Beiträge, Beitragstexte und Fälligkeitsdaten löschen. Danach kann im neuen Jahr der erste Einzug, der
    Gesamteinzug, beginnen.
 

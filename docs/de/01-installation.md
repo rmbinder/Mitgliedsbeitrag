@@ -68,7 +68,7 @@ Einstellungen und Daten bleiben erhalten.
 
 ## Entfernen
 
-- *→ Extras – Einstellungen – Deinstallation* löscht in der **aktuellen Organisation** Zugriffsrolle, Konfiguration,
+- *→ Einstellungen – Mitgliedsbeitrag – Deinstallation* löscht in der **aktuellen Organisation** Zugriffsrolle, Konfiguration,
   E-Mail-Texte sowie Profilfelder und Kategorien und deaktiviert das Plugin dort. Details im Kapitel
   [Einstellungen](08-einstellungen.md#deinstallation).
 - *Administration → Erweiterungen → Entfernen* löscht in **allen** Organisationen Zugriffsrollen, Konfiguration und
@@ -81,7 +81,7 @@ Einstellungen und Daten bleiben erhalten.
 
 ## Die ersten Grundeinstellungen
 
-Nach der Installation sind einige Grundeinstellungen nötig. Dazu *→ Extras – Einstellungen* aufrufen.
+Nach der Installation sind einige Grundeinstellungen nötig. Dazu *→ Einstellungen – Mitgliedsbeitrag* aufrufen.
 
 - **Beitragseinstellungen**: allgemeine Einstellungen wie die anteilige Beitragsberechnung. Jeder Punkt hat einen
   kurzen Hilfetext.
@@ -165,7 +165,7 @@ Zeigt *→ Beiträge – Beitragszahlungen* den errechneten Beitrag richtig an, 
 ![Beitragszahlungen nach der Berechnung](../images/de/image14.png)
 
 Die Testrolle kann jetzt wieder gelöscht werden. Den berechneten Beitrag entfernt
-*→ Extras – Einstellungen – Löschen – Alles löschen*.
+*→ Einstellungen – Mitgliedsbeitrag – Löschen – Alles löschen*.
 
 ---
 

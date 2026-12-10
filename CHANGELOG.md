@@ -13,7 +13,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Existing installations of version 6.x are detected and taken over; the old menu entry keeps its rights.
 - The configuration table is created by `db_scripts/install.sql` when the plugin is installed (MySQL/MariaDB and PostgreSQL).
 - SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.
-- Uninstallation in the plugin settings no longer deletes the menu entry and disables the plugin for the organisation.
+- The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions* (sections *Membership Fee: …*); the menu item *Tools → Preferences* is only shown to roles that were granted access to the preferences without being administrators.
+- Uninstallation in the preferences no longer deletes the menu entry and disables the plugin for the organisation.
 - Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).

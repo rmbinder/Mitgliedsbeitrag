@@ -2,9 +2,14 @@
 
 [← Menu Tools](07-menu-tools.md) · [Contents](README.md) · [Next: Workflow of a fee calculation →](09-workflow.md)
 
-All settings of the plugin are made under *→ Tools – Preferences*. On the left is the menu of the preferences, grouped
-into *Fees*, *Roles*, *Export & Communication*, *System* and *Security*. On the right is the selected section. Each
-section is stored with its own *Save* button.
+All settings of the plugin are part of the Admidio preferences under *Administration → Preferences → Extensions*. There
+are five sections: *Membership Fee: Fees*, *Membership Fee: Roles*, *Membership Fee: Export & Communication*,
+*Membership Fee: System* and *Membership Fee: Security*. Each section shows its parts as cards one below the other; each
+card is stored with its own *Save* button.
+
+Only administrators may open the Admidio preferences. Roles that were granted access under *Membership Fee: Security – Access permission for
+preferences* still reach them in the plugin under *→ Tools – Preferences*; administrators no longer see this menu
+item.
 
 ![Plugin preferences](../images/en/preferences.png)
 

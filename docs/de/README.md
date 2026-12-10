@@ -47,7 +47,9 @@ Zusätzlich gibt es **Individualbeiträge**, mit denen z. B. Strom- oder Wasserv
 ## Schreibweise
 
 Verweise auf Menüpunkte des Plugins sehen so aus: *→ Menü – Menüpunkt*, z. B. *→ Beiträge – Beitragszahlungen*.
-Die Einstellungen des Plugins erreichen Sie über *→ Extras – Einstellungen*.
+Die Einstellungen des Plugins stehen in den Einstellungen von Admidio unter *Administration → Einstellungen →
+Erweiterungen*, in den Bereichen *Mitgliedsbeitrag: …*. Verweise darauf sehen so aus:
+*→ Einstellungen – Mitgliedsbeitrag – Bereich*, z. B. *→ Einstellungen – Mitgliedsbeitrag – Familienrollen*.
 
 ## Weitere Informationen
 

@@ -5,12 +5,13 @@
 ![Menü Extras](../images/de/image49.png)
 
 Über das Menü **Extras** erreichen Sie alle weiteren Verwaltungsaufgaben: Mitgliedsnummern erzeugen, Familienrollen
-aktualisieren, Profildaten kopieren, Prüfungen, Rollenübersicht und die Einstellungen.
+aktualisieren, Profildaten kopieren, Prüfungen und Rollenübersicht.
 
 > **Hinweis**
-> Der Menüpunkt **Einstellungen** ist zunächst nur für Administrator/innen sichtbar. Weitere Rollen können unter
+> Die Einstellungen stehen in den Einstellungen von Admidio unter *Administration → Einstellungen → Erweiterungen*.
+> Den Menüpunkt **Einstellungen** gibt es hier nur noch für Rollen, die unter
 > [Zugriffsberechtigung für Einstellungen](08-einstellungen.md#zugriffsberechtigung-für-einstellungen) berechtigt
-> werden.
+> wurden, denn die Einstellungen von Admidio dürfen nur Administrator/innen aufrufen.
 
 ## Mitgliedsnummern erzeugen
 
@@ -61,7 +62,7 @@ Das Ergebnis des Kopiervorgangs:
 ## Prüfungen
 
 **Prüfungen** haben keinen Einfluss auf die Beitragsberechnung. Sie prüfen nur bestimmte Daten. Jede Prüfung kann
-unter *→ Extras – Einstellungen – Prüfungen* aktiviert oder deaktiviert werden.
+unter *→ Einstellungen – Mitgliedsbeitrag – Prüfungen* aktiviert oder deaktiviert werden.
 
 | Prüfung | Was geprüft wird |
 |---|---|

@@ -16,7 +16,7 @@ certain data. For example, a due date can only be set if mandate reference and m
 Downloading a file or sending pre-notifications is only possible once at least one due date has been set.
 
 > **Important**
-> The setting *Due date for all* (*→ Tools – Preferences – SEPA*) allows a due date even without IBAN and mandate
+> The setting *Due date for all* (*→ Preferences – Membership Fee – SEPA*) allows a due date even without IBAN and mandate
 > data. This way the placeholder `#due_day#` can be used in e-mail notifications, e.g. to send payment requests to
 > members who do not pay by direct debit.
 
@@ -46,7 +46,7 @@ When a paid date is set for the first time, FRST permanently becomes RCUR. After
 ![Due date set](../images/en/image28.png)
 
 > **Note**
-> *→ Tools – Preferences – Delete* deletes all due dates at once.
+> *→ Preferences – Membership Fee – Delete* deletes all due dates at once.
 
 ## Export
 
@@ -94,7 +94,7 @@ The control file contains the same data as the XML file, only in a more readable
 > Pre-notifications are always sent to the account holder. If the account holder's address is unknown, inform the
 > member instead and ask them to pass the information on.
 
-Set the message text with placeholders under *→ Tools – Preferences – Email notifications*.
+Set the message text with placeholders under *→ Preferences – Membership Fee – Email notifications*.
 
 **Example: e-mail to one selected member**
 
@@ -115,7 +115,7 @@ The text contains placeholders. They are replaced for each person when the messa
 ## Create mandate references
 
 **Create mandate references** creates mandate references according to the settings under
-*→ Tools – Preferences – Mandate management*.
+*→ Preferences – Membership Fee – Mandate management*.
 
 A preview is shown first.
 

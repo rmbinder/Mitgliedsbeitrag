@@ -46,7 +46,7 @@ Erst mit *Speichern* werden die neuen Beiträge gespeichert.
 
 **Individualbeiträge** berechnet individuelle Beiträge (siehe
 [Individualbeiträge](02-beitragsrollen.md#individualbeiträge)). Der Menüpunkt erscheint erst, wenn das Modul unter
-*→ Extras – Einstellungen – Individualbeiträge* aktiviert ist.
+*→ Einstellungen – Mitgliedsbeitrag – Individualbeiträge* aktiviert ist.
 
 Nach dem Aufruf erscheint zuerst eine Voransicht.
 
@@ -77,12 +77,12 @@ Dann mit *Datum speichern* das Bezahlt-Datum setzen.
 > - ändert den SEPA-Sequenztyp von FRST nach RCUR.
 
 > **Hinweis**
-> Alle Bezahlt-Daten auf einmal löscht *→ Extras – Einstellungen – Löschen*.
+> Alle Bezahlt-Daten auf einmal löscht *→ Einstellungen – Mitgliedsbeitrag – Löschen*.
 
 ### Zahlungserinnerung
 
 Wurde ein Beitrag nicht bezahlt, kann eine Erinnerung per E-Mail mit einem vordefinierten Text gesendet werden. Den
-Text legen Sie unter *→ Extras – Einstellungen – E-Mail-Benachrichtigungen – Beitragszahlungen E-Mail-Text* fest.
+Text legen Sie unter *→ Einstellungen – Mitgliedsbeitrag – E-Mail-Benachrichtigungen – Beitragszahlungen E-Mail-Text* fest.
 
 ![Beitragszahlungen mit E-Mail-Spalte](../images/de/image23.png)
 

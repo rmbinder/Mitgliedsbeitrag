@@ -44,7 +44,9 @@ In addition there are **individual contributions**, e.g. to charge for electrici
 ## Notation
 
 References to menu items of the plugin look like this: *→ Menu – Item*, e.g. *→ Fees – Contribution payments*.
-The preferences of the plugin are found under *→ Tools – Preferences*.
+The preferences of the plugin are part of the Admidio preferences under *Administration → Preferences → Extensions*,
+in the sections *Membership Fee: …*. References to them look like this: *→ Preferences – Membership Fee – Section*,
+e.g. *→ Preferences – Membership Fee – Family roles*.
 
 ## More information
 

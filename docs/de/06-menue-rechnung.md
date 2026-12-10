@@ -15,7 +15,7 @@ Rechnungen. Außerdem können Zahlungsaufforderungen per E-Mail versendet werden
 ![Ansicht Rechnungsdaten](../images/de/image44.png)
 
 Welche Spalten (Profilfelder) angezeigt werden, legen Sie unter
-*→ Extras – Einstellungen – Ansichtsdefinitionen* fest. Die Spalten **E-Mail** und **KtoInh-E-Mail** sollten immer
+*→ Einstellungen – Mitgliedsbeitrag – Ansichtsdefinitionen* fest. Die Spalten **E-Mail** und **KtoInh-E-Mail** sollten immer
 angezeigt werden.
 
 ### Export
@@ -30,7 +30,7 @@ Aufbau ist fest vorgegeben.
 > das Plugin zuerst, ob eine E-Mail-Adresse des Kontoinhabers vorhanden ist, und sendet dann an diese. Sonst sendet es
 > an die normale E-Mail-Adresse des Mitglieds. Weitere Adressen werden nicht berücksichtigt.
 >
-> Weitere E-Mail-Adressen können aber unter *→ Extras – Einstellungen – Ansichtsdefinitionen – Rechnung* als Spalte
+> Weitere E-Mail-Adressen können aber unter *→ Einstellungen – Mitgliedsbeitrag – Ansichtsdefinitionen – Rechnung* als Spalte
 > eingeblendet werden. Dann ist ein Versand über das Briefsymbol möglich.
 
 **Beispiel: E-Mail an ein markiertes Mitglied**
