@@ -12,6 +12,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - The menu entry is created by Admidio. When the plugin is enabled for an organisation, configuration, profile fields and access role are set up automatically, and the access role is entered under *Visible for* of the menu entry.
 - Existing installations of version 6.x are detected and taken over; the old menu entry keeps its rights.
 - The configuration table is created by `db_scripts/install.sql` when the plugin is installed (MySQL/MariaDB and PostgreSQL).
+- Saving the preferences checks the CSRF token of the form; the links that add or remove an entry carry the CSRF token of the session.
 - SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.
 - The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions* (sections *Membership Fee: …*); the menu item *Tools → Preferences* is only shown to roles that were granted access to the preferences without being administrators.
 - Uninstallation in the preferences no longer deletes the menu entry and disables the plugin for the organisation.
