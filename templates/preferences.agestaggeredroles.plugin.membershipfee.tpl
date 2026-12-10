@@ -1,6 +1,7 @@
 <form {foreach $attributes as $attribute}
         {$attribute@key}="{$attribute}"
     {/foreach}>
+    {include 'sys-template-parts/form.input.tpl' data=$elements['adm_csrf_token']}
                                 
     {include 'sys-template-parts/form.input.tpl' data=$elements['altersrollen_offset']}
     {include 'sys-template-parts/form.custom-content.tpl' data=$elements['altersrollen_offset_info']}

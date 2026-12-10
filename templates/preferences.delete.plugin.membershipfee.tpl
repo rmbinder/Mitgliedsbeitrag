@@ -1,6 +1,7 @@
 <form {foreach $attributes as $attribute}
         {$attribute@key}="{$attribute}"
     {/foreach}>
+    {include 'sys-template-parts/form.input.tpl' data=$elements['adm_csrf_token']}
     
     <p>{$l10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTION_DELETE_DESC')}</p>
     {include 'sys-template-parts/form.radio.tpl' data=$elements['delete']} 

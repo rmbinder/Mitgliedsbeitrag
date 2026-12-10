@@ -17,6 +17,7 @@
  ***********************************************************************************************
  */
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Utils\SecurityUtils;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
 use AdmidioPlugin\MembershipFee\Presenter\MembershipfeePreferencesPresenter;
 use AdmidioPlugin\MembershipFee\Service\MembershipfeePreferencesService;
@@ -47,6 +48,9 @@ try {
     $getConf = admFuncVariableIsValid($_GET, 'conf', 'numeric');
 
     if ($getMode === 'set') {
+        // the links to add or remove an entry carry the CSRF token of the session
+        SecurityUtils::validateCsrfToken((string) ($_GET['adm_csrf_token'] ?? ''));
+
         if ($getPanel === 'agestaggered_roles') {
             if ($getConf == - 1) {
                 $pPreferences->config['Altersrollen']['altersrollen_token'][] = $pPreferences->config_default['Altersrollen']['altersrollen_token'][0];
@@ -99,6 +103,12 @@ try {
             break;
 
         case 'save':
+            // only a form of the preferences may save: check the CSRF token of the form object
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['adm_csrf_token'])) {
+                throw new Exception('SYS_INVALID_PAGE_VIEW');
+            }
+            checkCsrfToken();
+
             $preferences = new MembershipfeePreferencesService();
             $result = $preferences->save($getPanel, $_POST);
 
