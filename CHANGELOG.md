@@ -21,6 +21,9 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
+### Fixed
+- The role overview no longer fails with an error when there are no fee roles yet.
+
 ### Removed
 - `system/install.php` (the plugin manager installs the plugin; the table comes from `db_scripts/install.sql`), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.
 - The PDF and DOCX manuals of version 6.

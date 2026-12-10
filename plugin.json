@@ -2,7 +2,7 @@
     "id": "membershipfee",
     "name": "PLG_MEMBERSHIPFEE_NAME",
     "description": "PLG_MEMBERSHIPFEE_NAME_DESC",
-    "version": "7.0.0-beta.4",
+    "version": "7.0.0-beta.5",
     "author": "rmb",
     "url": "https://github.com/rmbinder/Mitgliedsbeitrag",
     "icon": "bi-currency-euro",
