@@ -40,7 +40,7 @@ final class UpdateStepsCode
 
     /**
      * Prüft, ob eine Version vor Admidio 6 übernommen wird: Die Konfigurationstabelle enthält
-     * bereits Einträge des Mitgliedsbeitrags. Admidio führt dann nach install.php die Update-Schritte aus.
+     * bereits Einträge des Mitgliedsbeitrags. Admidio führt dann nach install.sql die Update-Schritte aus.
      *
      * @return bool
      * @throws Exception

@@ -64,14 +64,12 @@ class ConfigTable
     }
 
     /**
-     * Prueft, ob die Konfigurationstabelle existiert, legt sie ggf an und befuellt sie mit Standardwerten
+     * Befuellt die Konfigurationstabelle mit Standardwerten. Die Tabelle legt Admidio beim
+     * Installieren mit db_scripts/install.sql an.
      * @return void
      */
     public function init()
     {
-        // Tabelle anlegen, falls es sie noch nicht gibt (MySQL/MariaDB und PostgreSQL)
-        Installation::createConfigTable();
-
         $this->read();
 
         $this->config['Plugininformationen']['version'] = self::$version;
