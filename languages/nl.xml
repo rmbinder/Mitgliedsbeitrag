@@ -358,6 +358,11 @@
     <string name="PLG_MEMBERSHIPFEE_NOT_CHANGE">niet wijzigen</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SATISFIED">niet voldaan</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SAVED_SETTINGS_LOST">Na elke toevoeging of verwijdering van een configuratie moet de knop Opslaan worden ingedrukt.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET">Overview widget</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">The widget on the overview page shows every logged-in member their fee, the payment method, the payment date and the due date. Who sees the widget and whether it is only shown while the fee is unpaid is set in the Admidio settings under “Overview extensions”.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Open widget settings</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Removing the plugin deletes, in all organisations, the configuration, the access roles, the email texts and the profile fields of the membership fee plugin with all member data (fee, paid, IBAN, mandate, etc.). Back up the database first if you still need the data.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Removing the plugin deletes the configuration, the access roles and the email texts of the membership fee plugin in all organisations. The profile fields with the member data (fee, paid, IBAN, mandate, etc.) are kept because #VAR1# uses them.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Systeemmelding</string>
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Er is niets geselecteerd.</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Aantal</string>
@@ -531,6 +536,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_NOT_DELETED">- Het door de plug-in aangemaakte menu-item kon niet worden verwijderd, omdat het nog in een andere organisatie wordt gebruikt.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_SUCCESS">- Het door de plug-in aangemaakte menu-item is verwijderd.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_NO_INST_IDS_FOUND">- Er is geen menu-item en/of toegangsrol gevonden. U moet het menu-item en de toegangsrol handmatig verwijderen.\n</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINST_PLUGIN_DISABLED">\n- The plugin has been disabled for this organisation.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_ERROR">- Er is een fout opgetreden bij het verwijderen van het profielveld #VAR1#.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_NOT_DELETED">- Het profielveld #VAR1# kon niet worden verwijderd omdat het nog in gebruik is in een andere organisatie.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_SUCCESS">- Het profielveld #VAR1# is verwijderd.\n</string>
@@ -554,6 +560,16 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Betalingsomschrijving</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Weergavedefinities</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Hier kunt u de kolommen definiëren voor de weergaven contributiebetalingen, machtigingsbeheer, vervaldatums en facturen.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE">Collected on</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT">Direct debit – the fee will be collected</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">from account #VAR1#</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Show widget</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Always</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">The widget is only visible to logged-in persons and shows every member only their own data. Always: the widget appears on the overview page – but only for members with a calculated fee. Only while the fee is unpaid: a member only sees the widget if a fee has been calculated for them and no payment date has been entered yet. Never: the widget is not shown; the plugin itself remains available.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER">Never</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Only while the fee is unpaid</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Payment method</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Pay yourself – by invoice/bank transfer</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">met rekeninggegevens</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Met vervaldatum</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Met e-mail</string>    

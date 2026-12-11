@@ -1,0 +1,57 @@
+name: Admidio Plugin Security Scan
+
+on:
+  push:
+    branches: [ main, master, 'v7.0', 'v7/**' ]
+  pull_request:
+    branches: [ main, master, 'v7.0', 'v7/**' ]
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+  # Gitleaks liest bei Pull Requests die Liste der Commits über die GitHub-API
+  pull-requests: read
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7 # nosemgrep
+        with:
+          # Gitleaks braucht die Commits des Pull Requests samt Vorgänger, eine flache Kopie reicht nicht
+          fetch-depth: 0
+
+      - name: Gitleaks (Secrets & Passwörter finden)
+        uses: gitleaks/gitleaks-action@v3 # nosemgrep
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
+
+      - name: Semgrep (Lokaler SAST-Scan ohne Account)
+        uses: docker://semgrep/semgrep
+        continue-on-error: true
+        with:
+          args: >-
+            semgrep scan
+            --config p/security-audit
+            --config p/owasp-top-ten
+            --config p/php
+            --config p/secrets
+            --metrics=off
+            --error
+
+      - name: PHP & Composer Setup
+        uses: shivammathur/setup-php@v2 # nosemgrep
+        with:
+          php-version: '8.2'
+          tools: composer, psalm
+
+      - name: Composer Audit (falls composer.lock vorhanden)
+        if: hashFiles('composer.lock') != ''
+        run: composer audit --locked --no-dev
+
+      - name: Psalm Taint-Analysis
+        if: hashFiles('psalm.xml') != ''
+        run: psalm --taint-analysis --no-progress --output-format=github

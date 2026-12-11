@@ -353,6 +353,11 @@
     <string name="PLG_MEMBERSHIPFEE_NOT_CHANGE">nicht ändern</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SATISFIED">nicht erfüllt</string>
     <string name="PLG_MEMBERSHIPFEE_NOT_SAVED_SETTINGS_LOST">Nach jedem Hinzufügen oder Löschen einer Konfiguration ist der Speichern-Button zu betätigen.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET">Übersichts-Widget</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">Das Widget auf der Übersichtsseite zeigt jedem angemeldeten Mitglied seinen Beitrag, die Zahlungsart, das Bezahlt-Datum und die Fälligkeit. Es ist nur für angemeldete Personen sichtbar. Ob es immer, nur solange der Beitrag offen ist, oder niemals angezeigt wird, legen Sie in den Admidio-Einstellungen unter „Übersicht Erweiterungen“ fest.</string>
+    <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Widget-Einstellungen öffnen</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen, die E-Mail-Texte sowie die Profilfelder des Mitgliedsbeitrags mit allen Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) gelöscht. Sichern Sie vorher die Datenbank, falls Sie die Daten noch brauchen.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen und die E-Mail-Texte des Mitgliedsbeitrags gelöscht. Die Profilfelder mit den Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) bleiben erhalten, weil #VAR1# sie verwendet.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Systembenachrichtigung</string>
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Es ist nichts ausgewählt.</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Anzahl</string>
@@ -523,7 +528,8 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_ERROR">- Beim Löschen des Menüpunktes ist ein Fehler aufgetreten.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_NOT_DELETED">- Der vom Plugin angelegte Menüpunkt konnte nicht gelöscht werden, da er noch in einer anderen Organisation verwendet wird.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MENU_ITEM_SUCCESS">- Der vom Plugin angelegte Menüpunkt wurde gelöscht.\n</string>               
-    <string name="PLG_MEMBERSHIPFEE_UNINST_NO_INST_IDS_FOUND">- Es konnte kein Menüpunkt und/oder keine Zugriffsrolle ermittelt werden. Sie müssen Menüpunkt und Zugriffsrolle von Hand löschen.\n</string> 
+    <string name="PLG_MEMBERSHIPFEE_UNINST_NO_INST_IDS_FOUND">- Es konnte keine Zugriffsrolle ermittelt werden. Löschen Sie sie gegebenenfalls von Hand.\n</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINST_PLUGIN_DISABLED">\n- Das Plugin wurde für diese Organisation deaktiviert.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_ERROR">- Beim Löschen des Profilfeldes #VAR1# ist ein Fehler aufgetreten.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_NOT_DELETED">- Das Profilfeld #VAR1# konnte nicht gelöscht werden, da es noch in einer anderen Organisation verwendet wird.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_PROFILE_FIELD_SUCCESS">- Das Profilfeld #VAR1# wurde gelöscht.\n</string>
@@ -532,7 +538,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_ERROR">- Die Tabelle "adm_plugin_preferences" konnte nicht gelöscht werden, da sich darin noch Daten eines anderen Plugins befinden.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_SUCCESS">- Die vom Plugin angelegte Tabelle "adm_plugin_preferences" wurde gelöscht.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION">Deinstallation</string>
-    <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC">Über die Deinstallation können vom Plugin erzeugte Einträge gelöscht werden.</string> 
+    <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC">Löscht in dieser Organisation die Zugriffsrolle, die Konfiguration, die E-Mail-Texte sowie die Profilfelder und Kategorien des Plugins und deaktiviert es anschließend. Das Plugin selbst entfernen Sie unter Administration → Erweiterungen.</string>
     <string name="PLG_MEMBERSHIPFEE_UNSELECT_ALL">Alle abwählen</string>
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BANK">Bank des Zahlungspflichtigen</string>     
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BIC">BIC des Zahlungspflichtigen</string>
@@ -547,6 +553,16 @@
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_MEMBERSHIP_FEE_TEXT">Verwendungszweck</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS">Ansichtsdefinitionen</string>
     <string name="PLG_MEMBERSHIPFEE_VIEW_DEFINITIONS_HEADER">Hier können die Spalten für die Ansichten Beitragszahlungen, Mandatsverwaltung, Fälligkeitsdatum und Rechnung definiert werden.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DEBIT_DATE">Einzug am</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT">Lastschrift – der Beitrag wird eingezogen</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DIRECT_DEBIT_FROM">vom Konto #VAR1#</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY">Widget anzeigen</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_ALWAYS">Immer</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_DESC">Das Widget ist nur für angemeldete Personen sichtbar und zeigt jedem Mitglied nur die eigenen Angaben. Immer: Das Widget erscheint auf der Übersichtsseite – aber nur für Mitglieder, für die ein Beitrag berechnet ist. Nur solange der Beitrag offen ist: Ein Mitglied sieht das Widget nur, wenn für es ein Beitrag berechnet und noch kein Bezahlt-Datum eingetragen ist. Niemals: Das Widget wird nicht angezeigt; das Plugin selbst bleibt nutzbar. Mitglieder ohne Beitrag (z. B. Ehrenmitglieder) sehen das Widget in keinem Modus.</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_NEVER">Niemals</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_DISPLAY_OPEN_ONLY">Nur solange der Beitrag offen ist</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_PAYMENT_METHOD">Zahlungsart</string>
+    <string name="PLG_MEMBERSHIPFEE_WIDGET_TRANSFER">Selbst zahlen – per Rechnung/Überweisung</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA">mit Kontodaten</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_DUEDATE">Mit Fälligkeitsdatum</string>
     <string name="PLG_MEMBERSHIPFEE_WITH_EMAIL">Mit E-Mail</string>     

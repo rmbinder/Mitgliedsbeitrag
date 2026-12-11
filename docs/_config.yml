@@ -1,0 +1,12 @@
+title: Mitgliedsbeitrag
+description: Handbuch / Manual – Mitgliedsbeitrag für Admidio 6
+lang: de
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+relative_links:
+  enabled: true
+  collections: false
+readme_index:
+  enabled: true

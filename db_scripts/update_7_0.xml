@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Mitgliedsbeitrag 7.0 (erste Version für Admidio 6)
+
+    Bei einer Neuinstallation laufen diese Schritte nicht. Sie laufen nur, wenn eine Version vor
+    Admidio 6 übernommen wird (siehe UpdateStepsCode::isTakeOver()). Konfiguration, Profilfelder
+    und Zugriffsrolle der alten Version bleiben unverändert erhalten; übernommen wird nur der
+    Menüpunkt, damit seine Einstellung "Sichtbar für" erhalten bleibt.
+-->
+<update>
+    <step id="10">UpdateStepsCode::updateStep10TakeOverMenuEntry</step>
+    <step>stop</step>
+</update>

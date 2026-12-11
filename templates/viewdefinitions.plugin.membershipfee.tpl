@@ -9,7 +9,7 @@
         <div class="card-body">
            
             <div class="table-responsive">
-                <table class="table table-condensed" id="viewdefinitions_fields_table">
+                <table class="table table-sm" id="viewdefinitions_fields_table">
                     <thead>
                         <tr>
                             <th style="width: 20%;">{$l10n->get('SYS_ABR_NO')}</th>
