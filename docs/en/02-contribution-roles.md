@@ -10,7 +10,7 @@ For age-dependent fees, create one role per age range. The age ranges must cover
 gaps.
 
 The role name is what matters, because it contains the age range. The ages must be enclosed in separators
-(*→ Tools – Preferences – Age-based roles – Separator*). Possible separators are e.g. `*`, `#`, `+`, `-`, `_`, `!` or
+(*→ Preferences – Membership Fee – Age-based roles – Separator*). Possible separators are e.g. `*`, `#`, `+`, `-`, `_`, `!` or
 `%`.
 
 Structure of the role name:
@@ -44,7 +44,7 @@ previous year (see [Reference date and month offset](#reference-date-and-month-o
 
 ### Usage
 
-1. Define one or more separators under *→ Tools – Preferences – Age-based roles – Separator*.
+1. Define one or more separators under *→ Preferences – Membership Fee – Age-based roles – Separator*.
 2. Create the roles for these separators and add the members. As they are contribution roles, they need a fee and a
    fee period.
 3. Check under *→ Tools – Overview of roles* that the plugin recognises all age-based roles.
@@ -68,7 +68,7 @@ Example: there is a role **Members %1% to %2% years**. The plugin checks whether
 **1 to 2** years on 31 December (midnight) of the previous year, i.e. was at least 1 year and at most 2 years and
 365 days old. If not, the member is moved to another role.
 
-The **month offset** (*→ Tools – Preferences – Age-based roles*) moves the reference date by whole months into the
+The **month offset** (*→ Preferences – Membership Fee – Age-based roles*) moves the reference date by whole months into the
 future or the past.
 
 ## Family roles
@@ -79,7 +79,7 @@ The fee of a family role applies to the whole family or group, not to each membe
 one joint fee.
 
 So that the plugin can tell family roles from other contribution roles, all family roles start with a fixed prefix,
-e.g. `Fam` or `Family` (*→ Tools – Preferences – Family roles – Prefix*).
+e.g. `Fam` or `Family` (*→ Preferences – Membership Fee – Family roles – Prefix*).
 
 You can define any number of family roles, e.g. `Fam100` with a fee of 100 EUR or `Fam200` with 200 EUR. The prefixes
 must differ from each other: `Fam` must not be used together with `Family`.
@@ -95,13 +95,13 @@ Examples of role names:
 
 ### Usage
 
-1. Define one or more family roles with prefix, fee and fee period under *→ Tools – Preferences – Family roles*.
+1. Define one or more family roles with prefix, fee and fee period under *→ Preferences – Membership Fee – Family roles*.
 2. Create the family roles under *Groups & roles* and add the members.
 3. Run *→ Tools – Update family roles*. This aligns fee, fee period and description of the family roles with the
    preferences.
 4. Finally run *→ Tools – Tests* and correct any errors shown.
 
-Example: under *→ Tools – Preferences – Family roles* a family role was defined with
+Example: under *→ Preferences – Membership Fee – Family roles* a family role was defined with
 
 - prefix: `Fam100`
 - fee: 100
@@ -128,7 +128,7 @@ have bank details.
 
 ### Multiplier roles
 
-A special form of family roles are multiplier roles (*→ Tools – Preferences – Multiplier roles*). Their fee is not
+A special form of family roles are multiplier roles (*→ Preferences – Membership Fee – Multiplier roles*). Their fee is not
 added but used as a multiplier.
 
 Normally the plugin calculates a family role like this: for each family member it checks whether the member is in
@@ -178,7 +178,7 @@ kinds:
 
 > **Note**
 > Individual contributions do not need contribution roles with fee and fee period. Only role membership is evaluated.
-> Amount, consumption and so on are set under *→ Tools – Preferences – Individual contributions*.
+> Amount, consumption and so on are set under *→ Preferences – Membership Fee – Individual contributions*.
 
 ### Usage
 
@@ -186,7 +186,7 @@ Example: an individual water consumption is to be charged with a basic and a con
 
 #### Basic amount
 
-Under *→ Tools – Preferences – Individual contributions* add a configuration for the basic amount, e.g. with the
+Under *→ Preferences – Membership Fee – Individual contributions* add a configuration for the basic amount, e.g. with the
 **Description** "Water basic charge".
 
 - Under **Role** choose the role for which the basic amount is charged.
@@ -197,7 +197,7 @@ existing membership fee** as a basic amount. If e.g. 30 is entered, 30 is added 
 
 #### Consumption amount
 
-Under *→ Tools – Preferences – Individual contributions* add another configuration, this time for the consumption
+Under *→ Preferences – Membership Fee – Individual contributions* add another configuration, this time for the consumption
 amount, e.g. with the **Description** "Water consumption".
 
 - Under **Role** again choose the role for which the consumption amount is charged.

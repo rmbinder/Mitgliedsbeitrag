@@ -5,11 +5,13 @@
 ![Menu Tools](../images/en/image49.png)
 
 The menu **Tools** contains all other administrative tasks: generate membership numbers, update family roles, copy
-profile data, tests, overview of roles and the preferences.
+profile data, tests and overview of roles.
 
 > **Note**
-> The menu item **Preferences** is only visible to administrators at first. More roles can be authorised under
-> [Access permission for preferences](08-preferences.md#access-permission-for-preferences).
+> The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions*. The menu item
+> **Preferences** is only shown here to roles authorised under
+> [Access permission for preferences](08-preferences.md#access-permission-for-preferences), because only administrators
+> may open the Admidio preferences.
 
 ## Generate membership numbers
 
@@ -58,7 +60,7 @@ The result of the copy:
 ## Tests
 
 **Tests** do not affect the fee calculation. They only check certain data. Each test can be enabled or disabled under
-*→ Tools – Preferences – Tests*.
+*→ Preferences – Membership Fee – Tests*.
 
 | Test | What is checked |
 |---|---|

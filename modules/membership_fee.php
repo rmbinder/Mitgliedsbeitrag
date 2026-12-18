@@ -59,7 +59,9 @@ try {
     $page->addPageFunctionsMenuItem('menu_item_tests', $gL10n->get('PLG_MEMBERSHIPFEE_TESTS'), SecurityUtils::encodeUrl(mbUrl('tests.php')), 'bi-heart-pulse', 'menu_extras');
     $page->addPageFunctionsMenuItem('menu_item_roleoverview', $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_OVERVIEW'), SecurityUtils::encodeUrl(mbUrl('roleoverview.php')), 'bi-list-columns-reverse', 'menu_extras');
 
-    if (isUserAuthorizedForPreferences()) {
+    // Administratoren finden die Einstellungen unter Einstellungen → Erweiterungen. Wer sie nur über
+    // Sicherheit → Zugriff freigegeben bekam, hat dort keinen Zugang und erhält weiter diesen Menüpunkt.
+    if (! $gCurrentUser->isAdministrator() && isUserAuthorizedForPreferences()) {
         $page->addPageFunctionsMenuItem('menu_item_preferences', $gL10n->get('SYS_SETTINGS'), SecurityUtils::encodeUrl(mbUrl('preferences.php')), 'bi-gear-fill', 'menu_extras');
     }
 

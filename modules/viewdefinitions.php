@@ -22,6 +22,7 @@ use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Presenter\MembershipfeeSettingsPanels;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -68,9 +69,7 @@ try {
 
     // add current url to navigation stack if last url was not the same page
     if (! str_contains($gNavigation->getUrl(), 'viewdefinitions.php')) {
-        $gNavigation->addUrl(SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
-            'panel' => 'view_definitions'
-        )), $gL10n->get('SYS_SETTINGS'));
+        $gNavigation->addUrl(MembershipfeeSettingsPanels::url('view_definitions'), $gL10n->get('SYS_SETTINGS'));
         $gNavigation->addUrl(CURRENT_URL, $groupHeader);
     }
 

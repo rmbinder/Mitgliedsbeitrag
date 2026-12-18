@@ -9,10 +9,12 @@
  *
  * Parameters:
  *
- * mode     : html           - (default) Show page with all preferences panels
+ * mode     : html           - (default) Administrators are sent to the preferences of Admidio
+ *                             (Settings → Extensions); roles that were only granted access to the
+ *                             preferences of the plugin get the page with all preferences panels
  *            html_form      - Returns the html of the requested form
  *            save           - Save organization preferences
- *            set            - Set preferences
+ *            set            - Add or remove an entry and return to the preferences
  * panel    : The name of the preferences panel that should be shown or saved.
  ***********************************************************************************************
  */
@@ -20,6 +22,7 @@ use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
 use AdmidioPlugin\MembershipFee\Presenter\MembershipfeePreferencesPresenter;
+use AdmidioPlugin\MembershipFee\Presenter\MembershipfeeSettingsPanels;
 use AdmidioPlugin\MembershipFee\Service\MembershipfeePreferencesService;
 
 try {
@@ -89,11 +92,18 @@ try {
             $_SESSION['pMembershipFee']['account_data_mandate_change'] = TRUE;
         }
         $pPreferences->save();
-        $getMode = 'html';
+        admRedirect(MembershipfeeSettingsPanels::url($getPanel));
+        // => EXIT
     }
 
     switch ($getMode) {
         case 'html':
+            // the preferences of the plugin are part of the preferences of Admidio
+            if ($gCurrentUser->isAdministrator()) {
+                admRedirect(MembershipfeeSettingsPanels::url($getPanel));
+                // => EXIT
+            }
+
             // create html page object
             $page = new MembershipfeePreferencesPresenter($getPanel);
 

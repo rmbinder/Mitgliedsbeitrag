@@ -10,7 +10,7 @@ Für eine altersabhängige Beitragsberechnung wird für jeden Altersbereich eine
 Altersbereich muss dabei ohne Lücken abgedeckt sein.
 
 Der Rollenname ist entscheidend, denn er enthält den Altersbereich. Die Altersangaben müssen dazu von Trennzeichen
-umschlossen sein (*→ Extras – Einstellungen – Altersgestaffelte Rollen – Trennzeichen*). Mögliche Trennzeichen sind
+umschlossen sein (*→ Einstellungen – Mitgliedsbeitrag – Altersgestaffelte Rollen – Trennzeichen*). Mögliche Trennzeichen sind
 z. B. `*`, `#`, `+`, `-`, `_`, `!` oder `%`.
 
 Aufbau des Rollennamens:
@@ -46,7 +46,7 @@ die Rollen. Referenzzeitpunkt ist dabei der 31.12. des vergangenen Jahres (siehe
 
 ### Anwendung
 
-1. Unter *→ Extras – Einstellungen – Altersgestaffelte Rollen – Trennzeichen* ein oder mehrere Trennzeichen festlegen.
+1. Unter *→ Einstellungen – Mitgliedsbeitrag – Altersgestaffelte Rollen – Trennzeichen* ein oder mehrere Trennzeichen festlegen.
 2. Die Rollen zu den Trennzeichen anlegen und die Mitglieder aufnehmen. Da es Beitragsrollen sind, müssen Beitrag und
    Beitragszeitraum angegeben werden.
 3. Unter *→ Extras – Rollenübersicht* prüfen, ob das Plugin alle altersgestaffelten Rollen richtig erkennt.
@@ -70,7 +70,7 @@ Beispiel: Gegeben ist eine Rolle **Mitglieder %1% bis %2% Jahre**. Geprüft wird
 des vergangenen Jahres in den Altersbereich **1 bis 2** Jahre passte, also mindestens 1 Jahr und höchstens 2 Jahre
 und 365 Tage alt war. Wenn nicht, wird es in eine andere Rolle verschoben.
 
-Mit dem **Monatsversatz** (*→ Extras – Einstellungen – Altersgestaffelte Rollen*) lässt sich der Referenzzeitpunkt um
+Mit dem **Monatsversatz** (*→ Einstellungen – Mitgliedsbeitrag – Altersgestaffelte Rollen*) lässt sich der Referenzzeitpunkt um
 volle Monate in die Zukunft oder in die Vergangenheit verschieben.
 
 ## Familienrollen
@@ -81,7 +81,7 @@ Der Beitrag einer Familienrolle gilt für die ganze Familie bzw. Gruppe, nicht f
 Angehörigen einer Familienrolle zahlen einen gemeinsamen Beitrag.
 
 Damit das Plugin Familienrollen von anderen Beitragsrollen unterscheiden kann, beginnen alle Familienrollen mit einem
-festen Präfix, z. B. `Fam` oder `Familie` (*→ Extras – Einstellungen – Familienrollen – Präfix*).
+festen Präfix, z. B. `Fam` oder `Familie` (*→ Einstellungen – Mitgliedsbeitrag – Familienrollen – Präfix*).
 
 Es können beliebig viele Familienrollen definiert werden, z. B. `Fam100` mit 100 EUR Beitrag oder `Fam200` mit
 200 EUR Beitrag. Die Präfixe müssen sich dabei voneinander unterscheiden: `Fam` darf nicht gleichzeitig mit `Familie`
@@ -98,14 +98,14 @@ Beispiele für Rollennamen:
 
 ### Anwendung
 
-1. Unter *→ Extras – Einstellungen – Familienrollen* eine oder mehrere Familienrollen mit Präfix, Beitrag und
+1. Unter *→ Einstellungen – Mitgliedsbeitrag – Familienrollen* eine oder mehrere Familienrollen mit Präfix, Beitrag und
    Beitragszeitraum definieren.
 2. Unter *Gruppen & Rollen* die Familienrollen anlegen und ihnen die Mitglieder zuordnen.
 3. *→ Extras – Familienrollen aktualisieren* ausführen. Dadurch werden Beitrag, Beitragszeitraum und Beschreibung der
    Familienrollen mit den Angaben in den Einstellungen abgeglichen.
 4. Zum Schluss *→ Extras – Prüfungen* ausführen und angezeigte Fehler korrigieren.
 
-Beispiel: Unter *→ Extras – Einstellungen – Familienrollen* wurde eine Familienrolle definiert mit
+Beispiel: Unter *→ Einstellungen – Mitgliedsbeitrag – Familienrollen* wurde eine Familienrolle definiert mit
 
 - Präfix: `Fam100`
 - Beitrag: 100
@@ -132,7 +132,7 @@ Zahlungspflichtige, unabhängig davon, ob er Kontodaten hat oder nicht.
 
 ### Multiplikatorrollen
 
-Eine Sonderform der Familienrollen sind die Multiplikatorrollen (*→ Extras – Einstellungen – Multiplikatorrollen*).
+Eine Sonderform der Familienrollen sind die Multiplikatorrollen (*→ Einstellungen – Mitgliedsbeitrag – Multiplikatorrollen*).
 Bei ihnen wird der Beitrag der Rolle nicht addiert, sondern dient als Multiplikator.
 
 Normalerweise rechnet das Plugin bei einer Familienrolle so: Für jedes Familienmitglied wird geprüft, ob es noch in
@@ -183,7 +183,7 @@ Arten:
 
 > **Hinweis**
 > Für Individualbeiträge sind keine Beitragsrollen mit Beitrag und Beitragszeitraum nötig. Ausgewertet wird nur die
-> Rollenzugehörigkeit. Betrag, Verbrauch usw. werden unter *→ Extras – Einstellungen – Individualbeiträge*
+> Rollenzugehörigkeit. Betrag, Verbrauch usw. werden unter *→ Einstellungen – Mitgliedsbeitrag – Individualbeiträge*
 > festgelegt.
 
 ### Anwendung
@@ -192,7 +192,7 @@ Beispiel: Ein individueller Wasserverbrauch soll mit Grund- und Verbrauchsbetrag
 
 #### Grundbetrag
 
-Unter *→ Extras – Einstellungen – Individualbeiträge* eine neue Konfiguration für den Grundbetrag anlegen, z. B. mit
+Unter *→ Einstellungen – Mitgliedsbeitrag – Individualbeiträge* eine neue Konfiguration für den Grundbetrag anlegen, z. B. mit
 der **Bezeichnung** „Wassergebühren Grundbetrag“.
 
 - Unter **Rolle** die Rolle wählen, für die der Grundbetrag berechnet werden soll.
@@ -203,7 +203,7 @@ zu einem **bestehenden Mitgliedsbeitrag addiert**. Ist z. B. 30 eingetragen, kom
 
 #### Verbrauchsbetrag
 
-Unter *→ Extras – Einstellungen – Individualbeiträge* eine weitere Konfiguration anlegen, diesmal für den
+Unter *→ Einstellungen – Mitgliedsbeitrag – Individualbeiträge* eine weitere Konfiguration anlegen, diesmal für den
 Verbrauchsbetrag, z. B. mit der **Bezeichnung** „Wassergebühren Verbrauchsbetrag“.
 
 - Unter **Rolle** wieder die Rolle wählen, für die der Verbrauchsbetrag berechnet werden soll.

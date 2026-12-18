@@ -20,7 +20,7 @@ the **proportional fee calculation**.
 If a member joins or leaves a role during the year, the fee is calculated proportionally.
 
 - When **leaving**, the end of the role membership counts.
-- When **joining**, depending on the setting (*→ Tools – Preferences – Contribution settings – Calculation of
+- When **joining**, depending on the setting (*→ Preferences – Membership Fee – Contribution settings – Calculation of
   proportional membership fee*), either the date of joining or the start of the role membership counts.
 
 | Fee period | Charged | Examples |

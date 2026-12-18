@@ -7,7 +7,7 @@
 - The initial settings are made (see [Installation](01-installation.md#initial-settings)).
 - The basic functions have been tested.
 - The contribution roles exist and are recognised by the plugin (*→ Tools – Overview of roles*).
-- The test conditions are set under *→ Tools – Preferences – Tests*.
+- The test conditions are set under *→ Preferences – Membership Fee – Tests*.
 
 ## Outline
 
@@ -17,7 +17,7 @@
    is set.
 3. If more members join during the year, proceed in the same way: calculation, due date, collection, paid date.
 4. At the end of the year, when all fees have been collected, delete the calculated fees, fee texts and due dates under
-   *→ Tools – Preferences – Delete*. Then the first collection of the new year, the full collection, can start.
+   *→ Preferences – Membership Fee – Delete*. Then the first collection of the new year, the full collection, can start.
 
 ## Steps for a new member
 

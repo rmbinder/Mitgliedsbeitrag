@@ -2,9 +2,14 @@
 
 [← Menü Extras](07-menue-extras.md) · [Inhalt](README.md) · [Weiter: Ablauf einer Beitragsberechnung →](09-ablauf.md)
 
-Unter *→ Extras – Einstellungen* werden alle Einstellungen des Plugins vorgenommen. Links steht das Menü der
-Einstellungen, gegliedert in *Beiträge*, *Rollen*, *Export & Kommunikation*, *System* und *Sicherheit*. Rechts steht
-der jeweils gewählte Bereich. Jeder Bereich wird mit seinem eigenen *Speichern* gesichert.
+Alle Einstellungen des Plugins stehen in den Einstellungen von Admidio unter *Administration → Einstellungen →
+Erweiterungen*. Dort gibt es fünf Bereiche: *Mitgliedsbeitrag: Beiträge*, *Mitgliedsbeitrag: Rollen*,
+*Mitgliedsbeitrag: Export & Kommunikation*, *Mitgliedsbeitrag: System* und *Mitgliedsbeitrag: Sicherheit*. Jeder
+Bereich zeigt seine Unterbereiche als Karten untereinander; jede Karte wird mit ihrem eigenen *Speichern* gesichert.
+
+Die Einstellungen von Admidio dürfen nur Administratoren aufrufen. Rollen, denen die Einstellungen unter
+*Mitgliedsbeitrag: Sicherheit – Zugriffsberechtigung für Einstellungen* freigegeben sind, erreichen sie weiter im Plugin über *→ Extras –
+Einstellungen*; Administratoren sehen diesen Menüpunkt nicht mehr.
 
 ![Einstellungen des Plugins](../images/de/einstellungen.png)
 
