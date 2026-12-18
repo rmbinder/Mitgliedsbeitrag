@@ -1,6 +1,7 @@
 <form {foreach $attributes as $attribute}
         {$attribute@key}="{$attribute}"
     {/foreach}>
+    {include 'sys-template-parts/form.input.tpl' data=$elements['adm_csrf_token']}
     
     <p>{$l10n->get('PLG_MEMBERSHIPFEE_TESTS_SETUP_INFO')}</p>
     {include 'sys-template-parts/form.checkbox.tpl' data=$elements['age_staggered_roles']}

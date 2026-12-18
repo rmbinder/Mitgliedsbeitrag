@@ -1,6 +1,7 @@
 <form {foreach $attributes as $attribute}
         {$attribute@key}="{$attribute}"
     {/foreach}>
+    {include 'sys-template-parts/form.input.tpl' data=$elements['adm_csrf_token']}
     
     {$l10n->get('PLG_MEMBERSHIPFEE_ADVANCED_ROLE_EDITING_DESC')}
     

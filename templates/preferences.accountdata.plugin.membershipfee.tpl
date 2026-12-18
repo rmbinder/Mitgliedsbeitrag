@@ -1,6 +1,7 @@
 <form {foreach $attributes as $attribute}
         {$attribute@key}="{$attribute}"
     {/foreach}>
+    {include 'sys-template-parts/form.input.tpl' data=$elements['adm_csrf_token']}
 
     <p>{$l10n->get('PLG_MEMBERSHIPFEE_ACCOUNT_DATA_INFO')}</p>
     {include 'sys-template-parts/form.input.tpl' data=$elements['iban']}
