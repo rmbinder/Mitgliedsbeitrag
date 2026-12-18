@@ -1653,12 +1653,19 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'class' => 'form-preferences'
         ));
 
-        $sql = 'SELECT rol_id, rol_name, cat_name
-                  FROM ' . TBL_CATEGORIES . ' , ' . TBL_ROLES . '
-                 WHERE cat_id = rol_cat_id
-                   AND ( cat_org_id = ' . $gCurrentOrgId . '
-                    OR cat_org_id IS NULL )
-              ORDER BY cat_sequence, rol_name ASC';
+        // only active roles, without the participant roles of events
+        $sql = array(
+            'query' => 'SELECT rol_id, rol_name, cat_name
+                          FROM ' . TBL_ROLES . '
+                    INNER JOIN ' . TBL_CATEGORIES . '
+                            ON cat_id = rol_cat_id
+                         WHERE rol_valid = true
+                           AND cat_name_intern <> ?
+                           AND ( cat_org_id = ?
+                            OR cat_org_id IS NULL )
+                      ORDER BY cat_sequence, rol_name ASC',
+            'params' => array('EVENTS', (int) $gCurrentOrgId)
+        );
 
         $formAccess->addSelectBoxFromSql('access_preferences', '', $gDb, $sql, array(
             'defaultValue' => $pPreferences->config['access']['preferences'],
