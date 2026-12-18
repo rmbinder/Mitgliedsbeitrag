@@ -93,6 +93,7 @@ try {
         ++ $listRowNumber;
     }
     $table->setGroupColumn(2);
+    $table->setMessageIfNoRowsFound('SYS_NO_MATCHING_ENTRIES');
 
     $table->createJavascript(count($data['rows']), count($data['headers']));
     $table->setColumnAlignByArray($data['column_align']);
