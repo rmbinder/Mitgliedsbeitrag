@@ -284,6 +284,46 @@ final class Installation
     }
 
     /**
+     * Löscht eine Rolle mit Role::delete(), auch wenn sie zu einer anderen Organisation gehört: Für die Dauer des
+     * Löschens gilt die Organisation der Rolle als aktuelle Organisation. Ein Fehler verhindert das Entfernen des
+     * Plugins nicht, wird aber protokolliert.
+     *
+     * @param int $roleId Die ID der Rolle
+     * @param int $orgId Die Organisation der Rolle (0 bei einer organisationsübergreifenden Kategorie)
+     * @return void
+     */
+    public static function deleteRoleOfOrganization(int $roleId, int $orgId): void
+    {
+        global $gDb, $gLogger;
+
+        if ($roleId <= 0) {
+            return;
+        }
+
+        $previousOrgId = $GLOBALS['gCurrentOrgId'];
+        try {
+            if ($orgId > 0) {
+                $GLOBALS['gCurrentOrgId'] = $orgId;
+            }
+            $role = new Role($gDb, $roleId);
+            if ((int) $role->getValue('rol_id') > 0) {
+                $role->delete();
+            }
+        } catch (\Throwable $e) {
+            // eine Rolle, die sich nicht löschen lässt, darf das Entfernen nicht verhindern
+            if (isset($gLogger)) {
+                $gLogger->warning('membershipfee: the access role could not be deleted.', array(
+                    'rol_id' => $roleId,
+                    'org_id' => $orgId,
+                    'error' => $e->getMessage()
+                ));
+            }
+        } finally {
+            $GLOBALS['gCurrentOrgId'] = $previousOrgId;
+        }
+    }
+
+    /**
      * Entfernt beim Entfernen des Plugins (Administration → Erweiterungen) die Daten aller Organisationen:
      * Zugriffsrollen, Konfiguration und E-Mail-Texte. Die Konfigurationstabelle wird gelöscht, wenn
      * danach keine Einträge anderer Plugins mehr darin stehen.
@@ -303,21 +343,22 @@ final class Installation
 
         if ($gDb->tableExists($tableName)) {
             // Zugriffsrollen aller Organisationen löschen
+            // Admidio liest und löscht nur Rollen der aktuellen Organisation (Role::readData() wirft sonst eine
+            // Exception). Deshalb wird für jede Rolle kurz auf deren Organisation gewechselt und danach zurück.
             $sql = 'SELECT plp_value
                       FROM ' . $tableName . '
                      WHERE plp_name = ? -- PMB__install__access_role_id';
-            $statement = $gDb->queryPrepared($sql, array('PMB__install__access_role_id'));
+            $roleIds = array_filter(array_map('intval', $gDb->queryPrepared($sql, array('PMB__install__access_role_id'))->fetchAll(\PDO::FETCH_COLUMN)));
 
-            while ($roleId = $statement->fetchColumn()) {
-                if ((int) $roleId > 0) {
-                    try {
-                        $role = new Role($gDb, (int) $roleId);
-                        if ((int) $role->getValue('rol_id') > 0) {
-                            $role->delete();
-                        }
-                    } catch (\Throwable $e) {
-                        // eine Rolle, die sich nicht löschen lässt, darf das Entfernen nicht verhindern
-                    }
+            $sql = 'SELECT cat_org_id
+                      FROM ' . TBL_ROLES . '
+                INNER JOIN ' . TBL_CATEGORIES . '
+                        ON cat_id = rol_cat_id
+                     WHERE rol_id = ? -- $roleId';
+            foreach (array_unique($roleIds) as $roleId) {
+                $orgId = $gDb->queryPrepared($sql, array($roleId))->fetchColumn();
+                if ($orgId !== false) {
+                    self::deleteRoleOfOrganization($roleId, (int) $orgId);
                 }
             }
 
