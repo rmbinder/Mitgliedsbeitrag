@@ -100,7 +100,8 @@ function mbUrl(string $page = 'index.php'): string
  * Diese Funktion ermittelt nur die Menüpunkte, die einen Dateinamen am Ende (index.php oder $scriptname) aufweisen, liest bei diesen Menüpunkten
  * die unter 'Sichtbar für' eingetragenen Rollen ein und prüft, ob der angemeldete Benutzer Mitglied mindestens einer dieser Rollen ist.
  * Wenn ja, ist der Benutzer berechtigt, das Plugin auszuführen (auch, wenn es weitere Menüpunkte ohne Dateinamen am Ende gibt).
- * Wichtiger Hinweis: Sind unter 'Sichtbar für' keine Rollen angegeben, so darf jeder Benutzer das Plugin ausführen
+ * Wichtiger Hinweis: Sind unter 'Sichtbar für' keine Rollen angegeben, dürfen nur Administratoren das Plugin ausführen,
+ * damit Beitrags- und Bankdaten nicht für alle angemeldeten Benutzer offenliegen, wenn die Zugriffsrolle fehlt.
  *
  * @param string $scriptName
  *            Der Scriptname des Plugins (default: 'index.php')
@@ -139,7 +140,12 @@ function isUserAuthorized(string $scriptname = '')
             $displayMenu = new RolesRights($gDb, 'menu_view', $menId);
 
             // check for right to show the menu
-            if (count($displayMenu->getRolesIds()) === 0 || $displayMenu->hasRight($gCurrentUser->getRoleMemberships())) {
+            if (count($displayMenu->getRolesIds()) === 0) {
+                // ohne Eintrag bei "Sichtbar für" nur Administratoren
+                if ($gCurrentUser->isAdministrator()) {
+                    $userIsAuthorized = true;
+                }
+            } elseif ($displayMenu->hasRight($gCurrentUser->getRoleMemberships())) {
                 $userIsAuthorized = true;
             }
         }
