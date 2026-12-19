@@ -4,6 +4,9 @@
     <string name="PLG_MEMBERSHIPFEE_ABOUT">About</string>     
     <string name="PLG_MEMBERSHIPFEE_ACCESS_PREFERENCES">Access permission for preferences</string>
     <string name="PLG_MEMBERSHIPFEE_ACCESS_PREFERENCES_DESC">Here, in addition to the role "Administrator", you can authorize additional roles for access to the "Preferences" module.</string>
+    <string name="PLG_MEMBERSHIPFEE_CHILD_ORGANIZATIONS_ALLOWED">Allow in child organizations</string>
+    <string name="PLG_MEMBERSHIPFEE_CHILD_ORGANIZATIONS_ALLOWED_DESC">If enabled, administrators of the child organizations may enable the plugin for their organization. This setting only exists in the parent organization.</string>
+    <string name="PLG_MEMBERSHIPFEE_CHILD_ORGANIZATION_NOT_ALLOWED">The Membership Fee plugin may not be enabled in this organization, because the parent organization has not allowed it for child organizations.</string>
     <string name="PLG_MEMBERSHIPFEE_ACCESS_TO_MODULE_INDIVIDUAL_CONTRIBUTIONS">Access to the "Individual Contributions" module</string>
     <string name="PLG_MEMBERSHIPFEE_ACCESS_TO_MODULE_INDIVIDUAL_CONTRIBUTIONS_DESC">The module can be completely deactivated using this setting. (Default: Deactivated)</string>
     <string name="PLG_MEMBERSHIPFEE_ACCESS_TO_PLUGIN">Access to the Membership Fee Plugin</string>

@@ -12,6 +12,7 @@
  ***********************************************************************************************
  */
 use Admidio\Hooks\Hooks;
+use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Infrastructure\Plugins\PluginPanel;
 use AdmidioPlugin\MembershipFee\Presenter\MembershipfeeSettingsPanels;
@@ -25,6 +26,11 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 /* Wird das Plugin für eine Organisation aktiviert: Konfiguration, Profilfelder und Zugriffsrolle einrichten */
 Hooks::addAction('plugin_enabled', static function (Plugin $plugin): void {
     if ($plugin->id === Installation::PLUGIN_ID) {
+        // in einer untergeordneten Organisation nur, wenn die übergeordnete Organisation es erlaubt;
+        // die Exception lässt Admidio das Einschalten zurücknehmen
+        if (! Installation::isAllowedInCurrentOrganization()) {
+            throw new Exception('PLG_MEMBERSHIPFEE_CHILD_ORGANIZATION_NOT_ALLOWED');
+        }
         Installation::setupOrganization();
     }
 }, 20, 1, Installation::PLUGIN_ID);

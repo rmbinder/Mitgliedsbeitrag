@@ -184,6 +184,9 @@ $config_default['membernumber'] = array(
 // Zugriffsberechtigung für das Modul preferences
 $config_default['access']['preferences'] = array();
 
+// darf das Plugin in untergeordneten Organisationen eingeschaltet werden (nur in der übergeordneten Organisation einstellbar)
+$config_default['access']['child_organizations'] = '0';
+
 // Infos für Uninstall
 $config_default['install']['access_role_id'] = 0;
 $config_default['install']['menu_item_id'] = 0;

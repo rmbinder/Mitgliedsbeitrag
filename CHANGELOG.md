@@ -11,6 +11,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Links to the pages use `Plugin::getUrl()`, so they also work when Admidio publishes the pages under `modules/membershipfee/`.
 - The menu entry is created by Admidio. When the plugin is enabled for an organisation, configuration, profile fields and access role are set up automatically, and the access role is entered under *Visible for* of the menu entry.
 - Existing installations of version 6.x are detected and taken over; the old menu entry keeps its rights.
+- In a child organization the plugin can only be enabled when the parent organization allows it (*Security → Access permission*, setting *Allow in child organizations*, off by default).
 - The configuration table is created by `db_scripts/install.sql` when the plugin is installed (MySQL/MariaDB and PostgreSQL).
 - Saving the preferences checks the CSRF token of the form; the links that add or remove an entry carry the CSRF token of the session.
 - SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.

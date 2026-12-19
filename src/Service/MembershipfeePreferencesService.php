@@ -35,7 +35,7 @@ class MembershipfeePreferencesService
      */
     public function save(string $panel, array $formData)
     {
-        global $gL10n, $gSettingsManager, $gCurrentSession, $gDb, $gCurrentOrgId, $gProfileFields, $gChangeNotification, $gLogger;
+        global $gL10n, $gSettingsManager, $gCurrentSession, $gDb, $gCurrentOrgId, $gProfileFields, $gChangeNotification, $gLogger, $gCurrentOrganization, $gCurrentUser;
 
         require_once (__DIR__ . '/../common_function.php');
 
@@ -399,6 +399,10 @@ class MembershipfeePreferencesService
                     $pPreferences->config['access']['preferences'] = array_values(array_filter($formData['access_preferences']));
                 } else {
                     $pPreferences->config['access']['preferences'] = array();
+                }
+                // nur Administratoren der übergeordneten Organisation ändern die Freigabe für untergeordnete Organisationen
+                if (! $gCurrentOrganization->isChildOrganization() && $gCurrentUser->isAdministrator()) {
+                    $pPreferences->config['access']['child_organizations'] = isset($formData['access_child_organizations']) ? '1' : '0';
                 }
                 break;
         }
