@@ -118,6 +118,37 @@ final class Installation
     }
 
     /**
+     * Prüft, ob das Plugin in der aktuellen Organisation eingerichtet und eingeschaltet werden darf.
+     * In der übergeordneten Organisation (und ohne Organisationsstruktur) ist das immer der Fall; in einer
+     * untergeordneten Organisation nur, wenn die übergeordnete Organisation es in den Einstellungen
+     * (Sicherheit → Zugriffsberechtigung) freigegeben hat.
+     *
+     * @return bool true, wenn das Plugin in der aktuellen Organisation erlaubt ist
+     * @throws Exception
+     */
+    public static function isAllowedInCurrentOrganization(): bool
+    {
+        global $gDb, $gCurrentOrganization;
+
+        if (! $gCurrentOrganization->isChildOrganization()) {
+            return true;
+        }
+
+        $tableName = TABLE_PREFIX . self::CONFIG_TABLE;
+        if (! $gDb->tableExists($tableName)) {
+            return false;
+        }
+
+        $sql = 'SELECT plp_value
+                  FROM ' . $tableName . '
+                 WHERE plp_name = ? -- PMB__access__child_organizations
+                   AND plp_org_id = ? -- org_org_id_parent';
+        $value = $gDb->queryPrepared($sql, array('PMB__access__child_organizations', (int) $gCurrentOrganization->getValue('org_org_id_parent')))->fetchColumn();
+
+        return $value !== false && (string) $value === '1';
+    }
+
+    /**
      * Prüft, ob die Zugriffsrolle der aktuellen Organisation vorhanden ist, und legt sie bei Bedarf an.
      *
      * @param int $roleId Die gespeicherte ID der Zugriffsrolle (0, wenn noch keine gespeichert ist)

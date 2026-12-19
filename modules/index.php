@@ -51,6 +51,9 @@ try {
         if (! $gCurrentUser->isAdministrator()) {
             throw new Exception('SYS_NO_RIGHTS');
         }
+        if (! Installation::isAllowedInCurrentOrganization()) {
+            throw new Exception('PLG_MEMBERSHIPFEE_CHILD_ORGANIZATION_NOT_ALLOWED');
+        }
         Installation::setupOrganization();
     }
 

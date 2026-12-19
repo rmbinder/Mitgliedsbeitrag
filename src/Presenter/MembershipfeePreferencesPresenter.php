@@ -1641,7 +1641,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
      */
     public function createAccessForm(): string
     {
-        global $gL10n, $gCurrentSession, $gCurrentOrgId, $gDb;
+        global $gL10n, $gCurrentSession, $gCurrentOrgId, $gDb, $gCurrentOrganization, $gCurrentUser;
 
         $pPreferences = new ConfigTable();
         $pPreferences->read();
@@ -1672,6 +1672,13 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'helpTextId' => 'PLG_MEMBERSHIPFEE_ACCESS_PREFERENCES_DESC',
             'multiselect' => true
         ));
+
+        // nur Administratoren der übergeordneten Organisation legen fest, ob untergeordnete Organisationen das Plugin einschalten dürfen
+        if (! $gCurrentOrganization->isChildOrganization() && $gCurrentUser->isAdministrator()) {
+            $formAccess->addCheckbox('access_child_organizations', $gL10n->get('PLG_MEMBERSHIPFEE_CHILD_ORGANIZATIONS_ALLOWED'), (bool) ($pPreferences->config['access']['child_organizations'] ?? false), array(
+                'helpTextId' => 'PLG_MEMBERSHIPFEE_CHILD_ORGANIZATIONS_ALLOWED_DESC'
+            ));
+        }
 
         $formAccess->addSubmitButton('adm_button_save_access', $gL10n->get('SYS_SAVE'), array(
             'icon' => 'bi-check-lg',
