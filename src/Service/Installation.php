@@ -17,6 +17,7 @@
 namespace AdmidioPlugin\MembershipFee\Service;
 
 use Admidio\Categories\Entity\Category;
+use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Entity\Entity;
 use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
@@ -152,12 +153,19 @@ final class Installation
 
         $role = new Role($gDb);
 
-        // eine eventuell vorhandene Rolle einlesen (das Einlesen über 'rol_name' und 'rol_description' funktioniert nur, wenn diese Daten vom Benutzer nicht verändert worden sind)
-        $role->readDataByColumns(array(
-            'rol_cat_id' => $categoryCommonId,
-            'rol_name' => $gL10n->get('PLG_MEMBERSHIPFEE_ACCESS_TO_PLUGIN'),
-            'rol_description' => $gL10n->get('PLG_MEMBERSHIPFEE_ACCESS_TO_PLUGIN_DESC')
-        ));
+        // eine eventuell vorhandene Rolle dieser Organisation einlesen: gesucht wird nach dem Namen der Rolle in
+        // allen Sprachen des Plugins, damit keine zweite Rolle entsteht, wenn die erste in einer anderen Sprache
+        // angelegt wurde (eine umbenannte Rolle wird nicht erkannt)
+        $roleNames = self::getAccessRoleNames();
+        $sql = 'SELECT rol_id
+                  FROM ' . TBL_ROLES . '
+                 WHERE rol_cat_id = ? -- $categoryCommonId
+                   AND rol_name IN (' . Database::getQmForValues($roleNames) . ')
+              ORDER BY rol_id';
+        $existingRoleId = $gDb->queryPrepared($sql, array_merge(array($categoryCommonId), $roleNames))->fetchColumn();
+        if ($existingRoleId !== false) {
+            $role->readDataById((int) $existingRoleId);
+        }
 
         // nur wenn es keine Rolle gibt, eine neue anlegen (mehr als eine Rolle wird nicht betrachtet)
         if ((int) $role->getValue('rol_id') === 0) {
@@ -174,6 +182,33 @@ final class Installation
         }
 
         return (int) $role->getValue('rol_id');
+    }
+
+    /**
+     * Liefert den Namen der Zugriffsrolle in allen Sprachen des Plugins (Sprachdateien unter languages/).
+     *
+     * @return array<int,string> Die Namen, mindestens der in der aktuellen Sprache
+     */
+    public static function getAccessRoleNames(): array
+    {
+        global $gL10n;
+
+        $names = array($gL10n->get('PLG_MEMBERSHIPFEE_ACCESS_TO_PLUGIN'));
+
+        foreach (glob(__DIR__ . '/../../languages/*.xml') ?: array() as $languageFile) {
+            $xml = @simplexml_load_file($languageFile);
+            if ($xml === false) {
+                continue;
+            }
+            foreach ($xml->xpath('//string[@name="PLG_MEMBERSHIPFEE_ACCESS_TO_PLUGIN"]') ?: array() as $string) {
+                $name = trim((string) $string);
+                if ($name !== '') {
+                    $names[] = $name;
+                }
+            }
+        }
+
+        return array_values(array_unique($names));
     }
 
     /**
