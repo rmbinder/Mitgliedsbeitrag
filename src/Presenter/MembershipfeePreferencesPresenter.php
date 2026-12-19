@@ -1648,7 +1648,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
 
         $formAccess = new FormPresenter('adm_preferences_form_membershipfee_access', __DIR__ . '/../../templates/preferences.access.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('preferences.php'), array(
             'mode' => 'save',
-            'panel' => 'Access'
+            'panel' => 'access'
         )), null, array(
             'class' => 'form-preferences'
         ));
