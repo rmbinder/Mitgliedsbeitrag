@@ -26,7 +26,10 @@ try {
     require_once (__DIR__ . '/../src/common_function.php');
 
     // only authorized user are allowed to start this module
-    if (! isUserAuthorized()) {
+    // Administratoren dürfen immer weiter, damit sie unten eine fehlende Einrichtung der Organisation nachholen
+    // können: Der Menüpunkt gilt für alle Organisationen, und unter "Sichtbar für" steht dann womöglich nur
+    // die Zugriffsrolle einer anderen Organisation. Die übrigen Seiten prüfen die Berechtigung selbst.
+    if (! isUserAuthorized() && ! $gCurrentUser->isAdministrator()) {
         throw new Exception('SYS_NO_RIGHTS');
     }
 
