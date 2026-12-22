@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7 # nosemgrep
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Gitleaks braucht die Commits des Pull Requests samt Vorgänger, eine flache Kopie reicht nicht
           fetch-depth: 0
 
       - name: Gitleaks (Secrets & Passwörter finden)
-        uses: gitleaks/gitleaks-action@v3 # nosemgrep
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
@@ -43,7 +43,7 @@ jobs:
             --error
 
       - name: PHP & Composer Setup
-        uses: shivammathur/setup-php@v2 # nosemgrep
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.2'
           tools: composer, psalm
