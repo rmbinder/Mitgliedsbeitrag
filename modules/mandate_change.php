@@ -75,6 +75,8 @@ try {
     $user->readDataByUuid($getUserUuid);
 
     if ($getMode == 'assign') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $ret_txt = 'error_nothing_changed';
         $iban_change = 'false';
         $bank_change = 'false';

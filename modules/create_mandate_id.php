@@ -280,6 +280,8 @@ try {
 
         $page->show();
     } elseif ($getMode == 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
 
         $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-create-mandate-id-save');
 

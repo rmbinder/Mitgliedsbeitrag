@@ -555,6 +555,8 @@ try {
 
         $page->show();
     } elseif ($getMode == 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
 
         $headline = $gL10n->get('PLG_MEMBERSHIPFEE_RECALCULATION');
 

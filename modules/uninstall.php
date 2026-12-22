@@ -90,11 +90,7 @@ try {
             // Sicherheitsabfrage wurde bestätigt, es darf alles gelöscht werden
 
             // nur mit dem Formular der Sicherheitsabfrage, nicht über einen einfachen Link
-            // (checkCsrfToken() prüft einen Aufruf ohne POST-Daten nicht)
-            if (! isset($_POST['adm_csrf_token'])) {
-                throw new Exception('Missing CSRF token!');
-            }
-            checkCsrfToken();
+            requireCsrfToken();
 
             // Plugin zuerst für diese Organisation deaktivieren, damit beim erneuten Aktivieren alles neu eingerichtet
             // wird. Lehnt Admidio das ab (Exception), ist noch nichts gelöscht.

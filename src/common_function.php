@@ -223,6 +223,21 @@ function checkCsrfToken()
 }
 
 /**
+ * Like checkCsrfToken(), but also rejects requests without POST data. Call it before every action that
+ * changes data: a plain link (GET) carries the session cookie, so it must not be able to change anything.
+ *
+ * @return void
+ * @throws Exception if the request is not a POST request or the token is missing or invalid
+ */
+function requireCsrfToken(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ! isset($_POST['adm_csrf_token'])) {
+        throw new Exception('Missing CSRF token!');
+    }
+    checkCsrfToken();
+}
+
+/**
  * Checks whether the conditions for the 'suspend_history' option are met.
  * - In admidio: History must be enabled
  * - In admidio: 'changelog_table_user_data' must not be 0
