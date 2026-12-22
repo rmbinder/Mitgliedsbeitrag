@@ -29,6 +29,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Uninstallation in the preferences disables the plugin before it deletes anything, so no data is lost when Admidio refuses to disable it.
 - Uninstallation in the preferences can only be started from its confirmation form and checks the CSRF token.
 - Saving a recalculation, individual contributions, remapped roles, family roles, member numbers, mandate references or a mandate change and creating missing profile fields require a POST request with a CSRF token; a plain link can no longer change data.
+- The same applies to the due date, mandate date and payment date, to copying profile fields and to the selection in the payments, invoice and pre-notification lists.
 
 ### Removed
 - `system/install.php` (the plugin manager installs the plugin; the table comes from `db_scripts/install.sql`), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.

@@ -208,6 +208,8 @@ try {
         $statement = $gDb->queryPrepared($sql, $queryParams);
 
         if ($getMode == 'prepare') {
+            // changes data: only by POST with a valid token
+            requireCsrfToken();
             $ret_text = 'ERROR';
             if ($getUserId != 0) // ein einzelner User wurde selektiert
             {
@@ -302,6 +304,7 @@ try {
                 $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'export'
             )) . '",
+                    {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                     function(data){
                         // check if error occurs
                         if(data == "marker_empty") {
@@ -324,6 +327,7 @@ try {
                 $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'mail'
             )) . '",
+                    {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                     function(data){
                         // check if error occurs
                         if(data == "marker_empty") {
@@ -348,6 +352,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'prepare'
             )) . '&duedate=" + duedate,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "success") {
@@ -382,6 +387,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('pre_notification.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid + "&duedate=" + duedate,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                    if(data != "success") {

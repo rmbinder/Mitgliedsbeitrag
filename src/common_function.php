@@ -211,6 +211,11 @@ function checkCsrfToken()
         // Take a look at the FormPresenter class.
 
         if (isset($_POST['adm_csrf_token'])) {
+            // the JavaScript calls of the lists have no form of their own and send the CSRF token of the session
+            if ($_POST['adm_csrf_token'] === $gCurrentSession->getCsrfToken()) {
+                return;
+            }
+
             // check the CSRF token of the form against the session token
             $myForm = $gCurrentSession->getFormObject($_POST['adm_csrf_token']);
             if ($_POST['adm_csrf_token'] !== $myForm->getCsrfToken()) {
