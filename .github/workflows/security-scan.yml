@@ -29,9 +29,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
+      # Neue Funde lassen den Scan scheitern. Geprüfte Fehlalarme in der Zeile davor mit
+      # nosemgrep, der Regel-ID und einer kurzen Begründung kennzeichnen.
       - name: Semgrep (Lokaler SAST-Scan ohne Account)
         uses: docker://semgrep/semgrep
-        continue-on-error: true
         with:
           args: >-
             semgrep scan
