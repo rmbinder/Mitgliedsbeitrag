@@ -62,18 +62,16 @@ try {
             $page->setTitle($title);
             $page->setHeadline($headline);
 
-            $form = new FormPresenter('membershipfee_uninstall_form', __DIR__ . '/../templates/uninstall.plugin.membershipfee.tpl', '', $page, array(
+            $form = new FormPresenter('membershipfee_uninstall_form', __DIR__ . '/../templates/uninstall.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('uninstall.php'), array(
+                'mode' => 'uninst'
+            )), $page, array(
                 'type' => 'default',
                 'method' => 'post',
                 'setFocus' => false
             ));
 
-            $form->addButton('btn_exit', $gL10n->get('SYS_YES'), array(
-                'icon' => 'bi-check-square',
-                'link' => SecurityUtils::encodeUrl(mbUrl('uninstall.php'), array(
-                    'mode' => 'uninst'
-                )),
-                'class' => 'btn-primary'
+            $form->addSubmitButton('btn_exit', $gL10n->get('SYS_YES'), array(
+                'icon' => 'bi-check-square'
             ));
 
             $form->addButton('btn_continue', $gL10n->get('SYS_BACK'), array(
@@ -83,12 +81,28 @@ try {
             ));
 
             $form->addToHtmlPage(false);
+            $gCurrentSession->addFormObject($form);
 
             $page->show();
             break;
 
         case 'uninst':
             // Sicherheitsabfrage wurde bestätigt, es darf alles gelöscht werden
+
+            // nur mit dem Formular der Sicherheitsabfrage, nicht über einen einfachen Link
+            // (checkCsrfToken() prüft einen Aufruf ohne POST-Daten nicht)
+            if (! isset($_POST['adm_csrf_token'])) {
+                throw new Exception('Missing CSRF token!');
+            }
+            checkCsrfToken();
+
+            // Plugin zuerst für diese Organisation deaktivieren, damit beim erneuten Aktivieren alles neu eingerichtet
+            // wird. Lehnt Admidio das ab (Exception), ist noch nichts gelöscht.
+            $pluginDisabled = false;
+            if ($gCurrentUser->isAdministrator()) {
+                PluginInstaller::disable(mbPlugin());
+                $pluginDisabled = true;
+            }
 
             // Zugriffsrolle löschen
             // (den Menüpunkt verwaltet seit Admidio 6 der Plugin-Manager; er wird erst beim Entfernen
@@ -250,9 +264,7 @@ try {
                 }
             }
 
-            // Plugin für diese Organisation deaktivieren, damit beim erneuten Aktivieren alles neu eingerichtet wird
-            if ($gCurrentUser->isAdministrator()) {
-                PluginInstaller::disable(mbPlugin());
+            if ($pluginDisabled) {
                 $result .= $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_PLUGIN_DISABLED');
             }
 

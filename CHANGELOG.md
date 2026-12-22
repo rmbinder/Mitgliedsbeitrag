@@ -26,6 +26,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 ### Fixed
 - The role overview no longer fails with an error when there are no fee roles yet.
 - Removing the plugin deletes the access roles of all organisations, not only the one of the organisation it is removed from; a role that cannot be deleted is written to the log.
+- Uninstallation in the preferences disables the plugin before it deletes anything, so no data is lost when Admidio refuses to disable it.
+- Uninstallation in the preferences can only be started from its confirmation form and checks the CSRF token.
 
 ### Removed
 - `system/install.php` (the plugin manager installs the plugin; the table comes from `db_scripts/install.sql`), `system/membership_fee_overview.php` (replaced by the widget), own class autoloader.
