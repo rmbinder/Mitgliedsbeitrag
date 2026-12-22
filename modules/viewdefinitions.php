@@ -195,6 +195,8 @@ try {
                
     }';
     $page->addJavascript($javascriptCode);
+    // no SQL: the text is JavaScript and contains only a translated text and the number of the columns
+    // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string
     $page->addJavascript('$(function() {
         $("#btn_add_column").click(function() { addColumn(); });
         $("#adm_button_save").click(function() { send(); });
