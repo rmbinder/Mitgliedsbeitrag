@@ -53,6 +53,20 @@ jobs:
         if: hashFiles('composer.lock') != ''
         run: composer audit --locked --no-dev
 
+      # Psalm braucht die Klassen und Funktionen des Admidio-Core, um das Plugin vollständig zu prüfen.
+      # Bei einer neuen Admidio-Version hier den Commit und die Version dahinter anpassen.
+      - name: Admidio-Core für Psalm holen
+        if: hashFiles('psalm.xml') != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Admidio/admidio
+          ref: 741cf9d1e1b8523f55a2cec2f725bff7ba67a556 # v6.0.0-beta.3
+          path: .admidio-core
+          sparse-checkout: |
+            src
+            system/bootstrap
+          persist-credentials: false
+
       - name: Psalm Taint-Analysis
         if: hashFiles('psalm.xml') != ''
         run: psalm --taint-analysis --no-progress --output-format=github

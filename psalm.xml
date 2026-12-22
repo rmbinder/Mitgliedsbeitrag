@@ -11,8 +11,15 @@
         <directory name="." />
             <ignoreFiles allowMissingFiles="true">
                 <directory name="vendor" />
+                <directory name=".admidio-core" />
             </ignoreFiles>
     </projectFiles>
+    <!-- Der Admidio-Core wird nur geladen, damit Psalm seine Klassen und Funktionen kennt, aber selbst nicht geprüft.
+         security-scan.yml legt ihn unter .admidio-core ab. -->
+    <extraFiles>
+        <directory name=".admidio-core/src" />
+        <directory name=".admidio-core/system/bootstrap" />
+    </extraFiles>
 
     <!-- Unbekannte Admidio-Klassen/Funktionen ignorieren, damit nur Sicherheitslücken gemeldet werden -->
     <issueHandlers>
@@ -22,10 +29,7 @@
         <UndefinedConstant errorLevel="suppress" />
         <!-- Die Includes system/common.php und system/login_valid.php gehören zum Admidio-Core, der im Scan nicht vorhanden ist -->
         <MissingFile errorLevel="suppress" />
-        <!-- Admidio\Infrastructure\Exception gehört zum Admidio-Core; ohne ihn weiß Psalm nicht, dass sie Throwable ist -->
-        <InvalidThrow errorLevel="suppress" />
-        <InvalidCatch errorLevel="suppress" />
-        <!-- Klassen des Admidio-Core fehlen im Scan; davon abhängige Klassen meldet Psalm sonst als unvollständig -->
+        <!-- Bibliotheken des Admidio-Core (z. B. PHPMailer) fehlen im Scan; davon abhängige Klassen meldet Psalm sonst als unvollständig -->
         <MissingDependency errorLevel="suppress" />
         <!-- Der Dateiname läuft vorher durch FileSystemUtils::getSanitizedPathEntry() (nur A-Z, a-z, 0-9, Punkt, Unterstrich,
              Bindestrich); die Funktion gehört zum Admidio-Core und ist Psalm im Scan unbekannt -->

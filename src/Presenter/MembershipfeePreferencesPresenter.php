@@ -1709,6 +1709,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
      * parameter **$pageContent**.
      * If no registration is found, then show a message to the user.
      */
+    #[\Override]
     public function show(): void
     {
         global $gL10n;
