@@ -83,6 +83,7 @@ try {
     } else {
         // create sql for all relevant users
         $memberCondition = '';
+        $memberConditionParams = array();
 
         // Filter zusammensetzen
         $memberCondition = ' EXISTS
@@ -101,7 +102,8 @@ try {
 
         if ($getDueDate != 0) // nur Benutzer mit Faelligkeitsdatum anzeigen ("Mit Faelligkeitsdatum" wurde gewaehlt)
         {
-            $memberCondition .= 'AND usd_value = \'' . $getDueDate . '\'   )';
+            $memberCondition .= 'AND usd_value = ? )';
+            $memberConditionParams[] = $getDueDate;
         } else {
             $memberCondition .= 'AND usd_value IS NOT NULL )';
         }
@@ -205,7 +207,8 @@ try {
             DATE_NOW
         );
 
-        $statement = $gDb->queryPrepared($sql, $queryParams);
+        // the placeholder of the member condition is the last one in the statement
+        $statement = $gDb->queryPrepared($sql, array_merge($queryParams, $memberConditionParams));
 
         if ($getMode == 'prepare') {
             $ret_text = 'ERROR';
