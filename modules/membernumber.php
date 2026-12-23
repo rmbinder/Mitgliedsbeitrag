@@ -82,7 +82,10 @@ try {
     // set headline of the script
     $headline = $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER');
 
-    $gNavigation->addUrl(CURRENT_URL, $headline);
+    // only the preview belongs to the navigation: a return to the save url would be a request without a CSRF token
+    if ($getMode === 'preview') {
+        $gNavigation->addUrl(CURRENT_URL, $headline);
+    }
 
     // Default
     if ($getMode == 'preview') {
