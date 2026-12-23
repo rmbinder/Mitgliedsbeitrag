@@ -51,6 +51,9 @@ try {
         )
     ));
 
+    $pPreferences = new ConfigTable();
+    $pPreferences->read();
+
     // wurde der OK-Button in der Filter-Bar gedrückt?
     if (isset($_GET['btn_producemembernumber'])) {
         $getFormat = admFuncVariableIsValid($_GET, 'producemembernumber_format', 'string');
@@ -67,9 +70,6 @@ try {
         // deshalb leere Einträge löschen
         $getRoleSelection = array_filter($getRoleSelection);
     }
-
-    $pPreferences = new ConfigTable();
-    $pPreferences->read();
 
     // toDo beim ersten Aufruf des Scriptes
     if (strpos($gNavigation->getUrl(), 'membernumber.php') === false) {
