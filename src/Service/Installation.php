@@ -86,8 +86,9 @@ final class Installation
      * Richtet das Plugin für die aktuelle Organisation ein. Die Routine kann beliebig oft
      * laufen; sie ergänzt nur, was fehlt.
      *
-     * 1. Standardwerte der Konfiguration (die Tabelle legt db_scripts/install.sql an)
-     * 2. fehlende Kategorien und Profilfelder
+     * 1. fehlende Kategorien und Profilfelder
+     * 2. Standardwerte der Konfiguration (die Tabelle legt db_scripts/install.sql an); sie enthalten
+     *    die IDs der Profilfelder, deshalb müssen die Felder vorher vorhanden sein
      * 3. Zugriffsrolle (der aktuelle Benutzer wird Mitglied)
      * 4. Zugriffsrolle bei "Sichtbar für" des Menüpunkts eintragen
      *
@@ -98,10 +99,10 @@ final class Installation
     {
         global $gCurrentSession;
 
+        self::createMissingProfileFields();
+
         $pPreferences = new ConfigTable();
         $pPreferences->init();
-
-        self::createMissingProfileFields();
 
         $roleId = self::ensureAccessRole((int) $pPreferences->config['install']['access_role_id']);
         $menuId = self::grantMenuAccess($roleId);
@@ -537,9 +538,12 @@ final class Installation
      * Bereits vorhandene Kategorien und Profilfelder bleiben unverändert.
      *
      * @return void
+     * @throws Exception
      */
     public static function createMissingProfileFields(): void
     {
+        global $gProfileFields;
+
         $arr = self::checkDb();
 
         // pruefen, ob es die Kategorie Mitgliedschaft gibt, wenn nicht: anlegen
@@ -691,6 +695,9 @@ final class Installation
         if (! isset($arr['IST']['TBL_USER_FIELDS']['Orig_IBAN']['usf_name'])) {
             self::setUserField($cat_id_kontodaten, $arr['SOLL']['TBL_USER_FIELDS']['Orig_IBAN'], $nextFieldSequence);
         }
+
+        // die neuen Profilfelder einlesen, damit sie noch in diesem Aufruf bekannt sind (Standardspalten in configdata.php)
+        $gProfileFields->readProfileFields((int) $GLOBALS['gCurrentOrgId']);
     }
 
     /**

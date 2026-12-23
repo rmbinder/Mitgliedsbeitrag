@@ -75,6 +75,16 @@ class ConfigTable
         $this->config['Plugininformationen']['version'] = self::$version;
         $this->config['Plugininformationen']['stand'] = self::$stand;
 
+        // Spalten mit "p0" stammen aus einer Einrichtung, bei der es die Profilfelder noch nicht gab. Beim Speichern
+        // der Ansichtsdefinitionen entsteht dieser Wert nie, deshalb werden hier keine eigenen Einstellungen ersetzt.
+        foreach ($this->config_default['columnconfig'] as $key => $value)
+        {
+            if (in_array('p0', (array) ($this->config['columnconfig'][$key] ?? array()), true))
+            {
+                $this->config['columnconfig'][$key] = $value;
+            }
+        }
+
         // die eingelesenen Konfigurationsdaten in ein Arbeitsarray kopieren
         $config_ist = $this->config;
 

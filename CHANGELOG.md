@@ -24,6 +24,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Fixed
+- After a new installation the lists of payments, mandates and due dates show all default columns (for example fee and paid); the columns were set before the profile fields existed. Incomplete default columns of an existing installation are corrected when the plugin is updated or enabled again.
 - The role overview no longer fails with an error when there are no fee roles yet.
 - Removing the plugin deletes the access roles of all organisations, not only the one of the organisation it is removed from; a role that cannot be deleted is written to the log.
 
