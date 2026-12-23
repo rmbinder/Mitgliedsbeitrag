@@ -11,6 +11,7 @@
  */
 use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Language;
 use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Infrastructure\Utils\SecurityUtils;
@@ -71,6 +72,33 @@ function mbJsonText(array $data): string
 {
     $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     return $json === false ? '{"status":"error","message":""}' : $json;
+}
+
+/**
+ * Reads the entries of a select box from the database and encodes their names, because the form
+ * prints them unchanged. Use the result with FormPresenter::addSelectBox().
+ *
+ * @param string $sql    query that returns the ID, the name and optionally the name of the group
+ * @param array  $params parameters of the query
+ * @return array entries in the format that addSelectBox() expects
+ */
+function mbSelectBoxEntries(string $sql, array $params = array()): array
+{
+    $entries = array();
+    $statement = $GLOBALS['gDb']->queryPrepared($sql, $params);
+
+    while ($row = $statement->fetch(PDO::FETCH_NUM)) {
+        $name = SecurityUtils::encodeHTML(Language::translateIfTranslationStrId((string) $row[1]));
+
+        if (array_key_exists(2, $row)) {
+            $group = SecurityUtils::encodeHTML(Language::translateIfTranslationStrId((string) $row[2]));
+            $entries[] = array($row[0], $name, $group);
+        } else {
+            $entries[$row[0]] = $name;
+        }
+    }
+
+    return $entries;
 }
 
 /**

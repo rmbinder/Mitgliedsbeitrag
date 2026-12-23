@@ -97,7 +97,7 @@ try {
                                    OR cat_org_id IS NULL )
                              ORDER BY cat_sequence, rol_name';
 
-        $form->addSelectBoxFromSql('createmandateid_roleselection', '', $gDb, $selectBoxEntriesAlleRollen, array(
+        $form->addSelectBox('createmandateid_roleselection', '', mbSelectBoxEntries($selectBoxEntriesAlleRollen), array(
             'defaultValue' => $getRoleSelection,
             'showContextDependentFirstEntry' => false,
             'helpTextId' => '<b>' . $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_SELECTION') . '</b><br/><br/>' . $gL10n->get('PLG_MEMBERSHIPFEE_CREATE_MANDATE_ID_DESC'),
@@ -235,11 +235,11 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
-            $columnValues[] = $memberdata['referenz'];
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['referenz']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -338,11 +338,11 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
-            $columnValues[] = $memberdata['referenz'];
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['referenz']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -423,9 +423,9 @@ try {
 
         foreach ($_SESSION['pMembershipFee']['createmandateid_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['LAST_NAME'];
-            $columnValues[] = $memberdata['FIRST_NAME'];
-            $columnValues[] = $memberdata['referenz'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['referenz']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,

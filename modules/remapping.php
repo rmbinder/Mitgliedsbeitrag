@@ -99,10 +99,10 @@ try {
                     throw new Exception('<strong>' . $gL10n->get('SYS_ERROR') . ':</strong> ' . $gL10n->get('PLG_MEMBERSHIPFEE_REMAPPING_MISSING_BIRTHDAY', array(
                         '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                             'user_uuid' => $user->getValue('usr_uuid')
-                        )) . '">' . $memberdata['FIRST_NAME'] . '</a>',
+                        )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>',
                         '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                             'user_uuid' => $user->getValue('usr_uuid')
-                        )) . '">' . $memberdata['LAST_NAME'] . '</a>'
+                        )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>'
                     )));
                 }
 
@@ -237,10 +237,10 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
             $columnValues[] = $memberdata['age'];
             $columnValues[] = $memberdata['icon_role_old'];
             $columnValues[] = $memberdata['icon_role_new'];
@@ -248,7 +248,7 @@ try {
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
                 'mode' => 'edit',
                 'role_uuid' => $role->getValue('rol_uuid')
-            )) . '">' . $memberdata['role'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['role']) . '</a>';
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -356,10 +356,10 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
             $columnValues[] = $memberdata['age'];
             $columnValues[] = $memberdata['icon_role_old'];
             $columnValues[] = $memberdata['icon_role_new'];
@@ -367,7 +367,7 @@ try {
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
                 'mode' => 'edit',
                 'role_uuid' => $role->getValue('rol_uuid')
-            )) . '">' . $memberdata['role'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['role']) . '</a>';
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -479,13 +479,13 @@ try {
 
         foreach ($_SESSION['pMembershipFee']['remapping_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['LAST_NAME'];
-            $columnValues[] = $memberdata['FIRST_NAME'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']);
             $columnValues[] = $memberdata['age'];
             $columnValues[] = $memberdata['icon_role_old'];
             $columnValues[] = $memberdata['icon_role_new'];
             $columnValues[] = $memberdata['icon_role_not_exist'];
-            $columnValues[] = $memberdata['role'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['role']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,

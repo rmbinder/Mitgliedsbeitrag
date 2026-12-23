@@ -105,7 +105,7 @@ try {
                                    OR cat_org_id IS NULL )
                              ORDER BY cat_sequence, rol_name';
 
-        $form->addSelectBoxFromSql('producemembernumber_roleselection', '', $gDb, $selectBoxEntriesAlleRollen, array(
+        $form->addSelectBox('producemembernumber_roleselection', '', mbSelectBoxEntries($selectBoxEntriesAlleRollen), array(
             'defaultValue' => $getRoleSelection,
             'showContextDependentFirstEntry' => false,
             'helpTextId' => '<b>' . $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_SELECTION') . '</b><br/><br/>' . $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER_DESC2'),

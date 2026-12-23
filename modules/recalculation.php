@@ -115,7 +115,7 @@ try {
         foreach ($rols as $key => $data) {
             $selectBoxEntriesBeitragsrollen[$key] = array(
                 $key,
-                $data['rolle'],
+                SecurityUtils::encodeHTML((string) $data['rolle']),
                 expand_rollentyp($data['rollentyp'])
             );
             $sortArray[$key] = expand_rollentyp($data['rollentyp']);
@@ -496,24 +496,24 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
             $columnValues[] = '
                 <a class="admidio-icon-link openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
                 'user_id' => $member
             )) . '">' . '
-                    ' . $memberdata['FEE_NEW'] . '
+                    ' . SecurityUtils::encodeHTML((string) $memberdata['FEE_NEW']) . '
                 </a>';
             $columnValues[] = '
                 <a class="admidio-icon-link openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
                 'user_id' => $member
             )) . '">' . '
-                    ' . $memberdata['CONTRIBUTORY_TEXT_NEW'] . '
+                    ' . SecurityUtils::encodeHTML((string) $memberdata['CONTRIBUTORY_TEXT_NEW']) . '
                 </a>';
-            $columnValues[] = $memberdata['FEE' . $gCurrentOrgId];
-            $columnValues[] = $memberdata['CONTRIBUTORY_TEXT' . $gCurrentOrgId];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FEE' . $gCurrentOrgId]);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['CONTRIBUTORY_TEXT' . $gCurrentOrgId]);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -618,12 +618,12 @@ try {
             $columnValues = array();
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']) . '</a>';
             $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['FIRST_NAME'] . '</a>';
-            $columnValues[] = $memberdata['FEE_NEW'];
-            $columnValues[] = $memberdata['CONTRIBUTORY_TEXT_NEW'];
+            )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FEE_NEW']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['CONTRIBUTORY_TEXT_NEW']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -707,10 +707,10 @@ try {
         $listRowNumber = 1;
         foreach ($_SESSION['pMembershipFee']['recalculation_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['LAST_NAME'];
-            $columnValues[] = $memberdata['FIRST_NAME'];
-            $columnValues[] = $memberdata['FEE_NEW'];
-            $columnValues[] = $memberdata['CONTRIBUTORY_TEXT_NEW'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['LAST_NAME']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['FEE_NEW']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['CONTRIBUTORY_TEXT_NEW']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,

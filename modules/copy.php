@@ -179,8 +179,8 @@ try {
                 $birthday = ', ' . $objBirthday->format($gSettingsManager->getString('system_date'));
             }
 
-            $members[$member] = $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . $birthday;
-            $membersSelectString = $membersSelectString . '<option value=' . $member . '>' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . $birthday . '</option>';
+            $members[$member] = SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . $birthday);
+            $membersSelectString = $membersSelectString . '<option value=' . $member . '>' . $members[$member] . '</option>';
         }
         asort($members);
 

@@ -12,6 +12,7 @@
  ***********************************************************************************************
  */
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\UI\Component\DataTables;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
@@ -186,7 +187,7 @@ try {
     $listRowNumber = 1;
     foreach ($rollen as $rol => $roldata) {
         $columnValues = array();
-        $columnValues[] = $roldata['rolle'];
+        $columnValues[] = SecurityUtils::encodeHTML((string) $roldata['rolle']);
         $columnValues[] = expand_rollentyp($roldata['rollentyp']);
         $columnValues[] = $roldata['rol_cost'] . ' ' . $gSettingsManager->getString('system_currency');
         $columnValues[] = count($roldata['members']);
