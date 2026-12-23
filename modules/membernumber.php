@@ -180,9 +180,9 @@ try {
             foreach ($membernumbers->mUserWithoutMembernumber as $memberdata) {
                 $columnValues = array();
 
-                $columnValues[] = $memberdata['last_name'];
-                $columnValues[] = $memberdata['first_name'];
-                $columnValues[] = $memberdata['membernumber'];
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
                 $data['rows'][] = array(
                     'id' => 'row-' . $listRowNumber,
@@ -279,9 +279,9 @@ try {
         $listRowNumber = 1;
         foreach ($_SESSION['pMembershipFee']['membernumber_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['last_name'];
-            $columnValues[] = $memberdata['first_name'];
-            $columnValues[] = $memberdata['membernumber'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -367,9 +367,9 @@ try {
 
         foreach ($_SESSION['pMembershipFee']['membernumber_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['last_name'];
-            $columnValues[] = $memberdata['first_name'];
-            $columnValues[] = $memberdata['membernumber'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
