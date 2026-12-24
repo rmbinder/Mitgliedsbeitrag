@@ -26,6 +26,11 @@ try {
     require_once (__DIR__ . '/../../../system/common.php');
     require_once (__DIR__ . '/common_function.php');
 
+    // Register the language folder of the plugin explicitly. Admidio keeps the language object in the session and
+    // scans the plugin folders only once per session, so in the session that installs the plugin its texts may be
+    // unknown and the defaults would be saved as #PLG_MEMBERSHIPFEE_...# (see #182).
+    $gL10n->addLanguageFolderPath(ADMIDIO_PATH . FOLDER_PLUGINS . PLUGIN_FOLDER . '/languages');
+
     // only administrators are allowed to start this module
     if (! $gCurrentUser->isAdministrator()) {
         throw new Exception('SYS_NO_RIGHTS');
@@ -198,6 +203,12 @@ try {
         if (! isset($arr['IST']['TBL_USER_FIELDS']['Orig_IBAN']['usf_name'])) {
             setUserField($cat_id_kontodaten, $arr['SOLL']['TBL_USER_FIELDS']['Orig_IBAN'], $nextFieldSequence);
         }
+
+        // The default configuration (column configuration of the lists) references the profile fields by their ids.
+        // install.php saved it before the fields existed (p0), so re-read the fields and repair the configuration.
+        $gProfileFields->readProfileFields($gCurrentOrgId);
+        $pPreferences = new ConfigTable();
+        $pPreferences->init();
 
         if (str_contains($gNavigation->getUrl(), 'install.php')) {
             admRedirect(ADMIDIO_URL . FOLDER_PLUGINS . PLUGIN_FOLDER . '/index.php');
