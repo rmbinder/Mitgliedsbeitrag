@@ -18,20 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v7 # nosemgrep
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Gitleaks braucht die Commits des Pull Requests samt Vorgänger, eine flache Kopie reicht nicht
           fetch-depth: 0
 
       - name: Gitleaks (Secrets & Passwörter finden)
-        uses: gitleaks/gitleaks-action@v3 # nosemgrep
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: false
 
+      # Neue Funde lassen den Scan scheitern. Geprüfte Fehlalarme in der Zeile davor mit
+      # nosemgrep, der Regel-ID und einer kurzen Begründung kennzeichnen.
       - name: Semgrep (Lokaler SAST-Scan ohne Account)
         uses: docker://semgrep/semgrep
-        continue-on-error: true
         with:
           args: >-
             semgrep scan
@@ -43,7 +44,7 @@ jobs:
             --error
 
       - name: PHP & Composer Setup
-        uses: shivammathur/setup-php@v2 # nosemgrep
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.2'
           tools: composer, psalm
@@ -51,6 +52,20 @@ jobs:
       - name: Composer Audit (falls composer.lock vorhanden)
         if: hashFiles('composer.lock') != ''
         run: composer audit --locked --no-dev
+
+      # Psalm braucht die Klassen und Funktionen des Admidio-Core, um das Plugin vollständig zu prüfen.
+      # Bei einer neuen Admidio-Version hier den Commit und die Version dahinter anpassen.
+      - name: Admidio-Core für Psalm holen
+        if: hashFiles('psalm.xml') != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Admidio/admidio
+          ref: 741cf9d1e1b8523f55a2cec2f725bff7ba67a556 # v6.0.0-beta.3
+          path: .admidio-core
+          sparse-checkout: |
+            src
+            system/bootstrap
+          persist-credentials: false
 
       - name: Psalm Taint-Analysis
         if: hashFiles('psalm.xml') != ''

@@ -131,6 +131,8 @@ try {
         // Returns the html of the requested form
         case 'html_form':
             $preferencesUI = new MembershipfeePreferencesPresenter('adm_preferences_form');
+            // no SQL: the text is the name of a create...Form() method of the presenter
+            // nosemgrep: php.lang.security.injection.tainted-sql-string.tainted-sql-string
             $methodName = 'create' . str_replace('_', '', ucwords($getPanel, '_')) . 'Form';
             echo $preferencesUI->{$methodName}();
             break;
