@@ -85,6 +85,8 @@ try {
     $user = new User($gDb, $gProfileFields);
 
     if ($getMode == 'assign') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $ret_text = 'ERROR';
 
         $userArray = array();
@@ -292,6 +294,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'mode' => 'assign'
         )) . '&sequencetype=" + sequencetype + "&datum_neu=" + datum,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "success") {
@@ -324,6 +327,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('duedates.php'), array(
             'mode' => 'assign'
         )) . '&datum_neu=" + datum + "&sequencetype=" + sequencetype + "&usr_id=" + userid,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "success") {

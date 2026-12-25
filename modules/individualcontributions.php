@@ -61,7 +61,10 @@ try {
     // set headline of the script
     $headline = $gL10n->get('PLG_MEMBERSHIPFEE_INDIVIDUAL_CONTRIBUTIONS');
 
-    $gNavigation->addUrl(CURRENT_URL, $headline);
+    // only the preview belongs to the navigation: a return to the save url would be a request without a CSRF token
+    if ($getMode === 'preview') {
+        $gNavigation->addUrl(CURRENT_URL, $headline);
+    }
 
     for ($i = 0; $i < count($pPreferences->config['individual_contributions']['desc']); $i ++) {
         if (($pPreferences->config['individual_contributions']['role'][$i] == 0) || ($pPreferences->config['individual_contributions']['amount'][$i] == '')) {
@@ -239,6 +242,8 @@ try {
 
         $page->show();
     } elseif ($getMode == 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-individualcontributions-save');
 
         $page->setContentFullWidth();

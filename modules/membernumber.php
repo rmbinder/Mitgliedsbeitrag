@@ -51,6 +51,9 @@ try {
         )
     ));
 
+    $pPreferences = new ConfigTable();
+    $pPreferences->read();
+
     // wurde der OK-Button in der Filter-Bar gedrückt?
     if (isset($_GET['btn_producemembernumber'])) {
         $getFormat = admFuncVariableIsValid($_GET, 'producemembernumber_format', 'string');
@@ -68,9 +71,6 @@ try {
         $getRoleSelection = array_filter($getRoleSelection);
     }
 
-    $pPreferences = new ConfigTable();
-    $pPreferences->read();
-
     // toDo beim ersten Aufruf des Scriptes
     if (strpos($gNavigation->getUrl(), 'membernumber.php') === false) {
         $_SESSION['pMembershipFee']['membernumber_user'] = array();
@@ -82,7 +82,10 @@ try {
     // set headline of the script
     $headline = $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER');
 
-    $gNavigation->addUrl(CURRENT_URL, $headline);
+    // only the preview belongs to the navigation: a return to the save url would be a request without a CSRF token
+    if ($getMode === 'preview') {
+        $gNavigation->addUrl(CURRENT_URL, $headline);
+    }
 
     // Default
     if ($getMode == 'preview') {
@@ -223,6 +226,8 @@ try {
 
         $page->show();
     } elseif ($getMode == 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
 
         $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-membernumber-save');
 
