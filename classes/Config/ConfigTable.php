@@ -108,6 +108,13 @@ class ConfigTable
                 {
                     // wenn ja, diese Sektion in der Ist-config loeschen
                     unset($config_ist[$section][$key]);
+
+                    // a value saved during a failed installation (untranslated text or unknown profile field)
+                    // is replaced by the default, if the default is valid now
+                    if (self::isUnresolved($this->config[$section][$key]) && !self::isUnresolved($value))
+                    {
+                        $this->config[$section][$key] = $value;
+                    }
                 }
                 else
                 {
@@ -147,6 +154,24 @@ class ConfigTable
 
         // die aktualisierten und bereinigten Konfigurationsdaten in die DB schreiben
         $this->save();
+    }
+
+    /**
+     * Checks whether a configuration value was saved without being resolved: an untranslated language key
+     * (#PLG_MEMBERSHIPFEE_...#) or a column of a list that references no profile field (p0).
+     * @param mixed $value
+     * @return bool
+     */
+    private static function isUnresolved($value): bool
+    {
+        foreach ((array) $value as $entry)
+        {
+            if (is_string($entry) && (str_starts_with($entry, '#PLG_MEMBERSHIPFEE_') || $entry === 'p0' || $entry === 'p'))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
