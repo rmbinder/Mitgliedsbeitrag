@@ -170,13 +170,13 @@ try {
                 $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
                     'mode' => 'edit',
                     'role_uuid' => $role->getValue('rol_uuid')
-                )) . '">' . $memberdata['rol_name'] . '</a>';
+                )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['rol_name']) . '</a>';
                 $columnValues[] = ($memberdata['rol_cost_update'] ? '<strong>' . $memberdata['rol_cost_is'] . '</strong>' : $memberdata['rol_cost_is']);
                 $columnValues[] = ($memberdata['rol_cost_update'] ? '<strong>' . $memberdata['rol_cost_shall'] . '</strong>' : $memberdata['rol_cost_shall']);
                 $columnValues[] = ($memberdata['rol_cost_period_update'] ? '<strong>' . $rol_cost_period_is . '</strong>' : $rol_cost_period_is);
                 $columnValues[] = ($memberdata['rol_cost_period_update'] ? '<strong>' . $rol_cost_period_shall . '</strong>' : $rol_cost_period_shall);
-                $columnValues[] = ($memberdata['rol_description_update'] ? '<strong>' . $memberdata['rol_description_is'] . '</strong>' : $memberdata['rol_description_is']);
-                $columnValues[] = ($memberdata['rol_description_update'] ? '<strong>' . $memberdata['rol_description_shall'] . '</strong>' : $memberdata['rol_description_shall']);
+                $columnValues[] = ($memberdata['rol_description_update'] ? '<strong>' . SecurityUtils::encodeHTML((string) $memberdata['rol_description_is']) . '</strong>' : SecurityUtils::encodeHTML((string) $memberdata['rol_description_is']));
+                $columnValues[] = ($memberdata['rol_description_update'] ? '<strong>' . SecurityUtils::encodeHTML((string) $memberdata['rol_description_shall']) . '</strong>' : SecurityUtils::encodeHTML((string) $memberdata['rol_description_shall']));
 
                 $data['rows'][] = array(
                     'id' => 'row-' . $listRowNumber,
@@ -286,7 +286,7 @@ try {
                 '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
                     'mode' => 'edit',
                     'role_uuid' => $role->getValue('rol_uuid')
-                )) . '">' . $memberdata['rol_name'] . '</a>',
+                )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['rol_name']) . '</a>',
                 $role->getValue('rol_cost'),
                 ($role->getValue('rol_cost_period') !== null ? Role::getCostPeriods($role->getValue('rol_cost_period')) : ''),
                 $role->getValue('rol_description')
@@ -363,7 +363,7 @@ try {
             $role->readDataById($rol_id);
 
             $columnValues = array(
-                $memberdata['rol_name'],
+                SecurityUtils::encodeHTML((string) $memberdata['rol_name']),
                 $role->getValue('rol_cost'),
                 ($role->getValue('rol_cost_period') !== null ? Role::getCostPeriods($role->getValue('rol_cost_period')) : ''),
                 $role->getValue('rol_description')

@@ -11,6 +11,7 @@
  */
 use Admidio\Infrastructure\Database;
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Language;
 use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Infrastructure\Utils\SecurityUtils;
@@ -71,6 +72,33 @@ function mbJsonText(array $data): string
 {
     $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     return $json === false ? '{"status":"error","message":""}' : $json;
+}
+
+/**
+ * Reads the entries of a select box from the database and encodes their names, because the form
+ * prints them unchanged. Use the result with FormPresenter::addSelectBox().
+ *
+ * @param string $sql    query that returns the ID, the name and optionally the name of the group
+ * @param array  $params parameters of the query
+ * @return array entries in the format that addSelectBox() expects
+ */
+function mbSelectBoxEntries(string $sql, array $params = array()): array
+{
+    $entries = array();
+    $statement = $GLOBALS['gDb']->queryPrepared($sql, $params);
+
+    while ($row = $statement->fetch(PDO::FETCH_NUM)) {
+        $name = SecurityUtils::encodeHTML(Language::translateIfTranslationStrId((string) $row[1]));
+
+        if (array_key_exists(2, $row)) {
+            $group = SecurityUtils::encodeHTML(Language::translateIfTranslationStrId((string) $row[2]));
+            $entries[] = array($row[0], $name, $group);
+        } else {
+            $entries[$row[0]] = $name;
+        }
+    }
+
+    return $entries;
 }
 
 /**
@@ -835,7 +863,7 @@ function check_rollenmitgliedschaft_altersrolle()
 
             $ret[] .= '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . $alterstypen . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . $alterstypen . '</a>';
         }
     }
 
@@ -910,7 +938,7 @@ function check_rollenmitgliedschaft_pflicht()
             $user->readDataById($member);
             $ret[] .= '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
     }
 
@@ -1027,7 +1055,7 @@ function check_rollenmitgliedschaft_ausschluss()
             $user->readDataById($member);
             $ret[] .= '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
     }
 
@@ -1096,12 +1124,12 @@ function check_rols()
 
         for ($i = 0; $i < count($check) - 1; $i = $i + 2) {
             if ($check[$i]['rol'] != $check[$i + 1]['rol']) {
-                $ret[$check[$i]['rol']] = '- ' . $alt[$check[$i]['rol']]['rolle'];
-                $ret[$check[$i + 1]['rol']] = '- ' . $alt[$check[$i + 1]['rol']]['rolle'];
+                $ret[$check[$i]['rol']] = '- ' . SecurityUtils::encodeHTML((string) $alt[$check[$i]['rol']]['rolle']);
+                $ret[$check[$i + 1]['rol']] = '- ' . SecurityUtils::encodeHTML((string) $alt[$check[$i + 1]['rol']]['rolle']);
             }
             if (($i < count($check) - 2) && ($check[$i + 1]['year'] != ($check[$i + 2]['year']) - 1)) {
-                $ret[$check[$i + 1]['rol']] = '- ' . $alt[$check[$i + 1]['rol']]['rolle'];
-                $ret[$check[$i + 2]['rol']] = '- ' . $alt[$check[$i + 2]['rol']]['rolle'];
+                $ret[$check[$i + 1]['rol']] = '- ' . SecurityUtils::encodeHTML((string) $alt[$check[$i + 1]['rol']]['rolle']);
+                $ret[$check[$i + 2]['rol']] = '- ' . SecurityUtils::encodeHTML((string) $alt[$check[$i + 2]['rol']]['rolle']);
             }
         }
     }
@@ -1221,7 +1249,7 @@ function check_family_roles()
                     $ret[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
                         'mode' => 'edit',
                         'role_uuid' => $role->getValue('rol_uuid')
-                    )) . '">' . $famdata['rolle'] . '</a>
+                    )) . '">' . SecurityUtils::encodeHTML((string) $famdata['rolle']) . '</a>
                         <a class="admidio-icon-link" href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/lists_show.php', array(
                         'mode' => 'html',
                         'role_list' => $role->getValue('rol_uuid')
@@ -1276,7 +1304,7 @@ function check_mandate_management()
             $user->readDataById($member);
             $ret[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
     }
 
@@ -1315,7 +1343,7 @@ function check_account_details()
             $user->readDataById($member);
             $ret[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
     }
 
@@ -1351,7 +1379,7 @@ function check_iban()
             $user->readDataById($member);
             $ret[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
     }
 
@@ -1553,7 +1581,7 @@ function check_bic()
             $user->readDataById($member);
             $ret[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                 'user_uuid' => $user->getValue('usr_uuid')
-            )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . '</a>';
+            )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . '</a>';
         }
 
         if (! empty($memberdata['BIC'])) {
@@ -1561,7 +1589,7 @@ function check_bic()
                 $user->readDataById($member);
                 $ret2[] = '- <a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                     'user_uuid' => $user->getValue('usr_uuid')
-                )) . '">' . $memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME'] . ' => ' . $memberdata['BIC'] . '</a>';
+                )) . '">' . SecurityUtils::encodeHTML($memberdata['LAST_NAME'] . ', ' . $memberdata['FIRST_NAME']) . ' => ' . SecurityUtils::encodeHTML((string) $memberdata['BIC']) . '</a>';
             }
         }
     }

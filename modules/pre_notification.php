@@ -507,7 +507,7 @@ try {
 
                 // 4. Spalte ($htmlBeitrag)
                 if ($usr['beitrag'] > 0) {
-                    $htmlBeitrag = $usr['beitrag'] . ' ' . $gSettingsManager->getString('system_currency');
+                    $htmlBeitrag = SecurityUtils::encodeHTML((string) $usr['beitrag']) . ' ' . $gSettingsManager->getString('system_currency');
                 }
 
                 // 5. Spalte (Nachname)
@@ -522,7 +522,7 @@ try {
                     $addressText .= ' - ' . $usr['street'];
                 }
                 if (strlen($addressText) > 1) {
-                    $htmlAddress = '<i class="bi bi-map-fill admidio-info-icon" title="' . $addressText . '"></i>';
+                    $htmlAddress = '<i class="bi bi-map-fill admidio-info-icon" title="' . SecurityUtils::encodeHTML($addressText) . '"></i>';
                 }
 
                 // 8. Spalte ($addressText)
@@ -539,7 +539,7 @@ try {
                 }
 
                 if (strlen($debtor_text) > 1) {
-                    $htmlDebtorText = '<i class="bi bi-info-circle admidio-info-icon" title="' . $debtor_text . '"></i>';
+                    $htmlDebtorText = '<i class="bi bi-info-circle admidio-info-icon" title="' . SecurityUtils::encodeHTML($debtor_text) . '"></i>';
                 }
 
                 $user->readDataById($usr['usr_id']);
@@ -555,7 +555,7 @@ try {
                 if (strlen((string) $email) > 0) {
                     $_SESSION['pMembershipFee']['mailArray'][$usr['usr_id']] = $usf_uuid;
                     if ($gSettingsManager->getInt('mail_module_enabled') != 1) {
-                        $mail_link = 'mailto:' . $email;
+                        $mail_link = 'mailto:' . SecurityUtils::encodeHTML($email);
                     } else {
                         $mail_link = SecurityUtils::encodeUrl(mbUrl('message_write.php'), array(
                             'user_uuid' => $user->getValue('usr_uuid'),
@@ -563,13 +563,13 @@ try {
                         ));
                     }
                     $htmlMail = '<a class="admidio-icon-link" href="' . $mail_link . '"><i class="bi bi-envelope" title="' . $gL10n->get('SYS_SEND_EMAIL_TO', array(
-                        $email
+                        SecurityUtils::encodeHTML($email)
                     )) . '"></i>';
                 }
 
                 // 12. Spalte ($email)
                 if (strlen((string) $usr['mandateid']) > 0) {
-                    $htmlMandateID = $usr['mandateid'];
+                    $htmlMandateID = SecurityUtils::encodeHTML((string) $usr['mandateid']);
                 }
 
                 // create array with all column values
@@ -580,16 +580,16 @@ try {
                     $htmlBeitrag,
                     '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                         'user_uuid' => $user->getValue('usr_uuid')
-                    )) . '">' . $usr['last_name'] . '</a>',
+                    )) . '">' . SecurityUtils::encodeHTML((string) $usr['last_name']) . '</a>',
                     '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/profile/profile.php', array(
                         'user_uuid' => $user->getValue('usr_uuid')
-                    )) . '">' . $usr['first_name'] . '</a>',
+                    )) . '">' . SecurityUtils::encodeHTML((string) $usr['first_name']) . '</a>',
                     $htmlAddress,
-                    $addressText,
+                    SecurityUtils::encodeHTML($addressText),
                     $htmlDebtorText,
-                    $debtor_text,
+                    SecurityUtils::encodeHTML($debtor_text),
                     $htmlMail,
-                    $email,
+                    SecurityUtils::encodeHTML($email),
                     $htmlMandateID
                 );
 

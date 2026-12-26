@@ -45,8 +45,9 @@ try {
             'save'
         )
     ));
-    $postFeeNew = admFuncVariableIsValid($_POST, 'fee_new', 'string');
-    $postContributoryTextNew = admFuncVariableIsValid($_POST, 'contributory_text_new', 'string');
+    // admFuncVariableIsValid() returns the text HTML encoded, the session and the profile fields hold plain text
+    $postFeeNew = htmlspecialchars_decode((string) admFuncVariableIsValid($_POST, 'fee_new', 'string'), ENT_QUOTES | ENT_HTML5);
+    $postContributoryTextNew = htmlspecialchars_decode((string) admFuncVariableIsValid($_POST, 'contributory_text_new', 'string'), ENT_QUOTES | ENT_HTML5);
 
     if ($getMode === 'save') {
         $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE_NEW'] = $postFeeNew;
@@ -67,17 +68,17 @@ try {
         'user_id' => $getUserId
     )), $page);
 
-    $form->addInput('fee', $gL10n->get('PLG_MEMBERSHIPFEE_FEE_PREVIOUS'), $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE' . $gCurrentOrgId], array(
+    $form->addInput('fee', $gL10n->get('PLG_MEMBERSHIPFEE_FEE_PREVIOUS'), SecurityUtils::encodeHTML((string) $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE' . $gCurrentOrgId]), array(
         'property' => FormPresenter::FIELD_DISABLED
     ));
 
-    $form->addInput('fee_new', $gL10n->get('PLG_MEMBERSHIPFEE_FEE_NEW'), $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE_NEW']);
+    $form->addInput('fee_new', $gL10n->get('PLG_MEMBERSHIPFEE_FEE_NEW'), SecurityUtils::encodeHTML((string) $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE_NEW']));
 
-    $form->addInput('contributory_text', $gL10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTORY_TEXT_PREVIOUS'), $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['CONTRIBUTORY_TEXT' . $gCurrentOrgId], array(
+    $form->addInput('contributory_text', $gL10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTORY_TEXT_PREVIOUS'), SecurityUtils::encodeHTML((string) $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['CONTRIBUTORY_TEXT' . $gCurrentOrgId]), array(
         'property' => FormPresenter::FIELD_DISABLED
     ));
 
-    $form->addInput('contributory_text_new', $gL10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTORY_TEXT_NEW'), $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['CONTRIBUTORY_TEXT_NEW']);
+    $form->addInput('contributory_text_new', $gL10n->get('PLG_MEMBERSHIPFEE_CONTRIBUTORY_TEXT_NEW'), SecurityUtils::encodeHTML((string) $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['CONTRIBUTORY_TEXT_NEW']));
 
     $form->addSubmitButton('btn_save_configurations', $gL10n->get('SYS_SAVE'), array(
         'icon' => 'bi-check-lg',
@@ -86,7 +87,7 @@ try {
 
     $smarty = $page->createSmartyObject();
     $smarty->assign('headline', $headline);
-    $smarty->assign('username', '<h5>' . $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FIRST_NAME'] . ' ' . $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['LAST_NAME'] . '</h5>');
+    $smarty->assign('username', '<h5>' . SecurityUtils::encodeHTML($_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FIRST_NAME'] . ' ' . $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['LAST_NAME']) . '</h5>');
 
     $form->addToSmarty($smarty);
     $gCurrentSession->addFormObject($form);

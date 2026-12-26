@@ -378,7 +378,7 @@ try {
                     } elseif ($gProfileFields->getPropertyById($usfId, 'usf_type') === 'EMAIL' || $usfId === (int) $gProfileFields->getProperty('DEBTOR_EMAIL', 'usf_id')) {
                         if (strlen($content) > 0) {
                             if ($gSettingsManager->getInt('mail_module_enabled') != 1) {
-                                $mail_link = 'mailto:' . $content;
+                                $mail_link = 'mailto:' . SecurityUtils::encodeHTML($content);
                             } else {
                                 $mail_link = SecurityUtils::encodeUrl(mbUrl('message_write.php'), array(
                                     'user_uuid' => $user->getValue('usr_uuid'),
@@ -386,7 +386,7 @@ try {
                                 ));
                             }
                             $columnValues[] = '<a class="admidio-icon-link" href="' . $mail_link . '"><i class="bi bi-envelope" title="' . $gL10n->get('SYS_SEND_EMAIL_TO', array(
-                                $content
+                                SecurityUtils::encodeHTML($content)
                             )) . '"></i>';
                         } else {
                             $columnValues[] = '';

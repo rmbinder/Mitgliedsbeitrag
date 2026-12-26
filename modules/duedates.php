@@ -256,7 +256,7 @@ try {
         foreach ($rols as $key => $data) {
             $selectBoxEntriesBeitragsrollen[$key] = array(
                 $key,
-                $data['rolle'],
+                SecurityUtils::encodeHTML((string) $data['rolle']),
                 expand_rollentyp($data['rollentyp'])
             );
             $sortArray[$key] = expand_rollentyp($data['rollentyp']);
