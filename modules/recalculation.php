@@ -504,13 +504,13 @@ try {
                 'user_uuid' => $user->getValue('usr_uuid')
             )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['FIRST_NAME']) . '</a>';
             $columnValues[] = '
-                <a class="admidio-icon-link openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
+                <a class="openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
                 'user_id' => $member
             )) . '">' . '
                     ' . SecurityUtils::encodeHTML((string) $memberdata['FEE_NEW']) . '
                 </a>';
             $columnValues[] = '
-                <a class="admidio-icon-link openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
+                <a class="openPopup" href="javascript:void(0);" data-href="' . SecurityUtils::encodeUrl(mbUrl('recalculation_edit.php'), array(
                 'user_id' => $member
             )) . '">' . '
                     ' . SecurityUtils::encodeHTML((string) $memberdata['CONTRIBUTORY_TEXT_NEW']) . '
