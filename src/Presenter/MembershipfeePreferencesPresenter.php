@@ -399,7 +399,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             }
             if (count($fixrollen) > 0) {
                 foreach ($fixrollen as $key => $data) {
-                    $formTestsSetup->addCheckbox('fixrollenpflicht' . $key, $data['rolle'], (in_array($key, $pPreferences->config['Rollenpruefung']['fixrollenpflicht']) ? 1 : 0));
+                    $formTestsSetup->addCheckbox('fixrollenpflicht' . $key, SecurityUtils::encodeHTML((string) $data['rolle']), (in_array($key, $pPreferences->config['Rollenpruefung']['fixrollenpflicht']) ? 1 : 0));
                 }
             }
         }
@@ -424,13 +424,13 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             if ((count($altersrollen) > 0) && (count($fixrollen) > 0)) {
                 foreach ($fixrollen as $key => $data) {
                     foreach ($pPreferences->config['Altersrollen']['altersrollen_token'] as $token) {
-                        $formTestsSetup->addCheckbox('altersrollenfix' . $token . $key, $gL10n->get('PLG_MEMBERSHIPFEE_AGE_STAGGERED_ROLES') . ' (' . $token . ') ./. ' . $data['rolle'], (in_array($token . $key, $pPreferences->config['Rollenpruefung']['altersrollenfix']) ? 1 : 0));
+                        $formTestsSetup->addCheckbox('altersrollenfix' . $token . $key, $gL10n->get('PLG_MEMBERSHIPFEE_AGE_STAGGERED_ROLES') . ' (' . $token . ') ./. ' . SecurityUtils::encodeHTML((string) $data['rolle']), (in_array($token . $key, $pPreferences->config['Rollenpruefung']['altersrollenfix']) ? 1 : 0));
                     }
                 }
             }
             if ((count($familienrollen) > 0) && (count($fixrollen) > 0)) {
                 foreach ($fixrollen as $key => $data) {
-                    $formTestsSetup->addCheckbox('familienrollenfix' . $key, $gL10n->get('PLG_MEMBERSHIPFEE_FAMILY_ROLES') . ' ./. ' . $data['rolle'], (in_array($key, $pPreferences->config['Rollenpruefung']['familienrollenfix']) ? 1 : 0));
+                    $formTestsSetup->addCheckbox('familienrollenfix' . $key, $gL10n->get('PLG_MEMBERSHIPFEE_FAMILY_ROLES') . ' ./. ' . SecurityUtils::encodeHTML((string) $data['rolle']), (in_array($key, $pPreferences->config['Rollenpruefung']['familienrollenfix']) ? 1 : 0));
                 }
             }
 
@@ -442,7 +442,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 foreach ($fixrollenL as $keyL => $dataL) {
                     unset($fixrollenR[$keyL]); // dasselbe Element entfernen
                     foreach ($fixrollenR as $keyR => $dataR) {
-                        $formTestsSetup->addCheckbox('fixrollenfixrollen' . $keyL . '_' . $keyR, $dataL['rolle'] . ' ./. ' . $dataR['rolle'], (in_array($keyL . '_' . $keyR, $pPreferences->config['Rollenpruefung']['fixrollenfixrollen']) ? 1 : 0));
+                        $formTestsSetup->addCheckbox('fixrollenfixrollen' . $keyL . '_' . $keyR, SecurityUtils::encodeHTML((string) $dataL['rolle']) . ' ./. ' . SecurityUtils::encodeHTML((string) $dataR['rolle']), (in_array($keyL . '_' . $keyR, $pPreferences->config['Rollenpruefung']['fixrollenfixrollen']) ? 1 : 0));
                         $conf_array['fixrollenfixrollen'][] = 'fixrollenfixrollen' . $keyL . '_' . $keyR;
                     }
                 }
@@ -456,7 +456,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
          WHERE cat_id = rol_cat_id
            AND ( cat_org_id = ' . $gCurrentOrgId . '
             OR cat_org_id IS NULL )';
-        $formTestsSetup->addSelectBoxFromSql('bezugskategorie', $gL10n->get('PLG_MEMBERSHIPFEE_CAT_SELECTION'), $gDb, $sql, array(
+        $formTestsSetup->addSelectBox('bezugskategorie', $gL10n->get('PLG_MEMBERSHIPFEE_CAT_SELECTION'), mbSelectBoxEntries($sql), array(
             'defaultValue' => $pPreferences->config['Rollenpruefung']['bezugskategorie'],
             'multiselect' => true,
             'helpTextId' => 'PLG_MEMBERSHIPFEE_CAT_SELECTION_DESC'
@@ -769,7 +769,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         if (count($familienrollen) > 0) {
             $selectBoxEntries = array();
             foreach ($familienrollen as $key => $data) {
-                $selectBoxEntries[$key] = $data['rolle'];
+                $selectBoxEntries[$key] = SecurityUtils::encodeHTML((string) $data['rolle']);
             }
             asort($selectBoxEntries);
             $formMultiplierRoles->addSelectBox('multiplier_roles', '', $selectBoxEntries, array(
@@ -833,7 +833,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                 'defaultValue' => $data['rol_cost_period']
             ));
 
-            $formAdvancedRoleEditing->addInput('rol_description' . $key, $gL10n->get('SYS_DESCRIPTION'), $data['rol_description']);
+            $formAdvancedRoleEditing->addInput('rol_description' . $key, $gL10n->get('SYS_DESCRIPTION'), SecurityUtils::encodeHTML((string) $data['rol_description']));
         }
 
         $formAdvancedRoleEditing->addSubmitButton('adm_button_save_options', $gL10n->get('SYS_SAVE'), array(
@@ -884,7 +884,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'EVENTS'
         );
 
-        $formEventsSelection->addSelectBoxFromSql('events_selection', '', $gDb, $sqlData, array(
+        $formEventsSelection->addSelectBox('events_selection', '', mbSelectBoxEntries($sqlData['query'], $sqlData['params']), array(
             'multiselect' => true,
             'helpTextId' => 'PLG_MEMBERSHIPFEE_EVENTS_SELECTION_DESC'
         ));
@@ -946,7 +946,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                        AND ( cat.cat_org_id = ' . $gCurrentOrgId . '
                         OR cat.cat_org_id IS NULL )
                   ORDER BY cat.cat_name DESC';
-            $formIndividualContributions->addSelectBoxFromSql('individual_contributions_role' . $conf, $gL10n->get('PLG_MEMBERSHIPFEE_ROLE'), $gDb, $sql, array(
+            $formIndividualContributions->addSelectBox('individual_contributions_role' . $conf, $gL10n->get('PLG_MEMBERSHIPFEE_ROLE'), mbSelectBoxEntries($sql), array(
                 'defaultValue' => $pPreferences->config['individual_contributions']['role'][$conf],
                 'multiselect' => false,
                 'helpTextId' => 'PLG_MEMBERSHIPFEE_ROLE_DESC'
@@ -1544,7 +1544,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
         foreach ($rols as $key => $data) {
             $selectBoxEntriesBeitragsrollen[$key] = array(
                 $key,
-                $data['rolle'],
+                SecurityUtils::encodeHTML((string) $data['rolle']),
                 expand_rollentyp($data['rollentyp'])
             );
             $sortArray[$key] = expand_rollentyp($data['rollentyp']);
@@ -1579,13 +1579,13 @@ class MembershipfeePreferencesPresenter extends PagePresenter
                                    OR cat_org_id IS NULL )
                              ORDER BY cat_sequence, rol_name';
 
-        $formRoleSelectionDefaults->addSelectBoxFromSql('membernumber_roleselection_default', $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER'), $gDb, $selectBoxEntriesAlleRollen, array(
+        $formRoleSelectionDefaults->addSelectBox('membernumber_roleselection_default', $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER'), mbSelectBoxEntries($selectBoxEntriesAlleRollen), array(
             'defaultValue' => $pPreferences->config['role_selection_defaults']['membernumber'],
             'showContextDependentFirstEntry' => false,
             'multiselect' => true
         ));
 
-        $formRoleSelectionDefaults->addSelectBoxFromSql('create_mandate_id_roleselection_default', $gL10n->get('PLG_MEMBERSHIPFEE_CREATE_MANDATE_ID'), $gDb, $selectBoxEntriesAlleRollen, array(
+        $formRoleSelectionDefaults->addSelectBox('create_mandate_id_roleselection_default', $gL10n->get('PLG_MEMBERSHIPFEE_CREATE_MANDATE_ID'), mbSelectBoxEntries($selectBoxEntriesAlleRollen), array(
             'defaultValue' => $pPreferences->config['role_selection_defaults']['create_mandate_id'],
             'showContextDependentFirstEntry' => false,
             'multiselect' => true
@@ -1667,7 +1667,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
             'params' => array('EVENTS', (int) $gCurrentOrgId)
         );
 
-        $formAccess->addSelectBoxFromSql('access_preferences', '', $gDb, $sql, array(
+        $formAccess->addSelectBox('access_preferences', '', mbSelectBoxEntries($sql['query'], $sql['params']), array(
             'defaultValue' => $pPreferences->config['access']['preferences'],
             'helpTextId' => 'PLG_MEMBERSHIPFEE_ACCESS_PREFERENCES_DESC',
             'multiselect' => true

@@ -108,7 +108,7 @@ try {
                                    OR cat_org_id IS NULL )
                              ORDER BY cat_sequence, rol_name';
 
-        $form->addSelectBoxFromSql('producemembernumber_roleselection', '', $gDb, $selectBoxEntriesAlleRollen, array(
+        $form->addSelectBox('producemembernumber_roleselection', '', mbSelectBoxEntries($selectBoxEntriesAlleRollen), array(
             'defaultValue' => $getRoleSelection,
             'showContextDependentFirstEntry' => false,
             'helpTextId' => '<b>' . $gL10n->get('PLG_MEMBERSHIPFEE_ROLE_SELECTION') . '</b><br/><br/>' . $gL10n->get('PLG_MEMBERSHIPFEE_PRODUCE_MEMBERNUMBER_DESC2'),
@@ -183,9 +183,9 @@ try {
             foreach ($membernumbers->mUserWithoutMembernumber as $memberdata) {
                 $columnValues = array();
 
-                $columnValues[] = $memberdata['last_name'];
-                $columnValues[] = $memberdata['first_name'];
-                $columnValues[] = $memberdata['membernumber'];
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+                $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
                 $data['rows'][] = array(
                     'id' => 'row-' . $listRowNumber,
@@ -284,9 +284,9 @@ try {
         $listRowNumber = 1;
         foreach ($_SESSION['pMembershipFee']['membernumber_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['last_name'];
-            $columnValues[] = $memberdata['first_name'];
-            $columnValues[] = $memberdata['membernumber'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,
@@ -372,9 +372,9 @@ try {
 
         foreach ($_SESSION['pMembershipFee']['membernumber_user'] as $memberdata) {
             $columnValues = array();
-            $columnValues[] = $memberdata['last_name'];
-            $columnValues[] = $memberdata['first_name'];
-            $columnValues[] = $memberdata['membernumber'];
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['last_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['first_name']);
+            $columnValues[] = SecurityUtils::encodeHTML((string) $memberdata['membernumber']);
 
             $data['rows'][] = array(
                 'id' => 'row-' . $listRowNumber,

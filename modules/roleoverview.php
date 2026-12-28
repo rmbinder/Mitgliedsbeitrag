@@ -81,7 +81,7 @@ try {
         $columnValues[] = '<a href="' . SecurityUtils::encodeUrl(ADMIDIO_URL . FOLDER_MODULES . '/groups-roles/groups_roles.php', array(
             'mode' => 'edit',
             'role_uuid' => $role->getValue('rol_uuid')
-        )) . '">' . $memberdata['rolle'] . '</a>';
+        )) . '">' . SecurityUtils::encodeHTML((string) $memberdata['rolle']) . '</a>';
         $columnValues[] = expand_rollentyp($memberdata['rollentyp']);
         $columnValues[] = count($memberdata['members']);
 
