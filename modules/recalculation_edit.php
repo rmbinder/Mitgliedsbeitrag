@@ -49,6 +49,8 @@ try {
     $postContributoryTextNew = admFuncVariableIsValid($_POST, 'contributory_text_new', 'string');
 
     if ($getMode === 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['FEE_NEW'] = $postFeeNew;
         $_SESSION['pMembershipFee']['recalculation_user'][$getUserId]['CONTRIBUTORY_TEXT_NEW'] = $postContributoryTextNew;
         admRedirect($gNavigation->getPreviousUrl());

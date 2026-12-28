@@ -129,6 +129,8 @@ try {
         $membersList = list_members($membersListFields, 0, $membersListSqlCondition);
 
         if ($getMode == 'prepare') {
+            // changes data: only by POST with a valid token
+            requireCsrfToken();
             $ret_text = 'ERROR';
             if ($getUserId != 0) // ein einzelner User wurde selektiert
             {
@@ -199,6 +201,7 @@ try {
                 $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'export'
             )) . '",
+                    {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                     function(data){
                         // check if error occurs
                         if(data == "marker_empty") {
@@ -220,6 +223,7 @@ try {
                 $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'mail'
             )) . '",
+                    {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                     function(data){
                         // check if error occurs
                         if(data == "marker_empty") {
@@ -240,6 +244,7 @@ try {
                 'mode' => 'prepare',
                 'mem_show_choice' => $getMembersShow
             )) . '" ,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "success") {
@@ -276,6 +281,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('bill.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid ,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                    if(data != "success") {

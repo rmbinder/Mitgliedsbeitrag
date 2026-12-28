@@ -211,6 +211,11 @@ function checkCsrfToken()
         // Take a look at the FormPresenter class.
 
         if (isset($_POST['adm_csrf_token'])) {
+            // the JavaScript calls of the lists have no form of their own and send the CSRF token of the session
+            if ($_POST['adm_csrf_token'] === $gCurrentSession->getCsrfToken()) {
+                return;
+            }
+
             // check the CSRF token of the form against the session token
             $myForm = $gCurrentSession->getFormObject($_POST['adm_csrf_token']);
             if ($_POST['adm_csrf_token'] !== $myForm->getCsrfToken()) {
@@ -220,6 +225,21 @@ function checkCsrfToken()
             throw new Exception('Missing CSRF token!');
         }
     }
+}
+
+/**
+ * Like checkCsrfToken(), but also rejects requests without POST data. Call it before every action that
+ * changes data: a plain link (GET) carries the session cookie, so it must not be able to change anything.
+ *
+ * @return void
+ * @throws Exception if the request is not a POST request or the token is missing or invalid
+ */
+function requireCsrfToken(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || ! isset($_POST['adm_csrf_token'])) {
+        throw new Exception('Missing CSRF token!');
+    }
+    checkCsrfToken();
 }
 
 /**

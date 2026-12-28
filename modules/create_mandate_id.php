@@ -74,7 +74,10 @@ try {
     // set headline of the script
     $headline = $gL10n->get('PLG_MEMBERSHIPFEE_CREATE_MANDATE_ID');
 
-    $gNavigation->addUrl(CURRENT_URL, $headline);
+    // only the preview belongs to the navigation: a return to the save url would be a request without a CSRF token
+    if ($getMode === 'preview') {
+        $gNavigation->addUrl(CURRENT_URL, $headline);
+    }
 
     // Default
     if ($getMode == 'preview') {
@@ -280,6 +283,8 @@ try {
 
         $page->show();
     } elseif ($getMode == 'save') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
 
         $page = PagePresenter::withHtmlIDAndHeadline('plg-membershipfee-create-mandate-id-save');
 

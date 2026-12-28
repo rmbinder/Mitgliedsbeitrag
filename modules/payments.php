@@ -92,6 +92,8 @@ try {
     $userField = new Entity($gDb, TBL_USER_FIELDS, 'usf');
 
     if ($getMode == 'assign_date') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $ret_text = 'ERROR';
 
         if (count($_SESSION['pMembershipFee']['checkedArray']) === 0) {
@@ -158,6 +160,8 @@ try {
         }
         echo $ret_text;
     } elseif ($getMode == 'delete_date') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $ret_text = 'ERROR';
 
         if (count($_SESSION['pMembershipFee']['checkedArray']) === 0) {
@@ -242,6 +246,8 @@ try {
         $membersList = list_members($membersListFields, $membersListRols, $membersListSqlCondition);
 
         if ($getMode == 'prepare') {
+            // changes data: only by POST with a valid token
+            requireCsrfToken();
             $ret_text = 'ERROR';
             if ($getUserId != 0) // ein einzelner User wurde selektiert
             {
@@ -346,6 +352,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'assign_date'
             )) . '&datum_neu=" + datum,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "nothing_selected") {
@@ -371,6 +378,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'delete_date'
             )) . '",
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "nothing_selected") {
@@ -397,6 +405,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'prepare'
             )) . '&mem_show=" + mem_show,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data == "success") {
@@ -438,6 +447,7 @@ try {
             $.post("' . SecurityUtils::encodeUrl(mbUrl('payments.php'), array(
                 'mode' => 'prepare'
             )) . '&checked=" + member_checked + "&usr_id=" + userid,
+                {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                 function(data){
                     // check if error occurs
                     if(data !== "success") {

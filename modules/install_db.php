@@ -47,6 +47,8 @@ try {
     $tableId = 'table_' . $getMode . '_install_db';
 
     if ($getMode == 'anlegen') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         Installation::createMissingProfileFields();
     }
 
@@ -310,17 +312,15 @@ try {
             'data' => $columnValues
         );
 
-        $form = new FormPresenter('installation_start_form', __DIR__ . '/../templates/install.db.plugin.membershipfee.tpl', '', $page);
+        $form = new FormPresenter('installation_start_form', __DIR__ . '/../templates/install.db.plugin.membershipfee.tpl', SecurityUtils::encodeUrl(mbUrl('install_db.php'), array(
+            'mode' => 'anlegen'
+        )), $page);
 
         if ((! isset($arr['IST']['TBL_USER_FIELDS']['Beitritt']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Bezahlt']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Mitgliedsnummer']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Beitrag']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Beitragstext']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Faelligkeitsdatum']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['IBAN']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['BIC']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Bankname']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Kontoinhaber']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Sequenztyp']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Mandatsreferenz']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['KontoinhaberStrasse']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['KontoinhaberPLZ']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['KontoinhaberOrt']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['KontoinhaberEMail']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Orig_Debtor_Agent']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Orig_IBAN']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Orig_Mandatsreferenz']['usf_name'])) || (! isset($arr['IST']['TBL_USER_FIELDS']['Mandatsdatum']['usf_name']))) {
             $form->addDescription('fields_should_be_created', $gL10n->get('PLG_MEMBERSHIPFEE_FIELDS_SHOULD_BE_CREATED'));
 
-            $form->addButton('btnAnlegen', $gL10n->get('SYS_NEXT'), array(
-                'icon' => 'bi-arrow-right-circle-fill',
-                'link' => SecurityUtils::encodeUrl(mbUrl('install_db.php'), array(
-                    'mode' => 'anlegen'
-                )),
-                'class' => 'btn-primary'
+            $form->addSubmitButton('btnAnlegen', $gL10n->get('SYS_NEXT'), array(
+                'icon' => 'bi-arrow-right-circle-fill'
             ));
 
             $form->addButton('btnAbbrechen', $gL10n->get('PLG_MEMBERSHIPFEE_ABORT'), array(

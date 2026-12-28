@@ -66,6 +66,8 @@ try {
     $userTarget = new User($gDb, $gProfileFields, $getTargetUserid);
 
     if ($getMode == 'assign') {
+        // changes data: only by POST with a valid token
+        requireCsrfToken();
         $ret_text = 'ERROR';
         try {
             if ($gProfileFields->getPropertyById($getSourceUsfid, 'usf_type') != $gProfileFields->getPropertyById($getTargetUsfid, 'usf_type')) {
@@ -139,6 +141,7 @@ try {
             'target_userid' => $getTargetUserid,
             'source_userid' => $getSourceUserid
         )) . '&source_usfid=" + source_usfid + "&target_usfid=" + target_usfid,
+                    {adm_csrf_token: "' . $gCurrentSession->getCsrfToken() . '"},
                     function(data){
                         // check if error occurs
                         if(data == "success") {
