@@ -10,7 +10,7 @@
                     <tr>
                         <th>&nbsp;</th>
                         <th colspan="2" style="text-align: right;">{$l10n->get('PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA')}</th>                    
-                        <th colspan="2" style="text-align: right;">{$l10n->get('PLG_MEMBERSHIPFEE_WITH_ACCOUNT_DATA')}</th>      
+                        <th colspan="2" style="text-align: right;">{$l10n->get('PLG_MEMBERSHIPFEE_WITHOUT_ACCOUNT_DATA')}</th>      
                         <th colspan="2" style="text-align: right;">{$l10n->get('PLG_MEMBERSHIPFEE_SUM')}</th>          
                     </tr>
                 </thead>
