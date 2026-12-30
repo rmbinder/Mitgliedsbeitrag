@@ -9,6 +9,11 @@ treasurers, board members and Admidio administrators.
 (XLSX, CSV). The plugin cannot send a SEPA XML file to a bank by itself. Use an online banking application for that
 (e.g. Jameica/Hibiscus).
 
+> **Successor:** The plugin [Finance](https://github.com/Admidio-Community/admidio-finance) can take over the data of
+> Membership fee. It is still under development and not approved for production use; please try the change in a test
+> installation first. If Finance is enabled, administrators find the button *Switch to Finance* on the main page of
+> Membership fee.
+
 ## Contents
 
 1. [Installation, update and removal](01-installation.md)

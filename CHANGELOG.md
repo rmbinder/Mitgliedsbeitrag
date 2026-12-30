@@ -21,6 +21,7 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
+- README, manual and plugin description name the plugin Finance as successor. If Finance is enabled in the organisation, administrators see the button *Switch to Finance* on the main page.
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Fixed

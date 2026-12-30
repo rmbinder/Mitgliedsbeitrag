@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Multiplikatorroller</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Multiplikatorroller er familieroller der bidragsverdien ikke legges til, men fungerer som en multiplikator. Verdien er en prosentandel (f.eks. 70 tilsvarer 70%).</string>           
     <string name="PLG_MEMBERSHIPFEE_NAME">Medlemsavgift</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Medlemsavgift-pluginen</string>
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Medlemsavgift-pluginen. Etterfølgeren er pluginen Finance.</string>
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">Filnavn skal oppgis uten filtype.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">ny rolle</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">ny rolle for medlemmet</string>
@@ -509,6 +509,7 @@
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_HISTORY_DESC">Endringsloggen registrerer alle endringer i databasen. Når du arbeider med plugin-modulen (f.eks. under en ny beregning), logges imidlertid et stort antall endringer, noe som fører til at databasen vokser kontinuerlig. Denne innstillingen deaktiverer logging midlertidig (bare når du skriver data).\n\nMerk: Hvis logging ikke er aktivert i Admidio-innstillingene under #VAR1#-#VAR2#-#VAR3# (user_data), er dette alternativet ikke tilgjengelig.</string>
      <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES">Deaktiver varsler for profilendringer</string> 
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES_DESC">Når systemvarsler er aktivert, mottar medlemmer av en definert rolle et systemvarsel når en bruker oppretter, endrer eller sletter et medlems profildata. Denne innstillingen deaktiverer disse systemvarslene midlertidig (bare når data skrives).\n\nMerk: Hvis systemvarsler ikke er aktivert i Admidio-innstillingene under #VAR1#-#VAR2#, er dette alternativet ikke tilgjengelig.</string>
+    <string name="PLG_MEMBERSHIPFEE_SWITCH_TO_FINANCE">Bytt til Finance</string>
     <string name="PLG_MEMBERSHIPFEE_TAB_COMMON">Generelt</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET">Mål</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET_DESC">Denne valgte her Medlem er målet for kopieringshandlingen.</string>

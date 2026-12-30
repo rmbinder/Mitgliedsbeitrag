@@ -9,6 +9,11 @@ Kassierer/innen, Vorstände und Administrator/innen von Admidio.
 SEPA-XML-Datei oder als Liste (XLSX, CSV). Eine SEPA-XML-Datei kann das Plugin nicht selbst an eine Bank senden.
 Dazu wird eine Homebanking-Anwendung (z. B. Jameica/Hibiscus) verwendet.
 
+> **Nachfolger:** Das Plugin [Finanzen](https://github.com/Admidio-Community/admidio-finance) kann die Daten von
+> Mitgliedsbeitrag übernehmen. Es ist noch in Entwicklung und nicht für den Produktivbetrieb freigegeben; bitte den
+> Umstieg zuerst in einer Testinstallation ausprobieren. Ist Finanzen aktiviert, finden Administrator/innen auf der
+> Startseite von Mitgliedsbeitrag den Knopf *Umstieg auf Finanzen*.
+
 ## Inhalt
 
 1. [Installation, Update und Entfernen](01-installation.md)

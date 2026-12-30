@@ -3,6 +3,10 @@ Membership fee calculates membership fees based on a member's role affiliations.
 
 Membership fee is a plugin for the online membership management system Admidio (https://www.admidio.org) and cannot be used without it.
 
+### Successor: Finance
+
+The successor of this plugin is [Finance](https://github.com/Admidio-Community/admidio-finance) (`finance`), which can take over the data of Membership fee. Finance is still under development and not approved for production use; please try the change in a test installation first. If Finance is enabled, administrators find the button *Switch to Finance* on the main page of Membership fee.
+
 ### Documentation
 
 The manual is available in German and English: https://fritze1974.github.io/Mitgliedsbeitrag/
