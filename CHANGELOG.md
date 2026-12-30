@@ -24,6 +24,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Fixed
+- *Recalculation*: the fee of a family role is calculated with the leaving date of the payer. Before, the date of the last member of the role was used, so the family paid too much or too little when only one of them left during the year. This only concerns family roles with a monthly, quarterly or half-yearly fee period.
+- *Recalculation*: if a family role has neither a leader nor a member with an IBAN, the first member is the payer, as described in the manual. Before, it was the last member.
 - After a new installation the lists of payments, mandates and due dates show all default columns (for example fee and paid); the columns were set before the profile fields existed. Incomplete default columns of an existing installation are corrected when the plugin is updated or enabled again.
 - All pages and lists of the plugin (for example *Pre-notification*, *Recalculation* and *Copy*) show HTML in profile fields and in the names of roles and categories as text instead of executing it.
 - *Recalculation*: the new contribution text is no longer squeezed to the width of an icon and stays readable when the mouse points at it.
