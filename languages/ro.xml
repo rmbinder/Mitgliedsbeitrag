@@ -360,7 +360,7 @@
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">The widget on the overview page shows every logged-in member their fee, the payment method, the payment date and the due date. Who sees the widget and whether it is only shown while the fee is unpaid is set in the Admidio settings under “Overview extensions”.</string>
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Open widget settings</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Removing the plugin deletes, in all organisations, the configuration, the access roles, the email texts and the profile fields of the membership fee plugin with all member data (fee, paid, IBAN, mandate, etc.). Back up the database first if you still need the data.</string>
-    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Removing the plugin deletes the configuration, the access roles and the email texts of the membership fee plugin in all organisations. The profile fields with the member data (fee, paid, IBAN, mandate, etc.) are kept because #VAR1# uses them.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_ALL">The Finance plugin is installed. Removing the plugin therefore keeps the data of the membership fee plugin in all organisations: profile fields with all member data, configuration, email texts and access roles. Finance cleans up after it has taken over the data. Do not remove Finance before that, otherwise the data are left behind.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Notificare de sistem</string>
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Nu este selectat nimic</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Număr</string>
@@ -524,6 +524,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_ERROR">- A apărut o eroare la ștergerea categoriei #VAR1#.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_NOT_DELETED">- Categoria #VAR1# nu a putut fi ștersă deoarece este încă utilizată.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_SUCCESS">- Categoria #VAR1# a fost ștersă.\n</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_KEPT">Nothing was deleted because the Finance plugin is installed. Profile fields, preferences, email texts and access role still exist. Finance cleans up after it has taken over the data.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_ERROR">- A apărut o eroare în timpul ștergerii datelor de configurare.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_SUCCESS">- Datele de configurare create de plugin au fost șterse.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MAIL_TEXTS_ERROR">- A apărut o eroare în timpul ștergerii mesajelor de e-mail.\n</string>            
@@ -542,6 +543,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_SUCCESS">- Tabelul "adm_plugin_preferences" creat a fost șters.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION">Dezinstalare</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC">Intrările create de plugin pot fi șterse prin dezinstalare.</string>    
+    <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC_KEEP_ALL">The Finance plugin is installed. Therefore nothing is deleted: profile fields, preferences, email texts and access role are kept, and the plugin is only disabled for this organisation. Finance cleans up after it has taken over the data.</string>
     <string name="PLG_MEMBERSHIPFEE_UNSELECT_ALL">Deselectează tot</string>
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BANK">Banca titular cont</string>     
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BIC">BIC titular cont</string>

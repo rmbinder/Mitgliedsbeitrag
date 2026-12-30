@@ -3,9 +3,9 @@
  ***********************************************************************************************
  * Mitgliedsbeitrag – läuft beim Entfernen des Plugins unter Administration → Erweiterungen
  *
- * Löscht Zugriffsrollen, Konfiguration und E-Mail-Texte aller Organisationen. Die Profilfelder mit
- * den Mitgliederdaten werden ebenfalls gelöscht, außer ein anderes installiertes Plugin benutzt sie
- * mit (siehe Installation::DEPENDENT_PLUGINS und Installation::removeAllPluginData()).
+ * Löscht Zugriffsrollen, Konfiguration, E-Mail-Texte und Profilfelder mit den Mitgliederdaten aller Organisationen.
+ * Ist das Plugin Finanzen installiert, bleibt alles stehen, bis Finanzen die Daten übernommen hat
+ * (siehe Installation::DEPENDENT_PLUGINS und Installation::removeAllPluginData()).
  * Ein zweiter Lauf nach einem abgebrochenen Entfernen findet nichts mehr und schadet nicht.
  *
  * @copyright The Admidio Team

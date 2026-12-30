@@ -71,9 +71,10 @@ Einstellungen und Daten bleiben erhalten.
 - *→ Einstellungen – Mitgliedsbeitrag – Deinstallation* löscht in der **aktuellen Organisation** Zugriffsrolle, Konfiguration,
   E-Mail-Texte sowie Profilfelder und Kategorien und deaktiviert das Plugin dort. Details im Kapitel
   [Einstellungen](08-einstellungen.md#deinstallation).
-- *Administration → Erweiterungen → Entfernen* löscht in **allen** Organisationen Zugriffsrollen, Konfiguration und
-  E-Mail-Texte. Die Profilfelder mit den Mitgliederdaten werden ebenfalls gelöscht, außer ein anderes installiertes
-  Plugin benutzt sie mit (derzeit *cashbook*). Admidio zeigt vor dem Entfernen an, welcher Fall gilt.
+- *Administration → Erweiterungen → Entfernen* löscht in **allen** Organisationen Zugriffsrollen, Konfiguration,
+  E-Mail-Texte und die Profilfelder mit den Mitgliederdaten. Admidio zeigt vor dem Entfernen an, was gelöscht wird.
+- Ist das Plugin *Finanzen* installiert, bleiben auf beiden Wegen **alle** Daten stehen: Profilfelder, Konfiguration,
+  E-Mail-Texte und Zugriffsrollen. Finanzen räumt nach der Übernahme auf.
 
 > **Achtung**
 > Gelöschte Mitgliederdaten (z. B. IBAN oder Mitgliedsnummer) können nicht wiederhergestellt werden. Vorher die

@@ -8,6 +8,7 @@ use Admidio\Roles\Entity\Role;
 use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\Installation;
 
 /**
  *
@@ -1611,6 +1612,7 @@ class MembershipfeePreferencesPresenter extends PagePresenter
     public function createUninstallationForm(): string
     {
         $this->assignSmartyVariable('open_uninstall', SecurityUtils::encodeUrl(mbUrl('uninstall.php')));
+        $this->assignSmartyVariable('keepsAllData', Installation::keepsAllData());
         $smarty = $this->getSmartyTemplate();
         return $smarty->fetch(__DIR__ . '/../../templates/preferences.uninstall.plugin.membershipfee.tpl');
     }
