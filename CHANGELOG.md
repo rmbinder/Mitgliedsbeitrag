@@ -18,7 +18,8 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.
 - The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions* (sections *Membership Fee: …*); the menu item *Tools → Preferences* is only shown to roles that were granted access to the preferences without being administrators.
 - Uninstallation in the preferences no longer deletes the menu entry and disables the plugin for the organisation.
-- Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
+- Removing the plugin in the plugin manager deletes access roles, configuration, e-mail texts and profile fields of all organisations.
+- If the plugin Finance is installed, removing the plugin and the uninstallation in the preferences keep all data (profile fields, configuration, e-mail texts, access roles), because Finance takes them over and cleans up afterwards. Both pages say so.
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.

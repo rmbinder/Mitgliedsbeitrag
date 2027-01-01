@@ -313,6 +313,9 @@ verwendet werden, bleiben erhalten. Nach der Rückfrage zeigt das Plugin eine Li
 Das Plugin selbst wird unter *Administration → Erweiterungen* entfernt (siehe
 [Entfernen](01-installation.md#entfernen)).
 
+Ist das Plugin *Finanzen* installiert, wird nichts gelöscht und das Plugin nur deaktiviert. Finanzen räumt nach der
+Übernahme auf.
+
 ![Deinstallation](../images/de/image98.png)
 
 > **Achtung**

@@ -298,6 +298,9 @@ the confirmation the plugin lists everything that was deleted.
 
 The plugin itself is removed under *Administration → Extensions* (see [Removal](01-installation.md#removal)).
 
+If the plugin *Finance* is installed, nothing is deleted and the plugin is only disabled. Finance cleans up after it has
+taken over the data.
+
 ![Uninstall](../images/en/image98.png)
 
 > **Attention**

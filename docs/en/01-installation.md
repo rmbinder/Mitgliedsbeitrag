@@ -69,9 +69,10 @@ Settings and data are kept.
 
 - *→ Preferences – Membership Fee – Uninstall* deletes access role, configuration, e-mail texts, profile fields and categories
   in the **current organisation** and disables the plugin there. See [Preferences](08-preferences.md#uninstall).
-- *Administration → Extensions → Remove* deletes access roles, configuration and e-mail texts in **all**
-  organisations. The profile fields with the member data are deleted as well, unless another installed plugin uses
-  them (currently *cashbook*). Admidio shows which case applies before removing.
+- *Administration → Extensions → Remove* deletes access roles, configuration, e-mail texts and the profile fields with
+  the member data in **all** organisations. Admidio shows what is deleted before removing.
+- If the plugin *Finance* is installed, both ways keep **all** data: profile fields, configuration, e-mail texts and
+  access roles. Finance cleans up after it has taken over the data.
 
 > **Attention**
 > Deleted member data (e.g. IBAN or membership number) cannot be restored. Back up the database first.
