@@ -360,7 +360,7 @@
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">Das Widget auf der Übersichtsseite zeigt jedem angemeldeten Mitglied seinen Beitrag, die Zahlungsart, das Bezahlt-Datum und die Fälligkeit. Es ist nur für angemeldete Personen sichtbar. Ob es immer, nur solange der Beitrag offen ist, oder niemals angezeigt wird, legst du in den Admidio-Einstellungen unter „Übersicht Erweiterungen“ fest.</string>
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Widget-Einstellungen öffnen</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen, die E-Mail-Texte sowie die Profilfelder des Mitgliedsbeitrags mit allen Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) gelöscht. Sichere vorher die Datenbank, falls du die Daten noch brauchst.</string>
-    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Beim Entfernen werden in allen Organisationen die Konfiguration, die Zugriffsrollen und die E-Mail-Texte des Mitgliedsbeitrags gelöscht. Die Profilfelder mit den Mitgliederdaten (Beitrag, Bezahlt, IBAN, Mandat usw.) bleiben erhalten, weil #VAR1# sie verwendet.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_ALL">Das Plugin Finanzen ist installiert. Deshalb bleiben beim Entfernen in allen Organisationen die Daten des Mitgliedsbeitrags stehen: Profilfelder mit allen Mitgliederdaten, Konfiguration, E-Mail-Texte und Zugriffsrollen. Finanzen räumt nach der Übernahme auf. Entferne Finanzen vorher nicht, sonst bleiben die Daten liegen.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">Systembenachrichtigung</string>  
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Es ist nichts ausgewählt.</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Anzahl</string>
@@ -525,6 +525,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_ERROR">- Beim Löschen der Kategorie #VAR1# ist ein Fehler aufgetreten.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_NOT_DELETED">- Die Kategorie #VAR1# konnte nicht gelöscht werden, da sie noch verwendet wird.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_SUCCESS">- Die Kategory #VAR1# wurde gelöscht.\n</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_KEPT">Es wurde nichts gelöscht, weil das Plugin Finanzen installiert ist. Profilfelder, Einstellungen, E-Mail-Texte und Zugriffsrolle sind noch vorhanden. Finanzen räumt nach der Übernahme auf.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_ERROR">- Beim Löschen der Konfigurationsdaten ist ein Fehler aufgetreten.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_SUCCESS">- Die vom Plugin angelegten Konfigurationsdaten wurden gelöscht.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MAIL_TEXTS_ERROR">- Beim Löschen der E-Mail Texte ist ein Fehler aufgetreten.\n</string>            
@@ -543,6 +544,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_SUCCESS">- Die vom Plugin angelegte Tabelle "adm_plugin_preferences" wurde gelöscht.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION">Deinstallation</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC">Löscht in dieser Organisation die Zugriffsrolle, die Konfiguration, die E-Mail-Texte sowie die Profilfelder und Kategorien des Plugins und deaktiviert es anschließend. Das Plugin selbst entfernst du unter Administration → Erweiterungen.</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC_KEEP_ALL">Das Plugin Finanzen ist installiert. Deshalb wird nichts gelöscht: Profilfelder, Einstellungen, E-Mail-Texte und Zugriffsrolle bleiben stehen, das Plugin wird nur für diese Organisation deaktiviert. Finanzen räumt nach der Übernahme auf.</string>
     <string name="PLG_MEMBERSHIPFEE_UNSELECT_ALL">Alle abwählen</string>
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BANK">Bank des Zahlungspflichtigen</string>    
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BIC">BIC des Zahlungspflichtigen</string>

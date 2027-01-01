@@ -18,13 +18,16 @@ First version for Admidio 6. Requires Admidio 6.0 or later and PHP 8.2.
 - SQL queries bind their values with `queryPrepared()`, also when the profile fields are checked and created.
 - The preferences are part of the Admidio preferences under *Administration → Preferences → Extensions* (sections *Membership Fee: …*); the menu item *Tools → Preferences* is only shown to roles that were granted access to the preferences without being administrators.
 - Uninstallation in the preferences no longer deletes the menu entry and disables the plugin for the organisation.
-- Removing the plugin in the plugin manager deletes access roles, configuration and e-mail texts of all organisations; profile fields are deleted unless another installed plugin uses them (currently: cashbook).
+- Removing the plugin in the plugin manager deletes access roles, configuration, e-mail texts and profile fields of all organisations.
+- If the plugin Finance is installed, removing the plugin and the uninstallation in the preferences keep all data (profile fields, configuration, e-mail texts, access roles), because Finance takes them over and cleans up afterwards. Both pages say so.
 - Overview widget through `PluginWidget::register()`, showing fee, payment method (direct debit with masked IBAN or invoice) and payment status, only visible to logged-in persons, with the setting *Show widget: always / only while the fee is unpaid / never*; members without an own fee never see it.
 - Templates: Bootstrap 5 classes (`table-sm`, `text-center`).
 - README, manual and plugin description name the plugin Finance as successor. If Finance is enabled in the organisation, administrators see the button *Switch to Finance* on the main page.
 - Manual in German and English as Markdown in `docs/`, linked in the help menu of the plugin.
 
 ### Fixed
+- *Recalculation*: the fee of a family role is calculated with the leaving date of the payer. Before, the date of the last member of the role was used, so the family paid too much or too little when only one of them left during the year. This only concerns family roles with a monthly, quarterly or half-yearly fee period.
+- *Recalculation*: if a family role has neither a leader nor a member with an IBAN, the first member is the payer, as described in the manual. Before, it was the last member.
 - After a new installation the lists of payments, mandates and due dates show all default columns (for example fee and paid); the columns were set before the profile fields existed. Incomplete default columns of an existing installation are corrected when the plugin is updated or enabled again.
 - All pages and lists of the plugin (for example *Pre-notification*, *Recalculation* and *Copy*) show HTML in profile fields and in the names of roles and categories as text instead of executing it.
 - *Recalculation*: the new contribution text is no longer squeezed to the width of an icon and stays readable when the mouse points at it.

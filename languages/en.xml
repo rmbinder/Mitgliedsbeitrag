@@ -360,7 +360,7 @@
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_DESC">The widget on the overview page shows every logged-in member their fee, the payment method, the payment date and the due date. It is only visible to logged-in persons. Whether it is shown always, only while the fee is unpaid, or never is set in the Admidio settings under “Overview extensions”.</string>
     <string name="PLG_MEMBERSHIPFEE_OVERVIEW_WIDGET_OPEN">Open widget settings</string>
     <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING">Removing the plugin deletes, in all organisations, the configuration, the access roles, the email texts and the profile fields of the membership fee plugin with all member data (fee, paid, IBAN, mandate, etc.). Back up the database first if you still need the data.</string>
-    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_FIELDS">Removing the plugin deletes the configuration, the access roles and the email texts of the membership fee plugin in all organisations. The profile fields with the member data (fee, paid, IBAN, mandate, etc.) are kept because #VAR1# uses them.</string>
+    <string name="PLG_MEMBERSHIPFEE_REMOVAL_WARNING_KEEP_ALL">The Finance plugin is installed. Removing the plugin therefore keeps the data of the membership fee plugin in all organisations: profile fields with all member data, configuration, email texts and access roles. Finance cleans up after it has taken over the data. Do not remove Finance before that, otherwise the data are left behind.</string>
     <string name="PLG_MEMBERSHIPFEE_SYS_NOTIFICATION">System notification</string>
     <string name="PLG_MEMBERSHIPFEE_NOTHING_SELECTED">Nothing is selected.</string>    
     <string name="PLG_MEMBERSHIPFEE_NUMBER">Number</string>
@@ -525,6 +525,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_ERROR">- An error occurred while deleting category #VAR1#.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_NOT_DELETED">- The category #VAR1# could not be deleted because it is still in use.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_CATEGORY_SUCCESS">- The category #VAR1# has been deleted.\n</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_KEPT">Nothing was deleted because the Finance plugin is installed. Profile fields, preferences, email texts and access role still exist. Finance cleans up after it has taken over the data.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_ERROR">- An error occurred while deleting the configuration data.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_DATA_DELETE_SUCCESS">- The configuration data created by the plugin has been deleted.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINST_MAIL_TEXTS_ERROR">- An error occurred while deleting the email texts.\n</string>            
@@ -543,6 +544,7 @@
     <string name="PLG_MEMBERSHIPFEE_UNINST_TABLE_DELETE_SUCCESS">- The created table "adm_plugin_preferences" was deleted.\n</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION">Uninstall</string>
     <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC">Deletes the access role, the configuration, the email texts and the profile fields and categories of the plugin in this organisation and then disables the plugin. The plugin itself is removed under Administration → Extensions.</string>
+    <string name="PLG_MEMBERSHIPFEE_UNINSTALLATION_DESC_KEEP_ALL">The Finance plugin is installed. Therefore nothing is deleted: profile fields, preferences, email texts and access role are kept, and the plugin is only disabled for this organisation. Finance cleans up after it has taken over the data.</string>
     <string name="PLG_MEMBERSHIPFEE_UNSELECT_ALL">Deselect all</string>
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BANK">AccHolder&apos;s Bank</string>     
     <string name="PLG_MEMBERSHIPFEE_VARIABLE_BIC">AccHolder&apos;s BIC</string>

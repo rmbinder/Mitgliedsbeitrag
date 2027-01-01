@@ -54,11 +54,12 @@ final class Installation
     public const CONFIG_TABLE = '_plugin_preferences';
 
     /**
-     * Plugins, die Profilfelder des Mitgliedsbeitrags mitbenutzen (z. B. IBAN, Mandat, Bezahlt-Datum).
-     * Ist eines davon installiert, bleiben die Profilfelder beim Entfernen des Mitgliedsbeitrags erhalten.
-     * Sonst werden sie mit allen Mitgliederdaten gelöscht, damit keine Bankdaten ohne Zweck liegen bleiben.
+     * Plugins, die die Daten des Mitgliedsbeitrags übernehmen. Finanzen ist der Nachfolger und braucht Profilfelder,
+     * Einstellungen, E-Mail-Texte und Zugriffsrolle, bis es sie übernommen und danach selbst aufgeräumt hat.
+     * Ist eines davon installiert, wird deshalb nichts gelöscht. Sonst werden alle Daten gelöscht, damit keine
+     * Bankdaten ohne Zweck liegen bleiben.
      */
-    public const DEPENDENT_PLUGINS = array('cashbook');
+    public const DEPENDENT_PLUGINS = array('finance');
 
     /**
      * Profilfelder, die für alle Organisationen gelten (usf_name_intern)
@@ -392,12 +393,11 @@ final class Installation
 
     /**
      * Entfernt beim Entfernen des Plugins (Administration → Erweiterungen) die Daten aller Organisationen:
-     * Zugriffsrollen, Konfiguration und E-Mail-Texte. Die Konfigurationstabelle wird gelöscht, wenn
+     * Zugriffsrollen, Konfiguration, E-Mail-Texte und die Profilfelder mit allen Mitgliederdaten samt ihren
+     * Kategorien. Die Konfigurationstabelle wird gelöscht, wenn
      * danach keine Einträge anderer Plugins mehr darin stehen.
      *
-     * Die Profilfelder und ihre Kategorien werden mit allen Mitgliederdaten gelöscht, es sei denn,
-     * ein Plugin aus DEPENDENT_PLUGINS ist installiert und benutzt sie mit (z. B. das Kassenbuch
-     * IBAN, Mandat und Bezahlt-Datum).
+     * Ist Finanzen installiert, wird nichts gelöscht (siehe keepsAllData()).
      *
      * @return void
      * @throws Exception
@@ -405,6 +405,11 @@ final class Installation
     public static function removeAllPluginData(): void
     {
         global $gDb;
+
+        // Finanzen braucht die Daten noch für die Übernahme
+        if (self::keepsAllData()) {
+            return;
+        }
 
         $tableName = TABLE_PREFIX . self::CONFIG_TABLE;
 
@@ -446,34 +451,24 @@ final class Installation
                  WHERE txt_name LIKE ? -- PMBMAIL_%';
         $gDb->queryPrepared($sql, array('PMBMAIL\\_%'));
 
-        // Profilfelder nur löschen, wenn kein anderes installiertes Plugin sie mitbenutzt
-        if (self::getInstalledDependentPlugins() === array()) {
-            self::deleteProfileFieldsOfAllOrganizations();
-        }
+        self::deleteProfileFieldsOfAllOrganizations();
     }
 
     /**
-     * Liefert die Namen der installierten Plugins, die Profilfelder des Mitgliedsbeitrags mitbenutzen
-     * (siehe DEPENDENT_PLUGINS).
+     * Prüft, ob beim Entfernen und bei der Deinstallation alle Daten stehen bleiben (siehe DEPENDENT_PLUGINS).
+     * Entscheidend ist, ob das andere Plugin installiert ist, nicht ob es eingeschaltet ist.
      *
-     * @return array<int,string> Anzeigenamen der Plugins; leer, wenn keines installiert ist
+     * @return bool true, wenn nichts gelöscht werden darf
      */
-    public static function getInstalledDependentPlugins(): array
+    public static function keepsAllData(): bool
     {
-        global $gL10n;
-
-        $names = array();
         foreach (self::DEPENDENT_PLUGINS as $pluginId) {
-            if (!PluginRegistry::isInstalled($pluginId)) {
-                continue;
+            if (PluginRegistry::isInstalled($pluginId)) {
+                return true;
             }
-            $plugin = PluginRegistry::get($pluginId);
-            $name = $plugin !== null ? $gL10n->get($plugin->name) : '';
-            // ist die Sprachdatei des anderen Plugins nicht geladen, kommt der Textschlüssel zurück
-            $names[] = ($name === '' || ($plugin !== null && $name === $plugin->name)) ? $pluginId : $name;
         }
 
-        return $names;
+        return false;
     }
 
     /**

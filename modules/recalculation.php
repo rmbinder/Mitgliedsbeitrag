@@ -212,9 +212,11 @@ try {
                 // nur Familien
                 if ($roldata['rollentyp'] == 'fam') {
                     // alle Mitglieder dieser Rolle durchlaufen und einen Zahlungspflichtigen bestimmen
-                    // 1. Durchlauf: hierbei das erste Mitglied bei dem (Kontonummer UND BLZ) oder IBAN belegt sind bestimmen
+                    // 1. Durchlauf: das erste Mitglied mit IBAN bestimmen; hat niemand eine IBAN, zahlt das erste Mitglied
                     foreach ($roldata['members'] as $key => $data) {
-                        $contributingRolls[$rol]['has_to_pay'] = $key;
+                        if (! isset($contributingRolls[$rol]['has_to_pay'])) {
+                            $contributingRolls[$rol]['has_to_pay'] = $key;
+                        }
 
                         if (strlen($data['IBAN']) !== 0) {
                             $contributingRolls[$rol]['has_to_pay'] = $key;
@@ -373,11 +375,12 @@ try {
                             $time_begin = strtotime($members[$roldata['has_to_pay']]['ACCESSION' . $gCurrentOrgId]);
                         }
 
+                        // beim Austritt zählt das Ende der Rollenmitgliedschaft des Zahlungspflichtigen
                         // das Standarddatum '9999-12-31' kann auf einigen Systemen nicht verarbeitet werden
-                        if ($roldata['members'][$member]['mem_end'] == '9999-12-31') {
+                        if ($roldata['members'][$roldata['has_to_pay']]['mem_end'] == '9999-12-31') {
                             $time_end = strtotime('2038-01-19');
                         } else {
-                            $time_end = strtotime($roldata['members'][$member]['mem_end']);
+                            $time_end = strtotime($roldata['members'][$roldata['has_to_pay']]['mem_end']);
                         }
 
                         // Beitragsberechnung nur, wenn das Mitglied im aktuellen Jahr eingetreten ist. Geprüft wird aber im Prinzip nur das Beitrittsdatum

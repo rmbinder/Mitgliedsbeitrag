@@ -23,6 +23,7 @@ use Admidio\Roles\Entity\Role;
 use Admidio\UI\Presenter\FormPresenter;
 use Admidio\UI\Presenter\PagePresenter;
 use AdmidioPlugin\MembershipFee\Config\ConfigTable;
+use AdmidioPlugin\MembershipFee\Service\Installation;
 
 try {
     require_once (__DIR__ . '/../../../system/common.php');
@@ -80,6 +81,7 @@ try {
                 'class' => 'btn-primary'
             ));
 
+            $page->assignSmartyVariable('keepsAllData', Installation::keepsAllData());
             $form->addToHtmlPage(false);
             $gCurrentSession->addFormObject($form);
 
@@ -98,6 +100,18 @@ try {
             if ($gCurrentUser->isAdministrator()) {
                 PluginInstaller::disable(mbPlugin());
                 $pluginDisabled = true;
+            }
+
+            // Finanzen braucht die Daten noch für die Übernahme, deshalb wird nichts gelöscht
+            if (Installation::keepsAllData()) {
+                $result = $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_DATA_KEPT');
+                if ($pluginDisabled) {
+                    $result .= $gL10n->get('PLG_MEMBERSHIPFEE_UNINST_PLUGIN_DISABLED');
+                }
+                $gNavigation->clear();
+                $gMessage->setForwardUrl($gHomepage);
+                $gMessage->show($result);
+                break;
             }
 
             // Zugriffsrolle löschen
