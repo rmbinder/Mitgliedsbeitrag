@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Multiplier roles</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Multiplier roles are family roles where the contribution value is not added but serves as a multiplier. The value is a percentage (e.g. 70 corresponds to 70%).</string>           
     <string name="PLG_MEMBERSHIPFEE_NAME">Membership Fee</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">The Membership Fee Plugin</string> 
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Membership Fee (final version). Its successor is the plugin Finance.</string> 
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">File names are to be given without the file extension.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">new role</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">new role of the member</string>
@@ -509,6 +509,7 @@
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_HISTORY_DESC">The change log records all changes made to the database. However, when working with the plugin (e.g. during a recalculation), a large number of changes are logged, which causes the database to grow larger and larger. This setting temporarily disables logging (only when writing data). \n\nNote: If logging is not enabled in the Admidio settings under #VAR1#-#VAR2#-#VAR3# (user data), there is no option available here.</string>
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES">Suspend notifications for profile changes</string> 
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES_DESC">When system notifications are enabled, members assigned to a specific role receive a notification whenever a user creates, modifies, or deletes a member's profile data. This setting allows you to temporarily disable such system notifications (specifically during data entry/modification).\n\nNote: If system notifications are not enabled in the Admidio settings under #VAR1#-#VAR2#, this option will not be available.</string>
+    <string name="PLG_MEMBERSHIPFEE_SWITCH_TO_FINANCE">Switch to Finance</string>
     <string name="PLG_MEMBERSHIPFEE_TAB_COMMON">General</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET">Target</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET_DESC">This selected here Member is the target of the copy action.</string>

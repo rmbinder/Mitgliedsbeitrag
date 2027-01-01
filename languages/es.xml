@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Roles multiplicadores</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Los roles multiplicadores son roles familiares en los que el valor de la cuota no se suma, sino que sirve de multiplicador. El valor es un porcentaje (p. ej., 70 corresponde al 70 %).</string>       
     <string name="PLG_MEMBERSHIPFEE_NAME">Cuotas de socio</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">El plugin Cuotas de socio</string> 
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Cuotas de socio (última versión). Su sucesor es el plugin Finance.</string> 
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">Los nombres de archivo se indican sin extensión.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">nuevo rol</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">nuevo rol del miembro</string> 
@@ -509,6 +509,7 @@
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_HISTORY_DESC">El registro de cambios guarda todas las modificaciones de la base de datos. Sin embargo, al trabajar con el plugin (p. ej., al hacer un recálculo) se registran muchísimos cambios, por lo que la base de datos crece cada vez más. Con este ajuste, el registro se desactiva temporalmente (solo mientras se escriben datos).\n\nNota: si el registro no está activado en los ajustes de Admidio, en #VAR1#-#VAR2#-#VAR3# (datos de usuario), esta opción no estará disponible.</string>      
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES">Suspender las notificaciones de cambios en el perfil</string> 
     <string name="PLG_MEMBERSHIPFEE_SUSPEND_NOTIFICATION_PROFILE_CHANGES_DESC">Si las notificaciones del sistema están activadas, los miembros de un rol determinado reciben una notificación del sistema cuando un usuario crea, modifica o elimina los datos de perfil de un miembro. Con este ajuste, esta notificación del sistema se desactiva temporalmente (solo mientras se escriben datos).\n\nNota: si la notificación del sistema no está activada en los ajustes de Admidio, en #VAR1#-#VAR2#, esta opción no estará disponible.</string>      
+    <string name="PLG_MEMBERSHIPFEE_SWITCH_TO_FINANCE">Cambiar a Finance</string>
     <string name="PLG_MEMBERSHIPFEE_TAB_COMMON">General</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET">Destino</string>
     <string name="PLG_MEMBERSHIPFEE_TARGET_DESC">El miembro seleccionado aquí es el destino de la copia.</string>

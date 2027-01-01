@@ -9,6 +9,7 @@
  ***********************************************************************************************
  */
 use Admidio\Infrastructure\Exception;
+use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use Admidio\UI\Component\DataTables;
 use Admidio\UI\Presenter\PagePresenter;
@@ -71,6 +72,14 @@ try {
     // Handbuch auf GitHub Pages: deutsch für alle deutschen Sprachen, sonst englisch
     $docUrl = MB_DOCUMENTATION_URL . (str_starts_with(strtolower($gL10n->getLanguage()), 'de') ? 'de/' : 'en/');
     $page->addPageFunctionsMenuItem('menu_item_documentation', $gL10n->get('PLG_MEMBERSHIPFEE_DOCUMENTATION'), $docUrl, 'bi-book', 'menu_help');
+
+    // Finanzen ist der Nachfolger. Seine Umstiegsseite ist Administratoren vorbehalten und nur erreichbar,
+    // wenn das Plugin in dieser Organisation aktiviert ist und nicht auf ein Update wartet.
+    if ($gCurrentUser->isAdministrator() && PluginRegistry::getState('finance') === PluginRegistry::STATE_ENABLED) {
+        $page->addPageFunctionsMenuItem('menu_item_finance', $gL10n->get('PLG_MEMBERSHIPFEE_SWITCH_TO_FINANCE'), SecurityUtils::encodeUrl(PluginRegistry::get('finance')->getUrl('index.php'), array(
+            'mode' => 'migration'
+        )), 'bi-box-arrow-right');
+    }
 
     $javascriptCode = '
         $("#menu_item_about").attr("href", "javascript:void(0);");

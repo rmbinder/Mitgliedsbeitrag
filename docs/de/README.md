@@ -9,6 +9,13 @@ Kassierer/innen, Vorstände und Administrator/innen von Admidio.
 SEPA-XML-Datei oder als Liste (XLSX, CSV). Eine SEPA-XML-Datei kann das Plugin nicht selbst an eine Bank senden.
 Dazu wird eine Homebanking-Anwendung (z. B. Jameica/Hibiscus) verwendet.
 
+> **Letzte Version:** Version 7 ist die letzte Version von Mitgliedsbeitrag. Neue Funktionen kommen nicht mehr hinzu,
+> gemeldete schwere Fehler werden noch behoben.
+>
+> Nachfolger ist das Plugin **Finanzen**. Ein Assistent übernimmt Einstellungen, Tarife, Familien und bezahlte
+> Beiträge. Bankdaten und Mandate bleiben erhalten. Bis Finanzen 1.0 erscheint, bleibt Mitgliedsbeitrag 7 die richtige
+> Wahl für den laufenden Betrieb. Nach dem Umstieg bitte erst entfernen, wenn der Assistent es empfiehlt.
+
 ## Inhalt
 
 1. [Installation, Update und Entfernen](01-installation.md)

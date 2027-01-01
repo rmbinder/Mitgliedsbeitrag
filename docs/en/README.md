@@ -9,6 +9,13 @@ treasurers, board members and Admidio administrators.
 (XLSX, CSV). The plugin cannot send a SEPA XML file to a bank by itself. Use an online banking application for that
 (e.g. Jameica/Hibiscus).
 
+> **Final version:** Version 7 is the last version of Membership fee. No new features will be added, but serious bugs
+> that are reported will still be fixed.
+>
+> Its successor is the plugin **Finance**. An assistant takes over settings, tariffs, families and paid fees. Bank
+> details and mandates are kept. Until Finance 1.0 is released, Membership fee 7 remains the right choice for everyday
+> use. After switching, please remove it only when the assistant recommends it.
+
 ## Contents
 
 1. [Installation, update and removal](01-installation.md)
