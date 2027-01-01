@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Rôles multiplicateurs</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Les rôles multiplicateurs sont des rôles familiaux où la valeur de contribution n'est pas ajoutée mais sert de multiplicateur. La valeur est un pourcentage (par exemple 70 correspond à 70%).</string>           
     <string name="PLG_MEMBERSHIPFEE_NAME">Frais d'adhésion</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Le plugin de gestion des frais d'adhésion. Son successeur est le plugin Finance.</string>
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Gestion des frais d'adhésion (dernière version). Son successeur est le plugin Finance.</string>
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">Les noms de fichiers doivent être donnés sans l'extension de fichier.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">nouveau rôle</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">nouveau rôle du membre</string> 

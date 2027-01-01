@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Roles multiplicadores</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Los roles multiplicadores son roles familiares en los que el valor de la cuota no se suma, sino que sirve de multiplicador. El valor es un porcentaje (p. ej., 70 corresponde al 70 %).</string>       
     <string name="PLG_MEMBERSHIPFEE_NAME">Cuotas de socio</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">El plugin Cuotas de socio. Su sucesor es el plugin Finance.</string> 
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Cuotas de socio (última versión). Su sucesor es el plugin Finance.</string> 
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">Los nombres de archivo se indican sin extensión.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">nuevo rol</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">nuevo rol del miembro</string> 

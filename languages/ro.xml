@@ -340,7 +340,7 @@
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES">Roluri multiplicatoare</string>
     <string name="PLG_MEMBERSHIPFEE_MULTIPLIER_ROLES_DESC">Rolurile multiplicatoare sunt roluri familiale în care valoarea contribuției nu se adaugă, ci servește ca multiplicator. Valoarea este exprimată în procente (de exemplu, 70 corespunde la 70%).</string>           
     <string name="PLG_MEMBERSHIPFEE_NAME">Cotizație de membru</string>
-    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Pluginul pentru cotizația de membru. Succesorul său este pluginul Finance.</string> 
+    <string name="PLG_MEMBERSHIPFEE_NAME_DESC">Cotizația de membru (ultima versiune). Succesorul său este pluginul Finance.</string> 
     <string name="PLG_MEMBERSHIPFEE_NAME_WITHOUT_ENDING">Numele fișierelor trebuie indicate fără extensia de fișier.</string>    
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE">rol nou</string>
     <string name="PLG_MEMBERSHIPFEE_NEW_ROLE_DESC">rol nou pentru membru</string>
